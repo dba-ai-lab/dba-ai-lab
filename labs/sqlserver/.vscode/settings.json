@@ -1,0 +1,16 @@
+{
+  "mssql.connections": [
+    {
+      "profileName": "SQL Server AI Lab (BikeShareLab)",
+      "server": "127.0.0.1,1433",
+      "database": "BikeShareLab",
+      "authenticationType": "SqlLogin",
+      "user": "mcp_lab",
+      "savePassword": false,
+      "encrypt": "Mandatory",
+      "trustServerCertificate": true,
+      "groupId": "ROOT",
+      "id": "bf4b5e05-a6d9-4b8a-8c46-1e7037c4dbed"
+    }
+  ]
+}

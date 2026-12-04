@@ -1,0 +1,18 @@
+{
+  "servers": {
+    "sql-mcp-server": {
+      "type": "stdio",
+      "command": "C:/Users/YOUR_USER/.dotnet/tools/.store/microsoft.dataapibuilder/2.1.7/microsoft.dataapibuilder.win-x64/2.1.7/tools/net10.0/win-x64/Microsoft.DataApiBuilder.exe",
+      "args": [
+        "start",
+        "--mcp-stdio",
+        "role:anonymous",
+        "--log-level",
+        "error",
+        "--config",
+        "${workspaceFolder}/dab-config.json"
+      ],
+      "envFile": "C:/Users/YOUR_USER/.sqlserver-ai-lab/lab.env"
+    }
+  }
+}

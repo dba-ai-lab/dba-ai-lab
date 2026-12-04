@@ -19,6 +19,7 @@ experiments/   one question, one test, one report
 | Folder | What it is | Blog post |
 |---|---|---|
 | [labs/oracle](labs/oracle) | Oracle Database Free in Docker + Ollama + VS Code, step by step | [I Let an AI Agent Build My Oracle AI Lab](https://www.dba-ai-lab.com/2026/11/local-oracle-ai-lab-one-prompt.html) |
+| [labs/sqlserver](labs/sqlserver) | SQL Server 2022 in Docker, sample data, SQL MCP Server for Copilot | [I Built a SQL Server Lab for AI Tests](https://www.dba-ai-lab.com/2026/11/sqlserver-ai-lab-docker-mcp-copilot.html) |
 
 More labs and tools land here one at a time.
 Each folder has its own README with setup, security notes and how to stop or remove it.

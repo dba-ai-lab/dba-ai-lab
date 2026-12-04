@@ -1,0 +1,225 @@
+{
+  "$schema": "https://github.com/Azure/data-api-builder/releases/download/v2.1.7/dab.draft.schema.json",
+  "data-source": {
+    "database-type": "mssql",
+    "connection-string": "@env('MSSQL_CONNECTION_STRING')",
+    "options": {
+      "set-session-context": false
+    }
+  },
+  "runtime": {
+    "rest": {
+      "enabled": false,
+      "path": "/api",
+      "request-body-strict": false
+    },
+    "graphql": {
+      "enabled": false,
+      "path": "/graphql",
+      "allow-introspection": true
+    },
+    "mcp": {
+      "enabled": true,
+      "path": "/mcp"
+    },
+    "host": {
+      "cors": {
+        "origins": [],
+        "allow-credentials": false
+      },
+      "authentication": {
+        "provider": "Unauthenticated"
+      },
+      "mode": "development"
+    },
+    "telemetry": {
+      "open-telemetry": {
+        "enabled": false
+      }
+    }
+  },
+  "autoentities": {},
+  "entities": {
+    "Station": {
+      "description": "Bike-share docking stations: name, district, number of docks, opening date.",
+      "source": {
+        "object": "dbo.Stations",
+        "type": "table"
+      },
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "Station",
+          "plural": "Stations"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "read"
+            }
+          ]
+        }
+      ]
+    },
+    "Bike": {
+      "description": "Bikes in the fleet: model, electric or not, in-service date, status (active, repair, retired).",
+      "source": {
+        "object": "dbo.Bikes",
+        "type": "table"
+      },
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "Bike",
+          "plural": "Bikes"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "read"
+            }
+          ]
+        }
+      ]
+    },
+    "Ride": {
+      "description": "One row per ride: bike, start and end station, start time, duration in minutes, rider type, fare in EUR.",
+      "source": {
+        "object": "dbo.Rides",
+        "type": "table"
+      },
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "Ride",
+          "plural": "Rides"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "read"
+            }
+          ]
+        }
+      ]
+    },
+    "Maintenance": {
+      "description": "Repair tickets per bike. ClosedAt NULL means the ticket is still open.",
+      "source": {
+        "object": "dbo.Maintenance",
+        "type": "table"
+      },
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "Maintenance",
+          "plural": "Maintenances"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "read"
+            }
+          ]
+        }
+      ]
+    },
+    "StationDailyRides": {
+      "description": "Daily ride count and revenue per start station.",
+      "source": {
+        "object": "dbo.vStationDailyRides",
+        "type": "view",
+        "key-fields": [
+          "StationName",
+          "RideDate"
+        ]
+      },
+      "graphql": {
+        "enabled": true,
+        "type": {
+          "singular": "StationDailyRides",
+          "plural": "StationDailyRides"
+        }
+      },
+      "rest": {
+        "enabled": true
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "read"
+            }
+          ]
+        }
+      ]
+    },
+    "IdleBikes": {
+      "description": "Bikes with no ride in the last N days (parameter Days).",
+      "source": {
+        "object": "dbo.usp_IdleBikes",
+        "type": "stored-procedure",
+        "parameters": [
+          {
+            "name": "Days",
+            "description": "Days without a ride",
+            "required": false,
+            "default": "14"
+          }
+        ]
+      },
+      "graphql": {
+        "enabled": true,
+        "operation": "mutation",
+        "type": {
+          "singular": "IdleBikes",
+          "plural": "IdleBikes"
+        }
+      },
+      "rest": {
+        "enabled": true,
+        "methods": [
+          "post"
+        ]
+      },
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [
+            {
+              "action": "execute"
+            }
+          ]
+        }
+      ],
+      "mcp": {
+        "custom-tool": true
+      }
+    }
+  }
+}
