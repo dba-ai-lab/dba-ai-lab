@@ -5,18 +5,29 @@ Oracle AI Database 26ai Free in Docker, Ollama for local models, VS Code for SQL
 | File | What |
 |---|---|
 | `docker-compose.yml` | Oracle Free container, port 1521 on 127.0.0.1 only, 3 GB RAM cap |
-| `.env.example` | Copy to `.env` and set your own passwords (`.env` is never committed) |
 | `init/` | Runs once at first start: lab user grants, Ollama network ACL, demo vector tables |
 | `sql/smoke-test.sql` | Version, container and a `VECTOR_DISTANCE` query to prove it works |
-| `PROMPT.md` | The single prompt an AI agent used to build all of this |
+| `PROMPT.md` | The prompt for an AI agent to build all of this |
 
-Quick start (after Docker Desktop is running):
+Quick start (after Docker Desktop is running). Run it in **your own** terminal, not in the agent's,
+and take the passwords from your password manager. The input is hidden:
 
 ```powershell
-Copy-Item .env.example .env    # then edit the passwords
+$env:ORACLE_PASSWORD   = [Net.NetworkCredential]::new('', (Read-Host 'SYS/SYSTEM password' -AsSecureString)).Password
+$env:APP_USER_PASSWORD = [Net.NetworkCredential]::new('', (Read-Host 'lab user password'   -AsSecureString)).Password
 docker compose up -d
 docker compose logs -f oracle  # wait for DATABASE IS READY TO USE!
 ```
+
+The variables live only in that terminal window and disappear when you close it.
+The passwords are only used the first time the database is created. Day to day you don't need them:
+`docker stop oracle-free` / `docker start oracle-free`.
+
+Why not a `.env` file? Compose would read one, and most tutorials use one. But an AI agent runs as you,
+so it can read any file you can, a password file included. Keep the agent away from credentials.
+
+Password rules for this lab: letters, digits and underscore only, start with a letter, 8 to 30 characters.
+Characters like `$ " ' \ @ / # & ! % ; =` or spaces break the container scripts or connection strings.
 
 The steps below do the whole setup by hand, from an empty laptop.
 
@@ -29,7 +40,8 @@ No GPU → small 3–4B CPU models only.
 Security rules for the whole lab:
 - Install only from official sources (winget, Microsoft, Docker, Oracle, Ollama).
 - Oracle (1521) and Ollama (11434) listen on **localhost only**. Nothing is exposed to the network.
-- Passwords live only in `C:\lab\oracle\.env`. Never paste them into chat, notes or screenshots.
+- No password files. You set the passwords in your own terminal; the agent never creates, reads or stores them.
+  Never paste them into chat, notes or screenshots.
 
 Legend: **Change** = modifies your PC · **Admin** = needs an elevated terminal · **Reboot** = needs a restart.
 
@@ -94,76 +106,35 @@ Then in Docker Desktop:
 - Settings → General → **Start Docker Desktop when you sign in** = on (auto-start)
 
 ## Step 5 – Oracle Database Free (AI Vector Search included)
-Change: yes (creates `C:\lab\oracle`, downloads the official image ~4 GB, creates a Docker volume)
+Change: yes (creates `C:\lab\oracle`, downloads the image ~4 GB, creates a Docker volume)
 
-Image: `container-registry.oracle.com/database/free:latest` (official Oracle registry).
+Image: `gvenzl/oracle-free:23.26.3` (Oracle AI Database 26ai Free, community image by Gerald Venzl of Oracle).
 
 Check:
 ```powershell
 docker ps -a --filter name=oracle-free
 ```
 
-### 5a – Folder and passwords (generated locally, never displayed)
-```powershell
-New-Item -ItemType Directory -Force C:\lab\oracle | Out-Null
-Set-Location C:\lab\oracle
-$chars = [char[]]'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789'
-function New-LabPassword {
-  $b = New-Object byte[] 20
-  [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b)
-  'Lab' + (-join ($b | ForEach-Object { $chars[$_ % $chars.Length] })) + '9'
-}
-if (-not (Test-Path .env)) {
-  "ORACLE_PWD=$(New-LabPassword)`nLAB_PWD=$(New-LabPassword)" | Set-Content -Encoding ascii .env
-}
-icacls .env /inheritance:r /grant:r "$($env:USERNAME):F" | Out-Null   # only you can read it
-```
+### 5a – Folder
+Copy `docker-compose.yml` and the `init/` folder from this repo to `C:\lab\oracle`.
 
-### 5b – docker-compose.yml
+### 5b – Passwords (your own terminal, hidden input, no file)
 ```powershell
-@"
-services:
-  oracle:
-    image: container-registry.oracle.com/database/free:latest
-    container_name: oracle-free
-    ports:
-      - "127.0.0.1:1521:1521"      # localhost only
-    environment:
-      ORACLE_PWD: `${ORACLE_PWD}
-    volumes:
-      - oradata:/opt/oracle/oradata
-    restart: unless-stopped         # auto-start with Docker Desktop
-volumes:
-  oradata:
-"@ | Set-Content -Encoding ascii C:\lab\oracle\docker-compose.yml
+Set-Location C:\lab\oracle
+$env:ORACLE_PASSWORD   = [Net.NetworkCredential]::new('', (Read-Host 'SYS/SYSTEM password' -AsSecureString)).Password
+$env:APP_USER_PASSWORD = [Net.NetworkCredential]::new('', (Read-Host 'lab user password'   -AsSecureString)).Password
 ```
 
 ### 5c – Start and wait
 ```powershell
-docker compose -f C:\lab\oracle\docker-compose.yml up -d
-docker logs -f oracle-free      # wait for: DATABASE IS READY TO USE!  (Ctrl+C to stop following)
+docker compose up -d
+docker compose logs -f oracle   # wait for: DATABASE IS READY TO USE!  (Ctrl+C to stop following)
 ```
 
-### 5d – Create application user `lab` (password read from .env, sent over stdin only)
-Runs as SYSDBA via OS authentication inside the container – no SYSTEM password needed.
-```powershell
-$e = Get-Content C:\lab\oracle\.env | ConvertFrom-StringData
-@"
-ALTER SESSION SET CONTAINER = FREEPDB1;
-CREATE USER lab IDENTIFIED BY "$($e.LAB_PWD)" QUOTA UNLIMITED ON users;
-GRANT DB_DEVELOPER_ROLE TO lab;
-BEGIN
-  DBMS_NETWORK_ACL_ADMIN.APPEND_HOST_ACE(
-    host => 'host.docker.internal', lower_port => 11434, upper_port => 11434,
-    ace  => xs`$ace_type(privilege_list => xs`$name_list('http'),
-                        principal_name => 'LAB', principal_type => xs_acl.ptype_db));
-END;
-/
-EXIT
-"@ | docker exec -i oracle-free sqlplus -s / as sysdba
-Remove-Variable e
-```
-The ACL lets `lab` call Ollama (and only Ollama, port 11434) from inside the database.
+On this first start the image creates the user `lab` in FREEPDB1, and the scripts in `init/` run once as SYS:
+they grant `lab` what it needs and add a network ACL, so `lab` may call Ollama (and only Ollama,
+`host.docker.internal` port 11434) from inside the database. Without that ACL the embedding query
+in step 8 fails with ORA-24247.
 
 ## Step 6 – Ollama + models
 Change: yes · licence: MIT
@@ -207,7 +178,7 @@ The extension bundles SQLcl and a JDK. Create two connections (SQL Developer vie
 | lab-system | system | localhost | 1521 | FREEPDB1     |
 | lab-app    | lab    | localhost | 1521 | FREEPDB1     |
 
-Type the passwords from `.env` into the password field yourself; choose "save password" only if you accept it being stored in VS Code's secret storage.
+Type the passwords from your password manager into the password field yourself; choose "save password" only if you accept it being stored in VS Code's secret storage.
 
 ## Step 8 – End-to-end verification
 Change: no (read-only queries)
@@ -254,9 +225,9 @@ Change: no (read-only queries)
 
 ## Stop / disable / remove
 
-- Stop Oracle: `docker compose -f C:\lab\oracle\docker-compose.yml stop`
+- Stop / start Oracle (data is kept, no passwords needed): `docker stop oracle-free` / `docker start oracle-free`
 - Disable Oracle auto-start: `docker update --restart=no oracle-free`
-- Remove Oracle **and its data**: `docker compose -f C:\lab\oracle\docker-compose.yml down -v`
+- Remove Oracle **and its data**: `docker rm -f oracle-free; docker volume rm oracle-free-data`
 - Docker auto-start: Docker Desktop → Settings → General → untick "Start Docker Desktop when you sign in"
 - Ollama auto-start: Settings → Apps → Startup → Ollama off; uninstall with `winget uninstall Ollama.Ollama`
 - WSL memory limit: delete `%USERPROFILE%\.wslconfig`, then `wsl --shutdown`

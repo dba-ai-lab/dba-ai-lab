@@ -1,15 +1,17 @@
 # Oracle AI Database Free (release 23.26, the successor of "23ai Free") for the AI / Vector Search lab.
 # Location on the laptop: C:\lab\oracle\docker-compose.yml
 #
-#   Start : docker compose up -d          (run in C:\lab\oracle)
-#   Logs  : docker compose logs -f oracle (wait for "DATABASE IS READY TO USE!")
-#   Stop  : docker compose stop           (data is kept)
-#   RESET : docker compose down -v        (DELETES the database volume!)
+#   First start: docker compose up -d          (run in C:\lab\oracle, passwords set, see below)
+#   Logs       : docker compose logs -f oracle (wait for "DATABASE IS READY TO USE!")
+#   Daily      : docker stop oracle-free / docker start oracle-free   (no passwords needed, data is kept)
+#   RESET      : docker compose down -v        (DELETES the database volume!)
 #
 # Connect: localhost:1521/FREEPDB1  user system (password = ORACLE_PASSWORD)
 #                                   or user lab (password = APP_USER_PASSWORD)
 #
-# Passwords come from the file ".env" next to this file (copy .env.example).
+# Passwords come from environment variables that YOU set in your own terminal
+# (ORACLE_PASSWORD, APP_USER_PASSWORD), not from a file: an AI agent runs as you
+# and could read any password file. Every docker compose command needs them set.
 # They are only applied the FIRST time the database is created.
 
 name: oracle-lab
@@ -31,10 +33,10 @@ services:
 
     environment:
       # SYS and SYSTEM password
-      ORACLE_PASSWORD: ${ORACLE_PASSWORD:?Set ORACLE_PASSWORD in the .env file}
+      ORACLE_PASSWORD: ${ORACLE_PASSWORD:?Set ORACLE_PASSWORD in your terminal first}
       # Application user, created in FREEPDB1 with DB_DEVELOPER_ROLE
       APP_USER: ${APP_USER:-lab}
-      APP_USER_PASSWORD: ${APP_USER_PASSWORD:?Set APP_USER_PASSWORD in the .env file}
+      APP_USER_PASSWORD: ${APP_USER_PASSWORD:?Set APP_USER_PASSWORD in your terminal first}
 
     volumes:
       # Database files (named volume, lives inside the WSL2 disk -> fast, survives restarts)
