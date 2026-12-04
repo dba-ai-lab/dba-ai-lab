@@ -89,3 +89,5 @@ VS Code re-reads `mcp.json` only when you reopen the window.
 - With `-Keep`: `docker rm -f coldchain-ai-lab`
 - Remove the DAB work folder: `Remove-Item -Recurse -Force .\work`
 - Remove the image: `docker rmi mcr.microsoft.com/mssql/server:2022-latest`
+
+Video: https://youtu.be/ckOCZtGxTpE
