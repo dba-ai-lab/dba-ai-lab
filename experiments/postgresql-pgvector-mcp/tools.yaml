@@ -1,0 +1,23 @@
+sources:
+  support-db:
+    kind: postgres
+    host: 127.0.0.1
+    port: 55432
+    database: support_lab
+    user: support_reader
+    password: ${SUPPORT_READER_PASSWORD}
+tools:
+  ticket-counts-by-queue:
+    kind: postgres-sql
+    source: support-db
+    description: Count tickets in each queue for a given status.
+    parameters:
+      - name: status
+        type: string
+        description: Ticket status, either open or closed.
+    statement: |
+      SELECT queue, count(*) AS ticket_count
+      FROM support.tickets
+      WHERE status = $1
+      GROUP BY queue
+      ORDER BY ticket_count DESC, queue;
