@@ -76,4 +76,5 @@ Point any stdio MCP client at the same config, and give the client process `SUPP
 - With `-Keep`: `docker rm -f pg-ai-lab`
 - Remove the image: `docker rmi pgvector/pgvector:pg17`
 
+Blog post: https://www.dba-ai-lab.com/2026/12/postgresql-ai-i-tested-pgvector-search.html
 Video: https://youtu.be/fP2Uw0_JXOg
