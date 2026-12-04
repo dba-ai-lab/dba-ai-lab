@@ -90,4 +90,5 @@ VS Code re-reads `mcp.json` only when you reopen the window.
 - Remove the DAB work folder: `Remove-Item -Recurse -Force .\work`
 - Remove the image: `docker rmi mcr.microsoft.com/mssql/server:2022-latest`
 
+Blog post: https://www.dba-ai-lab.com/2026/12/sql-server-ai-copilot-drafts-query-mcp.html
 Video: https://youtu.be/ckOCZtGxTpE
