@@ -1,0 +1,22 @@
+{
+  "servers": {
+    "sql-lab": {
+      "type": "stdio",
+      "cwd": "${workspaceFolder}",
+      "command": "dotnet",
+      "args": [
+        "tool",
+        "run",
+        "dab",
+        "--",
+        "start",
+        "--mcp-stdio",
+        "role:lab-reader",
+        "--log-level",
+        "error",
+        "--config",
+        "${workspaceFolder}/dab-config.json"
+      ]
+    }
+  }
+}
