@@ -1,0 +1,45 @@
+# DBA AI Lab
+
+The code behind the [DBA AI Lab](https://www.dba-ai-lab.com) blog and videos.
+
+I'm a DBA testing what AI can and can't do with real databases: Oracle, SQL Server and PostgreSQL.
+Every lab here runs on a 16 GB Windows laptop, and every number in the posts came from these scripts.
+Clone it, break it, run it on your own machine.
+
+**Lab only.** None of this is meant for production. Passwords are generated locally and never stored in the repo.
+
+## What's inside
+
+```
+labs/          test environments: a database you can stand up and point an AI at
+tools/         agents and apps that do a DBA job against those labs
+experiments/   one question, one test, one report
+```
+
+| Folder | What it is | Blog post |
+|---|---|---|
+| [labs/oracle](labs/oracle) | Oracle Database Free in Docker + Ollama + VS Code, step by step | [I Let an AI Agent Build My Oracle AI Lab](https://www.dba-ai-lab.com/2026/11/local-oracle-ai-lab-one-prompt.html) |
+
+More labs and tools land here one at a time.
+Each folder has its own README with setup, security notes and how to stop or remove it.
+
+## Ground rules in every lab
+
+- Databases listen on `127.0.0.1` only.
+- The AI gets the smallest user that can do the job, usually read-only.
+- Secrets live outside the repo (an env file in your user profile or Windows Credential Manager).
+- Software comes from official sources only.
+
+## Found a bug or got a different result?
+
+Open an issue. A different result on different hardware is interesting too.
+
+## Follow the lab
+
+- Blog: [dba-ai-lab.com](https://www.dba-ai-lab.com)
+- YouTube: [@diy_ai_dba](https://www.youtube.com/@diy_ai_dba)
+- X: [@DBA_AI_Lab](https://x.com/DBA_AI_Lab)
+
+## License
+
+[MIT](LICENSE)

@@ -1,0 +1,15 @@
+# secrets and local config
+.env
+*.env
+config.json
+!**/pgadmin/servers.json
+# python / node
+.venv*/
+venv/
+__pycache__/
+*.egg-info/
+node_modules/
+# run output
+logs/
+runs/
+shots/

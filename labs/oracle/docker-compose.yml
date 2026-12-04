@@ -1,0 +1,66 @@
+# Oracle AI Database Free (release 23.26, the successor of "23ai Free") for the AI / Vector Search lab.
+# Location on the laptop: C:\lab\oracle\docker-compose.yml
+#
+#   Start : docker compose up -d          (run in C:\lab\oracle)
+#   Logs  : docker compose logs -f oracle (wait for "DATABASE IS READY TO USE!")
+#   Stop  : docker compose stop           (data is kept)
+#   RESET : docker compose down -v        (DELETES the database volume!)
+#
+# Connect: localhost:1521/FREEPDB1  user system (password = ORACLE_PASSWORD)
+#                                   or user lab (password = APP_USER_PASSWORD)
+#
+# Passwords come from the file ".env" next to this file (copy .env.example).
+# They are only applied the FIRST time the database is created.
+
+name: oracle-lab
+
+services:
+  oracle:
+    # Community image by Gerald Venzl (Oracle), https://github.com/gvenzl/oci-oracle-free
+    # "Regular" flavor of release 23.26.3 (Oracle AI Database 26ai Free, version 23.26.x).
+    # Includes AI Vector Search (VECTOR type, DBMS_VECTOR). Do NOT use a
+    # "-slim" tag (non-relational components removed) or a "-faststart" tag
+    # (bigger image, no benefit when a volume is used).
+    image: gvenzl/oracle-free:23.26.3
+    container_name: oracle-free
+    restart: unless-stopped
+
+    ports:
+      # Published on loopback only: reachable from this laptop, not from the network.
+      - "127.0.0.1:1521:1521"
+
+    environment:
+      # SYS and SYSTEM password
+      ORACLE_PASSWORD: ${ORACLE_PASSWORD:?Set ORACLE_PASSWORD in the .env file}
+      # Application user, created in FREEPDB1 with DB_DEVELOPER_ROLE
+      APP_USER: ${APP_USER:-lab}
+      APP_USER_PASSWORD: ${APP_USER_PASSWORD:?Set APP_USER_PASSWORD in the .env file}
+
+    volumes:
+      # Database files (named volume, lives inside the WSL2 disk -> fast, survives restarts)
+      - oracle-data:/opt/oracle/oradata
+      # *.sql here run once, as SYS in CDB$ROOT, when the database is first created
+      - ./init:/container-entrypoint-initdb.d:ro
+
+    extra_hosts:
+      # Lets the database reach Ollama on the Windows host: http://host.docker.internal:11434
+      - "host.docker.internal:host-gateway"
+
+    # Oracle Free uses at most 2 GB RAM (SGA+PGA) and 2 CPU threads.
+    # 3 GB leaves room for process overhead and stays inside the 6 GB WSL2 VM.
+    mem_limit: 3g
+    cpus: 2
+
+    healthcheck:
+      # Script shipped in the image; healthy when FREEPDB1 is open READ WRITE
+      # and the init scripts have finished.
+      test: ["CMD", "healthcheck.sh"]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+      start_period: 300s
+      start_interval: 5s
+
+volumes:
+  oracle-data:
+    name: oracle-free-data
