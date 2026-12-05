@@ -95,4 +95,5 @@ Your numbers will differ on other hardware. The pattern should not.
 The scenario only touches `labdb`. To start the lab from scratch: `docker compose down -v` in `labs\postgres`
 (this deletes the lab data), then `docker compose up -d --wait`.
 
+Blog post: https://www.dba-ai-lab.com/2026/12/postgresql-ai-i-broke-my-lab-with-one.html
 Video: https://youtu.be/183Jy3_K5_U
