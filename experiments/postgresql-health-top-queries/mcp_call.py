@@ -7,6 +7,7 @@ calls\*.json = [{"tool": "analyze_db_health", "args": {"health_type": "index"}},
 The server is the lab's pglab-mcp container: SSE on 127.0.0.1:8000, restricted mode, role mcp_reader.
 """
 import asyncio
+import os
 import json
 import sys
 import time
@@ -15,7 +16,7 @@ from datetime import datetime, timezone
 from mcp import ClientSession
 from mcp.client.sse import sse_client
 
-URL = "http://127.0.0.1:8000/sse"
+URL = os.environ.get("MCP_URL", "http://127.0.0.1:8000/sse")   # the lab default
 
 
 def _get(obj, *names, default=None):

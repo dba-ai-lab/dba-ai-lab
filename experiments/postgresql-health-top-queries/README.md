@@ -72,6 +72,9 @@ docker exec pglab-postgres psql -U postgres -d labdb -c "SELECT pg_stat_statemen
 | HOT renewals after dropping the unused index | most of them | 61,558 of 67,242 (91.5 %) |
 | Full health check after the fixes | clean | still crashed on the same schema lookup (tool bug), every section clean |
 
+Re-tested on 2026-12-05 from a fresh clone of this repo (new lab, both app days at 120 s): same failures, same findings,
+92.7 % sequence, 0 HOT before / 84 % HOT after, 220.6 → 1,853.8 tps.
+
 Your numbers will differ on other hardware. The pattern should not.
 
 ## Things to know
@@ -81,6 +84,10 @@ Your numbers will differ on other hardware. The pattern should not.
 - The MCP server's own queries (marked `/* crystaldba */`) show up in `pg_stat_statements` too.
 - `hypothetical_indexes` worked with `"table": "loans"` and failed with `"library.loans"`.
 - On a big table, `ALTER COLUMN ... TYPE bigint` rewrites the table under an exclusive lock. Plan a window.
+- The index advisor's picks can change between runs: my first run suggested `loans(returned_on, member_id)`,
+  a clean re-run suggested `loans(returned_on, member_id, book_id)`. I used partial indexes either way.
+- Running a second copy of the lab next to the first one? `run-workload.ps1 -Container <name>` and the
+  `MCP_URL` environment variable (default `http://127.0.0.1:8000/sse`) point the scripts at it.
 - The duplicate holds stay in the table. Whether a member may hold the same book twice is the app team's call.
 
 ## Undo
