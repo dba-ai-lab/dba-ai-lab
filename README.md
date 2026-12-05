@@ -25,6 +25,7 @@ experiments/   one question, one test, one report
 | [labs/postgres](labs/postgres) | PostgreSQL 17 + pgvector + pgAdmin, MCP server for VS Code | [A PostgreSQL Lab for AI Tests](https://www.dba-ai-lab.com/2026/11/postgresql-ai-lab-docker-pgadmin-mcp-vscode.html) |
 | [experiments/postgresql-health-top-queries](experiments/postgresql-health-top-queries) | A rushed release, an AI health check over read-only MCP, top queries from pg_stat_statements, every fix measured with pgbench | [PostgreSQL + AI: I Broke My Lab With One Release, Then Let an AI Run the Health Check](https://www.dba-ai-lab.com/2026/12/postgresql-ai-i-broke-my-lab-with-one.html) |
 | [experiments/oracle-apex-ai-assistant](experiments/oracle-apex-ai-assistant) | APEX 26.2 AI Assistant on a local Ollama model: the DBA setup (ORDS, one-host ACL, token budget), four real prompts checked against a truth query | [I Set Up the Oracle APEX AI Assistant From Zero. Then I Checked Its SQL.](https://www.dba-ai-lab.com/2026/12/i-set-up-oracle-apex-ai-assistant-from.html) |
+| [tools/oracle-morning-agent](tools/oracle-morning-agent) | Read-only morning checks, a local model reads them, HTML report by mail | [I Built an AI Agent That Does My Oracle Morning Check](https://www.dba-ai-lab.com/2026/12/i-built-ai-agent-that-does-my-oracle.html) |
 
 More labs and tools land here one at a time.
 Each folder has its own README with setup, security notes and how to stop or remove it.

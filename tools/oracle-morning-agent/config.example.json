@@ -1,0 +1,12 @@
+{
+  "dsn": "localhost:1521/FREEPDB1",
+  "db_user": "DBA_MORNING",
+  "keyring_service": "oracle-morning-agent",
+  "ollama_url": "http://localhost:11434",
+  "ollama_model": "gemma3:4b",
+  "smtp_host": "localhost",
+  "smtp_port": 1025,
+  "smtp_starttls": false,
+  "mail_from": "oracle-morning-agent@lab.example",
+  "mail_to": ["dba-team@lab.example"]
+}
