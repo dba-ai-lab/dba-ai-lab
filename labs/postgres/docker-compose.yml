@@ -1,0 +1,92 @@
+﻿# PostgreSQL AI Lab - PostgreSQL 17 (with pgvector) + pgAdmin 4 for AI / MCP tests.
+# Every port is bound to 127.0.0.1 only, so nothing is exposed to the network.
+# Memory limits are sized for a 16 GB laptop that also runs other lab containers.
+# Secrets live OUTSIDE the project folder in %USERPROFILE%\.pglab (made by tools/new-secrets.ps1),
+# because Copilot agent mode can read files in the workspace without asking.
+name: pglab
+
+services:
+  postgres:
+    build: ./postgres
+    image: pglab/postgres:17-hypopg
+    container_name: pglab-postgres
+    hostname: pglab
+    restart: unless-stopped
+    env_file: ["${USERPROFILE}/.pglab/postgres.env"]   # POSTGRES_PASSWORD, MCP_READER_PASSWORD
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: labdb
+    command:
+      - postgres
+      - -c
+      - shared_buffers=256MB
+      - -c
+      - work_mem=8MB
+      - -c
+      - shared_preload_libraries=pg_stat_statements
+      - -c
+      - pg_stat_statements.track=all
+      - -c
+      - track_io_timing=on
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+      - ./sql:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      # TCP check: the temporary server used while loading init scripts listens on the socket only.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d labdb"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 60s
+    mem_limit: 1g
+    networks: [pglab-net]
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: pglab-pgadmin
+    restart: unless-stopped
+    env_file: ["${USERPROFILE}/.pglab/pgadmin.env"]    # PGADMIN_DEFAULT_PASSWORD
+    environment:
+      # Desktop mode: no pgAdmin login. Safe only because the port is bound to 127.0.0.1.
+      PGADMIN_DEFAULT_EMAIL: lab@example.com
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: "False"
+      PGADMIN_CONFIG_UPGRADE_CHECK_ENABLED: "False"
+    ports:
+      - "127.0.0.1:5050:80"
+    volumes:
+      - pgadmin-data:/var/lib/pgadmin
+      - ./pgadmin/servers.json:/pgadmin4/servers.json:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    mem_limit: 512m
+    networks: [pglab-net]
+
+  mcp:
+    # Postgres MCP Pro over SSE, always on. No auth in this transport, so the port is bound to 127.0.0.1 only.
+    # It logs in as the read-only role mcp_reader (DATABASE_URI comes from %USERPROFILE%\.pglab\mcp.env).
+    image: crystaldba/postgres-mcp:latest
+    container_name: pglab-mcp
+    restart: unless-stopped
+    env_file: ["${USERPROFILE}/.pglab/mcp.env"]
+    command: ["--access-mode=restricted", "--transport=sse", "--sse-host=0.0.0.0", "--sse-port=8000"]
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    mem_limit: 256m
+    networks: [pglab-net]
+
+volumes:
+  pg-data:
+    name: pglab-pg-data
+  pgadmin-data:
+    name: pglab-pgadmin-data
+
+networks:
+  pglab-net:
+    name: pglab-net

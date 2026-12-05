@@ -1,0 +1,14 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "PostgreSQL AI Lab",
+      "Group": "Lab",
+      "Host": "postgres",
+      "Port": 5432,
+      "MaintenanceDB": "labdb",
+      "Username": "postgres",
+      "SSLMode": "prefer",
+      "Comment": "Local lab container pglab-postgres (Docker network pglab-net)"
+    }
+  }
+}

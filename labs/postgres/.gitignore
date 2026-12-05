@@ -1,0 +1,7 @@
+.env
+.pglab/
+.venv/
+docs/logs/
+__pycache__/
+mcp.env
+.venv-bridge/

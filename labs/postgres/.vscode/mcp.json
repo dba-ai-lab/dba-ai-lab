@@ -1,0 +1,14 @@
+{
+  // Postgres MCP Pro for the PostgreSQL AI Lab.
+  // The server runs as the always-on container pglab-mcp (docker-compose.yml): SSE on 127.0.0.1:8000 only,
+  // read-only role mcp_reader, --access-mode=restricted. No password in this file (it lives in mcp.env).
+  // VS Code reaches it through a tiny stdio bridge (tools/mcp_bridge.py), because the server's old MCP
+  // library crashes on VS Code's newer "server/discover" request.
+  "servers": {
+    "postgres-lab": {
+      "type": "stdio",
+      "command": "${workspaceFolder}/.venv-bridge/Scripts/python.exe",
+      "args": ["${workspaceFolder}/tools/mcp_bridge.py"]
+    }
+  }
+}
