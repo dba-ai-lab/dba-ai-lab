@@ -1,0 +1,1 @@
+[{"tool":"explain_query","args":{"sql":"SELECT l.loan_id, b.title, l.due_on FROM library.loans l JOIN library.books b ON b.book_id = l.book_id WHERE l.member_id = 4711 AND l.returned_on IS NULL ORDER BY l.due_on","hypothetical_indexes":[{"table":"loans","columns":["member_id"]}]}}]

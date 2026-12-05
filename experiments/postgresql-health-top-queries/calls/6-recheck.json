@@ -1,0 +1,4 @@
+[{"tool":"analyze_db_health","args":{"health_type":"all"}},
+ {"tool":"get_top_queries","args":{"sort_by":"total_time","limit":5}},
+ {"tool":"execute_sql","args":{"sql":"SELECT relname, n_tup_upd, n_tup_hot_upd, n_dead_tup, last_autovacuum FROM pg_stat_user_tables WHERE relname = 'loans'"}},
+ {"tool":"execute_sql","args":{"sql":"SELECT indexrelname AS index, idx_scan, pg_size_pretty(pg_relation_size(indexrelid)) AS size FROM pg_stat_user_indexes WHERE indexrelname IN ('loans_open_member_idx', 'holds_waiting_book_idx')"}}]

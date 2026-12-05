@@ -1,0 +1,3 @@
+[{"tool":"execute_sql","args":{"sql":"SELECT s.relname, c.reltuples::bigint AS est_rows, s.n_live_tup, s.n_dead_tup, s.n_tup_upd, s.n_tup_hot_upd, s.last_autovacuum, c.reloptions FROM pg_stat_user_tables s JOIN pg_class c ON c.oid = s.relid ORDER BY s.n_dead_tup DESC"}},
+ {"tool":"execute_sql","args":{"sql":"SELECT indexrelname AS index, idx_scan, pg_size_pretty(pg_relation_size(indexrelid)) AS size FROM pg_stat_user_indexes WHERE relname = 'loans' ORDER BY idx_scan"}},
+ {"tool":"execute_sql","args":{"sql":"SELECT stats_reset FROM pg_stat_database WHERE datname = current_database()"}}]

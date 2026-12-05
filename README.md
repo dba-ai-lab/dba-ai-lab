@@ -23,6 +23,7 @@ experiments/   one question, one test, one report
 | [experiments/postgresql-pgvector-mcp](experiments/postgresql-pgvector-mcp) | pgvector cosine search and a read-only MCP Toolbox tool on PostgreSQL 17 | [PostgreSQL + AI: I Tested pgvector Search and a Read-Only MCP Tool](https://www.dba-ai-lab.com/2026/12/postgresql-ai-i-tested-pgvector-search.html) |
 | [experiments/sqlserver-copilot-mcp](experiments/sqlserver-copilot-mcp) | A T-SQL report Copilot drafts and I review, then served read-only through SQL MCP Server (Data API builder) | [SQL Server + AI: Copilot Drafts the Query, MCP Serves the Report](https://www.dba-ai-lab.com/2026/12/sql-server-ai-copilot-drafts-query-mcp.html) |
 | [labs/postgres](labs/postgres) | PostgreSQL 17 + pgvector + pgAdmin, MCP server for VS Code | [A PostgreSQL Lab for AI Tests](https://www.dba-ai-lab.com/2026/11/postgresql-ai-lab-docker-pgadmin-mcp-vscode.html) |
+| [experiments/postgresql-health-top-queries](experiments/postgresql-health-top-queries) | A rushed release, an AI health check over read-only MCP, top queries from pg_stat_statements, every fix measured with pgbench | [Video](https://youtu.be/183Jy3_K5_U) (blog post coming) |
 
 More labs and tools land here one at a time.
 Each folder has its own README with setup, security notes and how to stop or remove it.

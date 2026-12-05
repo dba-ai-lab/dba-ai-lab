@@ -1,0 +1,2 @@
+[{"tool":"get_top_queries","args":{"sort_by":"total_time","limit":5}},
+ {"tool":"get_top_queries","args":{"sort_by":"mean_time","limit":5}}]
