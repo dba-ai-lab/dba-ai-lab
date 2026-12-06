@@ -1,0 +1,67 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{background:#0B1220;color:#E6EAF0;font-family:Segoe UI,Arial,sans-serif;margin:0;padding:22px 40px;font-size:15px;line-height:1.5}
+.hd{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid #1E2A40;padding-bottom:10px;margin-bottom:6px}
+.hd b{font-size:24px;color:#20D6C7}.hd span{color:#8A97AB;font-size:13px}.tag{margin-left:auto;color:#8A97AB;font-size:12px}
+h2{font-size:19px;color:#F4F6F8;margin:22px 0 8px}h3,h4{font-size:16px;margin:14px 0 6px}
+code{background:#16213A;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:13.5px;color:#F2C97D}
+.codeblock{background:#0E1626;border:1px solid #1E2A40;border-radius:8px;margin:8px 0}.cb-lang{color:#8A97AB;font-size:11px;padding:4px 10px}
+pre{margin:0;padding:4px 14px 10px;font-family:Consolas,monospace;font-size:13px;white-space:pre-wrap}
+table.mdt{border-collapse:collapse;margin:8px 0}table.mdt td,table.mdt th{border:1px solid #1E2A40;padding:4px 8px;font-size:13.5px}
+li{margin:3px 0}strong{color:#fff}.kw{color:#569CD6}.str{color:#CE9178}.num{color:#B5CEA8}.cm{color:#6A9955}</style></head><body>
+<div class="hd"><b>Claude Haiku 5.5</b><span>Anthropic cloud · Claude Code sub-agent</span><span class="tag">real answer · answers/claude-haiku-5-5.md</span></div><h2>PharmaRx: root causes, fixes, and verification</h2><h2>1. Pharmacy portal report (GetPharmacyFills), hospital pharmacy slow</h2><p><strong>Root cause: parameter sniffing.</strong> The plan was compiled for <code>@PharmacyID = 517</code> (about 300 rows per pharmacy) and reused for pharmacy 1 (about 900,000 rows). The compiled estimate was 106.79 rows, but the runtime returned 98,010. The optimizer chose an index seek plus a key lookup per row, which is cheap for small pharmacies and expensive here. The index <code>IX_Rx_Pharmacy_FilledAt</code> holds only <code>(PharmacyID, FilledAt)</code>, so <code>PatientRef</code>, <code>DrugCode</code>, <code>Qty</code> and <code>Notes</code> each require a lookup.</p><p><strong>Evidence:</strong></p><ul><li style="margin-left:0px"><code>ParameterCompiledValue=(517)</code> versus <code>ParameterRuntimeValue=(1)</code>.</li><li style="margin-left:0px">Key Lookup: estimated 1 row, actual 98,010 rows, 98,010 executions.</li><li style="margin-left:0px"><code>logical reads 300411</code>, <code>elapsed time = 1934 ms</code>.</li><li style="margin-left:0px">The plan cache was empty and the first call at 08:55 was for pharmacy 517, which matches "every time since 08:55".</li></ul><p><strong>Fix:</strong></p><div class="codeblock"><div class="cb-lang">sql</div><pre><span class="t-k">CREATE</span> NONCLUSTERED INDEX IX_Rx_Pharmacy_FilledAt <span class="t-k">ON</span> dbo.Prescriptions (PharmacyID, FilledAt)
+  INCLUDE (PatientRef, DrugCode, Qty, Notes)
+  <span class="t-k">WITH</span> (DROP_EXISTING = <span class="t-k">ON</span>, ONLINE = <span class="t-k">ON</span>);
+GO
+<span class="t-k">CREATE</span> <span class="t-k">OR</span> <span class="t-k">ALTER</span> PROCEDURE dbo.GetPharmacyFills @PharmacyID int, @Since datetime2(<span class="t-n">0</span>)
+<span class="t-k">AS</span>
+<span class="t-k">SELECT</span> p.PrescriptionID, p.PatientRef, p.DrugCode, p.FilledAt, p.Qty, p.Notes
+<span class="t-k">FROM</span> dbo.Prescriptions p
+<span class="t-k">WHERE</span> p.PharmacyID = @PharmacyID <span class="t-k">AND</span> p.FilledAt &gt;= @Since
+<span class="t-k">ORDER</span> <span class="t-k">BY</span> p.FilledAt <span class="t-k">DESC</span>
+OPTION (RECOMPILE);
+GO</pre></div><p>The covering index removes the key lookups. <code>OPTION (RECOMPILE)</code> stops the 517 plan from being reused for pharmacy 1. The compile cost is small for a portal report.</p><p><strong>Verification:</strong> Run <code>SET STATISTICS IO, TIME ON</code> and capture actual plans for <code>@PharmacyID = 1</code> and <code>517</code>. Expect no Key Lookup operator, and logical reads for pharmacy 1 far below 300,411. Confirm the new index is used in the plan.</p><h2>2. Call center lookup (GetPatientRx), about 450 ms for one row</h2><p><strong>Root cause: implicit conversion on the column.</strong> The procedure parameter is <code>nvarchar(20)</code>, but <code>PatientRef</code> is <code>varchar(20)</code>. Because <code>nvarchar</code> has higher precedence, SQL Server converts the column (<code>CONVERT_IMPLICIT(nvarchar(20), PatientRef)</code>). The predicate is no longer SARGable, so <code>IX_Rx_PatientRef</code> is scanned instead of sought.</p><p><strong>Evidence:</strong></p><ul><li style="margin-left:0px">The plan shows <code>Index Scan (IX_Rx_PatientRef)</code> for a one-row result.</li><li style="margin-left:0px">Warning: <code>PlanAffectingConvert ConvertIssue="Seek Plan"</code> on <code>CONVERT_IMPLICIT(nvarchar(20),[PatientRef],0)</code>.</li><li style="margin-left:0px"><code>logical reads 3582</code>, <code>CPU time = 300 ms</code>, <code>elapsed time = 449 ms</code>.</li></ul><p><strong>Fix:</strong></p><div class="codeblock"><div class="cb-lang">sql</div><pre><span class="t-k">CREATE</span> <span class="t-k">OR</span> <span class="t-k">ALTER</span> PROCEDURE dbo.GetPatientRx @PatientRef varchar(<span class="t-n">20</span>)
+<span class="t-k">AS</span>
+<span class="t-k">SELECT</span> PrescriptionID, PharmacyID, DrugCode, FilledAt, Status
+<span class="t-k">FROM</span> dbo.Prescriptions
+<span class="t-k">WHERE</span> PatientRef = @PatientRef;
+GO</pre></div><p>The app's <code>nvarchar</code> value is now converted on the parameter side, not the column. The sample value <code>PT-0012345</code> is ASCII, so nothing is lost. If any patient references can contain non-ASCII characters, validate them before deploying.</p><p><strong>Verification:</strong> Run <code>EXEC dbo.GetPatientRx @PatientRef = N'PT-0012345'</code> with <code>STATISTICS IO</code>. Expect an Index Seek on <code>IX_Rx_PatientRef</code> with a key lookup, and logical reads far below 3582. Check the actual plan XML for the absence of <code>PlanAffectingConvert</code> and <code>CONVERT_IMPLICIT</code>.</p><h2>3. Night batch: error 1205, then error 3930 on every CancelRx</h2><p><strong>Root cause: opposite lock order.</strong> <code>FillRx</code> updates <code>Inventory</code> then <code>Prescriptions</code>, with a 50 ms <code>WAITFOR</code> holding X locks in between. <code>CancelRx</code> updates <code>Prescriptions</code> then <code>Inventory</code>. The deadlock graph confirms the cycle:</p><ul><li style="margin-left:0px">spid 52 (FillRx) owns the X key on <code>PK_Inventory</code> and waits for the <code>Prescriptions</code> key.</li><li style="margin-left:0px">spid 56 (CancelRx) owns the <code>Prescriptions</code> key and waits for the <code>Inventory</code> key.</li><li style="margin-left:0px">SQL Server chose spid 56 as the victim, which matches the first <code>CancelRx: error 1205</code>.</li></ul><p><strong>Why 3930 repeats:</strong> Neither procedure uses <code>SET XACT_ABORT ON</code> or error handling. Both deadlock processes report <code>trancount="2"</code>, yet the batch has no explicit <code>BEGIN TRAN</code>. The evidence does not show where the extra open transaction comes from, but it means the session was not clean. After the victim error, the session's transaction stayed uncommittable, so each later <code>CancelRx</code> failed at <code>COMMIT</code> with 3930 (29 times), and the batch ended with 3998.</p><p><strong>Fix:</strong> Use one lock order, <code>Inventory</code> then <code>Prescriptions</code>, in both procedures. Add <code>XACT_ABORT ON</code>, roll back in <code>CATCH</code>, and retry only on 1205. Remove the test <code>WAITFOR</code> from inside the transaction.</p><div class="codeblock"><div class="cb-lang">sql</div><pre><span class="t-k">CREATE</span> <span class="t-k">OR</span> <span class="t-k">ALTER</span> PROCEDURE dbo.FillRx @PrescriptionID int, @PharmacyID int, @DrugCode varchar(<span class="t-n">12</span>)
+<span class="t-k">AS</span>
+<span class="t-k">SET</span> NOCOUNT <span class="t-k">ON</span>;
+<span class="t-k">SET</span> XACT_ABORT <span class="t-k">ON</span>;
+<span class="t-k">DECLARE</span> @try int = <span class="t-n">0</span>;
+WHILE <span class="t-n">1</span> = <span class="t-n">1</span>
+<span class="t-k">BEGIN</span>
+  <span class="t-k">BEGIN</span> TRY
+    <span class="t-k">BEGIN</span> TRAN;
+      <span class="t-k">UPDATE</span> dbo.Inventory <span class="t-k">SET</span> OnHand = OnHand - <span class="t-n">1</span> <span class="t-k">WHERE</span> PharmacyID = @PharmacyID <span class="t-k">AND</span> DrugCode = @DrugCode;
+      <span class="t-k">UPDATE</span> dbo.Prescriptions <span class="t-k">SET</span> Status = <span class="t-s">'F'</span> <span class="t-k">WHERE</span> PrescriptionID = @PrescriptionID;
+    COMMIT;
+    RETURN <span class="t-n">0</span>;
+  <span class="t-k">END</span> TRY
+  <span class="t-k">BEGIN</span> CATCH
+    IF XACT_STATE() &lt;&gt; <span class="t-n">0</span> ROLLBACK;
+    IF ERROR_NUMBER() = <span class="t-n">1205</span> <span class="t-k">AND</span> @try &lt; <span class="t-n">3</span> <span class="t-k">BEGIN</span> <span class="t-k">SET</span> @try += <span class="t-n">1</span>; CONTINUE; <span class="t-k">END</span>
+    THROW;
+  <span class="t-k">END</span> CATCH
+<span class="t-k">END</span>
+GO
+<span class="t-k">CREATE</span> <span class="t-k">OR</span> <span class="t-k">ALTER</span> PROCEDURE dbo.CancelRx @PrescriptionID int, @PharmacyID int, @DrugCode varchar(<span class="t-n">12</span>)
+<span class="t-k">AS</span>
+<span class="t-k">SET</span> NOCOUNT <span class="t-k">ON</span>;
+<span class="t-k">SET</span> XACT_ABORT <span class="t-k">ON</span>;
+<span class="t-k">DECLARE</span> @try int = <span class="t-n">0</span>;
+WHILE <span class="t-n">1</span> = <span class="t-n">1</span>
+<span class="t-k">BEGIN</span>
+  <span class="t-k">BEGIN</span> TRY
+    <span class="t-k">BEGIN</span> TRAN;
+      <span class="t-k">UPDATE</span> dbo.Inventory <span class="t-k">SET</span> OnHand = OnHand + <span class="t-n">1</span> <span class="t-k">WHERE</span> PharmacyID = @PharmacyID <span class="t-k">AND</span> DrugCode = @DrugCode;
+      <span class="t-k">UPDATE</span> dbo.Prescriptions <span class="t-k">SET</span> Status = <span class="t-s">'C'</span> <span class="t-k">WHERE</span> PrescriptionID = @PrescriptionID;
+    COMMIT;
+    RETURN <span class="t-n">0</span>;
+  <span class="t-k">END</span> TRY
+  <span class="t-k">BEGIN</span> CATCH
+    IF XACT_STATE() &lt;&gt; <span class="t-n">0</span> ROLLBACK;
+    IF ERROR_NUMBER() = <span class="t-n">1205</span> <span class="t-k">AND</span> @try &lt; <span class="t-n">3</span> <span class="t-k">BEGIN</span> <span class="t-k">SET</span> @try += <span class="t-n">1</span>; CONTINUE; <span class="t-k">END</span>
+    THROW;
+  <span class="t-k">END</span> CATCH
+<span class="t-k">END</span>
+GO</pre></div><p><strong>Verification:</strong></p><ul><li style="margin-left:0px">Rerun the same two-session reproduction (30 loops on prescription 4004, pharmacy 1, AMX500). Expect no 3930 or 3998 messages, and no 1205 that is not retried successfully.</li><li style="margin-left:0px">Check <code>@@TRANCOUNT</code> is 0 after each call and at batch end.</li><li style="margin-left:0px">Compare <code>OnHand</code> before and after: equal fills and cancels should net to zero.</li><li style="margin-left:0px">Confirm no new <code>xml_deadlock_report</code> events appear in <code>system_health</code>.</li><li style="margin-left:0px">Also find and close the source of the leftover open transaction (trancount 2), since the evidence does not show it.</li></ul></body></html>

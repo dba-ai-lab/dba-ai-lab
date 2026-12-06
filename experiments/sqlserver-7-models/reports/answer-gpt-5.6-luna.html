@@ -1,0 +1,109 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{background:#0B1220;color:#E6EAF0;font-family:Segoe UI,Arial,sans-serif;margin:0;padding:22px 40px;font-size:15px;line-height:1.5}
+.hd{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid #1E2A40;padding-bottom:10px;margin-bottom:6px}
+.hd b{font-size:24px;color:#20D6C7}.hd span{color:#8A97AB;font-size:13px}.tag{margin-left:auto;color:#8A97AB;font-size:12px}
+h2{font-size:19px;color:#F4F6F8;margin:22px 0 8px}h3,h4{font-size:16px;margin:14px 0 6px}
+code{background:#16213A;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:13.5px;color:#F2C97D}
+.codeblock{background:#0E1626;border:1px solid #1E2A40;border-radius:8px;margin:8px 0}.cb-lang{color:#8A97AB;font-size:11px;padding:4px 10px}
+pre{margin:0;padding:4px 14px 10px;font-family:Consolas,monospace;font-size:13px;white-space:pre-wrap}
+table.mdt{border-collapse:collapse;margin:8px 0}table.mdt td,table.mdt th{border:1px solid #1E2A40;padding:4px 8px;font-size:13.5px}
+li{margin:3px 0}strong{color:#fff}.kw{color:#569CD6}.str{color:#CE9178}.num{color:#B5CEA8}.cm{color:#6A9955}</style></head><body>
+<div class="hd"><b>GPT-5.6-luna</b><span>OpenAI cloud · codex exec</span><span class="tag">real answer · answers/gpt-5.6-luna.md</span></div><h2>1. <code>dbo.GetPharmacyFills</code></h2><p><strong>Root cause:</strong> Parameter sniffing combined with non-covering index lookups. The plan was compiled for small pharmacy 517, then reused for hospital pharmacy 1.</p><p><strong>Evidence:</strong></p><ul><li style="margin-left:0px">Compiled value: <code>@PharmacyID = 517</code>; runtime value: <code>1</code>.</li><li style="margin-left:0px">Estimated rows: <code>106.79</code>; actual rows: <code>98,010</code>.</li><li style="margin-left:0px"><code>98,010</code> clustered key lookups.</li><li style="margin-left:0px"><code>300,411</code> logical reads and 1,063 ms CPU.</li></ul><p><strong>Fix:</strong></p><div class="codeblock"><div class="cb-lang">sql</div><pre><span class="t-k">CREATE</span> INDEX IX_Rx_Pharmacy_FilledAt_Covering
+<span class="t-k">ON</span> dbo.Prescriptions (PharmacyID, FilledAt)
+INCLUDE (PrescriptionID, PatientRef, DrugCode, Qty, Notes);
+GO
+
+<span class="t-k">CREATE</span> <span class="t-k">OR</span> <span class="t-k">ALTER</span> PROCEDURE dbo.GetPharmacyFills
+    @PharmacyID int,
+    @Since datetime2(<span class="t-n">0</span>)
+<span class="t-k">AS</span>
+<span class="t-k">BEGIN</span>
+    <span class="t-k">SET</span> NOCOUNT <span class="t-k">ON</span>;
+
+    <span class="t-k">SELECT</span>
+        p.PrescriptionID,
+        p.PatientRef,
+        p.DrugCode,
+        p.FilledAt,
+        p.Qty,
+        p.Notes
+    <span class="t-k">FROM</span> dbo.Prescriptions <span class="t-k">AS</span> p
+    <span class="t-k">WHERE</span> p.PharmacyID = @PharmacyID
+      <span class="t-k">AND</span> p.FilledAt &gt;= @Since
+    <span class="t-k">ORDER</span> <span class="t-k">BY</span> p.FilledAt <span class="t-k">DESC</span>
+    OPTION (RECOMPILE);
+<span class="t-k">END</span>;
+GO</pre></div><p><strong>Verification:</strong> Execute for both a small pharmacy and pharmacy 1 with actual plans and <code>STATISTICS IO, TIME</code>. Confirm the plan is compiled for the current parameter, estimates are appropriate, the key lookup is absent, and logical reads/CPU are materially lower.</p><p>---</p><h2>2. <code>dbo.GetPatientRx</code></h2><p><strong>Root cause:</strong> Implicit conversion prevents an efficient seek. The procedure parameter is <code>nvarchar</code>, while the indexed column is <code>varchar</code>.</p><p><strong>Evidence:</strong></p><div class="codeblock"><div class="cb-lang">text</div><pre>CONVERT_IMPLICIT(nvarchar(20), Prescriptions.PatientRef, 0)
+    = @PatientRef</pre></div><p>The plan shows an <code>Index Scan</code>, 3,582 logical reads, and 300 ms CPU despite returning one row.</p><p><strong>Fix:</strong></p><div class="codeblock"><div class="cb-lang">sql</div><pre><span class="t-k">CREATE</span> <span class="t-k">OR</span> <span class="t-k">ALTER</span> PROCEDURE dbo.GetPatientRx
+    @PatientRef varchar(<span class="t-n">20</span>)
+<span class="t-k">AS</span>
+<span class="t-k">BEGIN</span>
+    <span class="t-k">SET</span> NOCOUNT <span class="t-k">ON</span>;
+
+    <span class="t-k">SELECT</span>
+        PrescriptionID,
+        PharmacyID,
+        DrugCode,
+        FilledAt,
+        Status
+    <span class="t-k">FROM</span> dbo.Prescriptions
+    <span class="t-k">WHERE</span> PatientRef = @PatientRef;
+<span class="t-k">END</span>;
+GO</pre></div><p><strong>Verification:</strong> Execute with a matching value and inspect the actual plan. Confirm an index seek on <code>IX_Rx_PatientRef</code>, no plan-affecting conversion warning, and substantially fewer logical reads.</p><p>---</p><h2>3. <code>dbo.FillRx</code> / <code>dbo.CancelRx</code></h2><p><strong>Root cause:</strong> The procedures acquire locks in opposite orders:</p><ul><li style="margin-left:0px"><code>FillRx</code>: <code>Inventory</code> then <code>Prescriptions</code></li><li style="margin-left:0px"><code>CancelRx</code>: <code>Prescriptions</code> then <code>Inventory</code></li></ul><p><strong>Evidence:</strong> The deadlock graph shows:</p><ul><li style="margin-left:0px"><code>FillRx</code> owns an <code>Inventory</code> lock and waits for <code>Prescriptions</code>.</li><li style="margin-left:0px"><code>CancelRx</code> owns a <code>Prescriptions</code> lock and waits for <code>Inventory</code>.</li><li style="margin-left:0px">The cycle produces error 1205.</li></ul><p>The CATCH blocks only print the error and do not roll back. Error 3930 and final error 3998 prove an uncommittable transaction remained active.</p><p><strong>Fix:</strong></p><div class="codeblock"><div class="cb-lang">sql</div><pre><span class="t-k">CREATE</span> <span class="t-k">OR</span> <span class="t-k">ALTER</span> PROCEDURE dbo.FillRx
+    @PrescriptionID int,
+    @PharmacyID int,
+    @DrugCode varchar(<span class="t-n">12</span>)
+<span class="t-k">AS</span>
+<span class="t-k">BEGIN</span>
+    <span class="t-k">SET</span> NOCOUNT <span class="t-k">ON</span>;
+    <span class="t-k">SET</span> XACT_ABORT <span class="t-k">ON</span>;
+
+    <span class="t-k">BEGIN</span> TRY
+        <span class="t-k">BEGIN</span> TRAN;
+
+        <span class="t-k">UPDATE</span> dbo.Prescriptions
+        <span class="t-k">SET</span> Status = <span class="t-s">'F'</span>
+        <span class="t-k">WHERE</span> PrescriptionID = @PrescriptionID;
+
+        <span class="t-k">UPDATE</span> dbo.Inventory
+        <span class="t-k">SET</span> OnHand = OnHand - <span class="t-n">1</span>
+        <span class="t-k">WHERE</span> PharmacyID = @PharmacyID
+          <span class="t-k">AND</span> DrugCode = @DrugCode;
+
+        COMMIT;
+    <span class="t-k">END</span> TRY
+    <span class="t-k">BEGIN</span> CATCH
+        IF XACT_STATE() &lt;&gt; <span class="t-n">0</span> ROLLBACK;
+        THROW;
+    <span class="t-k">END</span> CATCH;
+<span class="t-k">END</span>;
+GO
+
+<span class="t-k">CREATE</span> <span class="t-k">OR</span> <span class="t-k">ALTER</span> PROCEDURE dbo.CancelRx
+    @PrescriptionID int,
+    @PharmacyID int,
+    @DrugCode varchar(<span class="t-n">12</span>)
+<span class="t-k">AS</span>
+<span class="t-k">BEGIN</span>
+    <span class="t-k">SET</span> NOCOUNT <span class="t-k">ON</span>;
+    <span class="t-k">SET</span> XACT_ABORT <span class="t-k">ON</span>;
+
+    <span class="t-k">BEGIN</span> TRY
+        <span class="t-k">BEGIN</span> TRAN;
+
+        <span class="t-k">UPDATE</span> dbo.Prescriptions
+        <span class="t-k">SET</span> Status = <span class="t-s">'C'</span>
+        <span class="t-k">WHERE</span> PrescriptionID = @PrescriptionID;
+
+        <span class="t-k">UPDATE</span> dbo.Inventory
+        <span class="t-k">SET</span> OnHand = OnHand + <span class="t-n">1</span>
+        <span class="t-k">WHERE</span> PharmacyID = @PharmacyID
+          <span class="t-k">AND</span> DrugCode = @DrugCode;
+
+        COMMIT;
+    <span class="t-k">END</span> TRY
+    <span class="t-k">BEGIN</span> CATCH
+        IF XACT_STATE() &lt;&gt; <span class="t-n">0</span> ROLLBACK;
+        THROW;
+    <span class="t-k">END</span> CATCH;
+<span class="t-k">END</span>;
+GO</pre></div><p><strong>Verification:</strong> Run the concurrent batch again and confirm no 1205, 3930, or 3998 errors occur. Confirm both procedures complete, transactions commit, and <code>@@TRANCOUNT</code> is zero after each call.</p></body></html>

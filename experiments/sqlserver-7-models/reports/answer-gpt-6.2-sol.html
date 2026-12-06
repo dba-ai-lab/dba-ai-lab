@@ -1,0 +1,85 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{background:#0B1220;color:#E6EAF0;font-family:Segoe UI,Arial,sans-serif;margin:0;padding:22px 40px;font-size:15px;line-height:1.5}
+.hd{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid #1E2A40;padding-bottom:10px;margin-bottom:6px}
+.hd b{font-size:24px;color:#20D6C7}.hd span{color:#8A97AB;font-size:13px}.tag{margin-left:auto;color:#8A97AB;font-size:12px}
+h2{font-size:19px;color:#F4F6F8;margin:22px 0 8px}h3,h4{font-size:16px;margin:14px 0 6px}
+code{background:#16213A;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:13.5px;color:#F2C97D}
+.codeblock{background:#0E1626;border:1px solid #1E2A40;border-radius:8px;margin:8px 0}.cb-lang{color:#8A97AB;font-size:11px;padding:4px 10px}
+pre{margin:0;padding:4px 14px 10px;font-family:Consolas,monospace;font-size:13px;white-space:pre-wrap}
+table.mdt{border-collapse:collapse;margin:8px 0}table.mdt td,table.mdt th{border:1px solid #1E2A40;padding:4px 8px;font-size:13.5px}
+li{margin:3px 0}strong{color:#fff}.kw{color:#569CD6}.str{color:#CE9178}.num{color:#B5CEA8}.cm{color:#6A9955}</style></head><body>
+<div class="hd"><b>GPT-6.2-sol</b><span>OpenAI cloud · codex exec</span><span class="tag">real answer · answers/gpt-6.2-sol.md</span></div><h2>1. <code>GetPharmacyFills</code></h2><p>Parameter sniffing caused SQL Server to reuse a plan compiled for pharmacy 517. The plan shows <code>@PharmacyID</code> compiled as <code>517</code> and executed as <code>1</code>, with the same <code>@Since</code> value. The seek estimated 106.79 rows and returned 98,010. The nested loops plan performed 98,010 key lookups, and the query consumed 300,411 logical reads with zero physical reads.</p><p>Deploy statement-level recompilation so the optimizer can use both current parameter values. Compatibility level 150 leaves SQL Server 2022’s Parameter Sensitive Plan optimization unavailable.</p><div class="codeblock"><div class="cb-lang">sql</div><pre><span class="t-k">CREATE</span> <span class="t-k">OR</span> <span class="t-k">ALTER</span> PROCEDURE dbo.GetPharmacyFills
+    @PharmacyID int,
+    @Since datetime2(<span class="t-n">0</span>)
+<span class="t-k">AS</span>
+<span class="t-k">BEGIN</span>
+    <span class="t-k">SELECT</span> p.PrescriptionID, p.PatientRef, p.DrugCode,
+           p.FilledAt, p.Qty, p.Notes
+    <span class="t-k">FROM</span> dbo.Prescriptions <span class="t-k">AS</span> p
+    <span class="t-k">WHERE</span> p.PharmacyID = @PharmacyID
+      <span class="t-k">AND</span> p.FilledAt &gt;= @Since
+    <span class="t-k">ORDER</span> <span class="t-k">BY</span> p.FilledAt <span class="t-k">DESC</span>
+    OPTION (RECOMPILE);
+<span class="t-k">END</span>;
+GO</pre></div><p><strong>Verify</strong> with actual plans and <code>SET STATISTICS IO, TIME ON</code>. Run pharmacies 517 and 1 with <code>@Since = '2026-11-01'</code> in both execution orders. Confirm each plan compiles for the current inputs, compare estimates with actual rows, and check that hospital reads and execution time improve while small-pharmacy performance and report results hold.</p><h2>2. <code>GetPatientRx</code></h2><p>The <code>nvarchar(20)</code> parameter causes SQL Server to convert the indexed <code>varchar(20)</code> column. The plan explicitly flags <code>CONVERT_IMPLICIT(nvarchar(20), …PatientRef, 0)</code> with <code>ConvertIssue="Seek Plan"</code>. It scans <code>IX_Rx_PatientRef</code> and uses 3,582 logical reads to return one row.</p><p>Match the procedure parameter to the column and bind the application parameter as <code>varchar(20)</code>. Confirm that accepted patient references fit the column’s length and character repertoire before changing the binding.</p><div class="codeblock"><div class="cb-lang">sql</div><pre><span class="t-k">CREATE</span> <span class="t-k">OR</span> <span class="t-k">ALTER</span> PROCEDURE dbo.GetPatientRx
+    @PatientRef varchar(<span class="t-n">20</span>)
+<span class="t-k">AS</span>
+<span class="t-k">BEGIN</span>
+    <span class="t-k">SELECT</span> PrescriptionID, PharmacyID, DrugCode, FilledAt, Status
+    <span class="t-k">FROM</span> dbo.Prescriptions
+    <span class="t-k">WHERE</span> PatientRef = @PatientRef;
+<span class="t-k">END</span>;
+GO</pre></div><p><strong>Verify</strong> through the call center’s normal RPC path. For <code>PT-0012345</code>, confirm the same row, an <code>IX_Rx_PatientRef</code> seek, no column-side conversion, and substantially fewer logical reads. A key lookup can still fetch the projected columns.</p><h2>3. <code>FillRx</code> and <code>CancelRx</code></h2><p>The deadlock graph proves the reversed lock order. SPID 52 (<code>FillRx</code>) owned the <code>Inventory</code> key in X mode and waited for the <code>Prescriptions</code> key. SPID 56 (<code>CancelRx</code>) owned that prescription key in X mode and waited for the inventory key. SQL Server chose SPID 56 as the victim.</p><p>Error 3930 shows that later calls encountered an uncommittable transaction. Error 3998 shows one remained open at batch end. Error 1205 rolls back the victim transaction, so the sequence does not establish how the later transaction became uncommittable. Both graph entries have <code>trancount="2"</code>, whose source is unexplained by the displayed code.</p><p>Use <code>Inventory</code> before <code>Prescriptions</code> in both procedures and remove the delays. The following deployment makes each call own its transaction. Run the batch calls outside any caller transaction. The entry guard makes that contract explicit, and disabling implicit transactions ensures one <code>BEGIN TRANSACTION</code> opens one level.</p><div class="codeblock"><div class="cb-lang">sql</div><pre><span class="t-k">CREATE</span> <span class="t-k">OR</span> <span class="t-k">ALTER</span> PROCEDURE dbo.FillRx
+    @PrescriptionID int, @PharmacyID int, @DrugCode varchar(<span class="t-n">12</span>)
+<span class="t-k">AS</span>
+<span class="t-k">BEGIN</span>
+    <span class="t-k">SET</span> NOCOUNT <span class="t-k">ON</span>;
+    IF @@TRANCOUNT &lt;&gt; <span class="t-n">0</span>
+    <span class="t-k">BEGIN</span>
+        RAISERROR (<span class="t-s">'FillRx requires a session without an active transaction.'</span>, <span class="t-n">16</span>, <span class="t-n">1</span>);
+        RETURN;
+    <span class="t-k">END</span>;
+    <span class="t-k">SET</span> IMPLICIT_TRANSACTIONS OFF;
+    <span class="t-k">SET</span> XACT_ABORT <span class="t-k">ON</span>;
+
+    <span class="t-k">BEGIN</span> TRY
+        <span class="t-k">BEGIN</span> TRANSACTION;
+        <span class="t-k">UPDATE</span> dbo.Inventory <span class="t-k">SET</span> OnHand = OnHand - <span class="t-n">1</span>
+        <span class="t-k">WHERE</span> PharmacyID = @PharmacyID <span class="t-k">AND</span> DrugCode = @DrugCode;
+        <span class="t-k">UPDATE</span> dbo.Prescriptions <span class="t-k">SET</span> Status = <span class="t-s">'F'</span>
+        <span class="t-k">WHERE</span> PrescriptionID = @PrescriptionID;
+        COMMIT TRANSACTION;
+    <span class="t-k">END</span> TRY
+    <span class="t-k">BEGIN</span> CATCH
+        IF XACT_STATE() &lt;&gt; <span class="t-n">0</span> ROLLBACK TRANSACTION;
+        THROW;
+    <span class="t-k">END</span> CATCH;
+<span class="t-k">END</span>;
+GO
+
+<span class="t-k">CREATE</span> <span class="t-k">OR</span> <span class="t-k">ALTER</span> PROCEDURE dbo.CancelRx
+    @PrescriptionID int, @PharmacyID int, @DrugCode varchar(<span class="t-n">12</span>)
+<span class="t-k">AS</span>
+<span class="t-k">BEGIN</span>
+    <span class="t-k">SET</span> NOCOUNT <span class="t-k">ON</span>;
+    IF @@TRANCOUNT &lt;&gt; <span class="t-n">0</span>
+    <span class="t-k">BEGIN</span>
+        RAISERROR (<span class="t-s">'CancelRx requires a session without an active transaction.'</span>, <span class="t-n">16</span>, <span class="t-n">1</span>);
+        RETURN;
+    <span class="t-k">END</span>;
+    <span class="t-k">SET</span> IMPLICIT_TRANSACTIONS OFF;
+    <span class="t-k">SET</span> XACT_ABORT <span class="t-k">ON</span>;
+
+    <span class="t-k">BEGIN</span> TRY
+        <span class="t-k">BEGIN</span> TRANSACTION;
+        <span class="t-k">UPDATE</span> dbo.Inventory <span class="t-k">SET</span> OnHand = OnHand + <span class="t-n">1</span>
+        <span class="t-k">WHERE</span> PharmacyID = @PharmacyID <span class="t-k">AND</span> DrugCode = @DrugCode;
+        <span class="t-k">UPDATE</span> dbo.Prescriptions <span class="t-k">SET</span> Status = <span class="t-s">'C'</span>
+        <span class="t-k">WHERE</span> PrescriptionID = @PrescriptionID;
+        COMMIT TRANSACTION;
+    <span class="t-k">END</span> TRY
+    <span class="t-k">BEGIN</span> CATCH
+        IF XACT_STATE() &lt;&gt; <span class="t-n">0</span> ROLLBACK TRANSACTION;
+        THROW;
+    <span class="t-k">END</span> CATCH;
+<span class="t-k">END</span>;
+GO</pre></div><p><strong>Verify</strong> by repeating the two-session test. Check for no new deadlock graph for this cycle, no 1205, 3930, or 3998, and <code>@@TRANCOUNT = 0</code> and <code>XACT_STATE() = 0</code> after every call. With 30 successful calls per session, inventory should return to its starting value and status should match the last committed operation. In a separate test, force the second update to fail and confirm the inventory update rolls back and the next call succeeds.</p></body></html>

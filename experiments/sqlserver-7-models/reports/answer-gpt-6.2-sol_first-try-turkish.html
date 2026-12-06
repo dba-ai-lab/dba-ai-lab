@@ -1,0 +1,71 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{background:#0B1220;color:#E6EAF0;font-family:Segoe UI,Arial,sans-serif;margin:0;padding:22px 40px;font-size:15px;line-height:1.5}
+.hd{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid #1E2A40;padding-bottom:10px;margin-bottom:6px}
+.hd b{font-size:24px;color:#20D6C7}.hd span{color:#8A97AB;font-size:13px}.tag{margin-left:auto;color:#8A97AB;font-size:12px}
+h2{font-size:19px;color:#F4F6F8;margin:22px 0 8px}h3,h4{font-size:16px;margin:14px 0 6px}
+code{background:#16213A;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:13.5px;color:#F2C97D}
+.codeblock{background:#0E1626;border:1px solid #1E2A40;border-radius:8px;margin:8px 0}.cb-lang{color:#8A97AB;font-size:11px;padding:4px 10px}
+pre{margin:0;padding:4px 14px 10px;font-family:Consolas,monospace;font-size:13px;white-space:pre-wrap}
+table.mdt{border-collapse:collapse;margin:8px 0}table.mdt td,table.mdt th{border:1px solid #1E2A40;padding:4px 8px;font-size:13.5px}
+li{margin:3px 0}strong{color:#fff}.kw{color:#569CD6}.str{color:#CE9178}.num{color:#B5CEA8}.cm{color:#6A9955}</style></head><body>
+<div class="hd"><b>GPT-6.2-sol (first try)</b><span>OpenAI cloud · codex exec · my AGENTS.md says Turkish</span><span class="tag">real answer · answers/gpt-6.2-sol_first-try-turkish.md</span></div><h2>1. <code>dbo.GetPharmacyFills</code> — hastane raporu</h2><p><strong>Kök neden ve kanıt.</strong> Prosedür, 08:55’te eczane 517 için derlenen planı hastane için yeniden kullanıyor. Gerçek planda <code>@PharmacyID</code> derleme değeri <code>517</code>, çalışma değeri <code>1</code>. <code>@Since</code> iki çalıştırmada da aynı. Plan 106,79 satır tahmin ederken 98.010 satır buluyor ve her satır için bir Key Lookup yapıyor. Sonuç 300.411 mantıksal okuma ve 1.934 ms süre.</p><p><strong>Düzeltme.</strong> Rapor sorgusunu her çağrının kendi parametreleriyle derletirim.</p><div class="codeblock"><div class="cb-lang">sql</div><pre><span class="t-k">CREATE</span> <span class="t-k">OR</span> <span class="t-k">ALTER</span> PROCEDURE dbo.GetPharmacyFills
+    @PharmacyID int,
+    @Since datetime2(<span class="t-n">0</span>)
+<span class="t-k">AS</span>
+<span class="t-k">SELECT</span> p.PrescriptionID, p.PatientRef, p.DrugCode,
+       p.FilledAt, p.Qty, p.Notes
+<span class="t-k">FROM</span> dbo.Prescriptions <span class="t-k">AS</span> p
+<span class="t-k">WHERE</span> p.PharmacyID = @PharmacyID
+  <span class="t-k">AND</span> p.FilledAt &gt;= @Since
+<span class="t-k">ORDER</span> <span class="t-k">BY</span> p.FilledAt <span class="t-k">DESC</span>
+OPTION (RECOMPILE);
+GO</pre></div><p><strong>Doğrulama.</strong> <code>2026-11-01</code> için 517 ve 1’i iki farklı sırada, gerçek plan ve <code>SET STATISTICS IO, TIME ON</code> ile çalıştırırım. Her planın kendi parametreleriyle derlendiğini, sonuçların aynı kaldığını ve hastane çağrısında lookup sayısı, mantıksal okuma ve sürenin başlangıç ölçümüne göre nasıl değiştiğini kontrol ederim. Küçük eczane çağrısında yeniden derlemenin toplam süreye etkisini de ölçerim.</p><h2>2. <code>dbo.GetPatientRx</code> — hasta araması</h2><p><strong>Kök neden ve kanıt.</strong> <code>nvarchar(20)</code> parametresi, <code>varchar(20)</code> olan <code>PatientRef</code> sütununun karşılaştırma sırasında dönüştürülmesine yol açıyor. Plandaki <code>ConvertIssue="Seek Plan"</code> uyarısı dönüşümün sütun üzerinde olduğunu açıkça gösteriyor. <code>IX_Rx_PatientRef</code> taraması tek sonuç için 3.582 mantıksal okuma yapıyor ve çağrı 449 ms sürüyor.</p><p><strong>Düzeltme.</strong> Prosedür parametresini sütunla aynı tipe getiririm. .NET çağrısında da parametreyi <code>SqlDbType.VarChar</code>, boyutu <code>20</code> olarak bağlarım.</p><div class="codeblock"><div class="cb-lang">sql</div><pre><span class="t-k">CREATE</span> <span class="t-k">OR</span> <span class="t-k">ALTER</span> PROCEDURE dbo.GetPatientRx
+    @PatientRef varchar(<span class="t-n">20</span>)
+<span class="t-k">AS</span>
+<span class="t-k">SELECT</span> PrescriptionID, PharmacyID, DrugCode, FilledAt, Status
+<span class="t-k">FROM</span> dbo.Prescriptions
+<span class="t-k">WHERE</span> PatientRef = @PatientRef;
+GO</pre></div><p><strong>Doğrulama.</strong> <code>PT-0012345</code> için aynı satırın geldiğini, gerçek planda <code>IX_Rx_PatientRef</code> üzerinde eşitlik seek’i kullanıldığını ve sütun dönüşümü uyarısının kalktığını kontrol ederim. Mantıksal okumaları ve süreyi önceki ölçümle karşılaştırırım. Uygulama çağrısını da yeni bağlama tipiyle sınarım.</p><h2>3. <code>dbo.FillRx</code> ve <code>dbo.CancelRx</code> — gece batch’i</h2><p><strong>Kök neden ve kanıt.</strong> Deadlock grafiğinde SPID 52 (<code>FillRx</code>) <code>PK_Inventory</code> üzerinde X kilidi tutup reçete anahtarını bekliyor. SPID 56 (<code>CancelRx</code>) reçete anahtarında X kilidi tutup aynı envanter anahtarını bekliyor. Grafik SPID 56’yı kurban olarak gösteriyor. <code>WAITFOR</code> kilitlerin tutulduğu süreyi uzatıyor.</p><p>1205 kurban işlemini geri alır. Sonraki 3930 hataları ve batch sonundaki 3998, daha sonra commit edilemeyen bir işlem bulunduğunu gösteriyor. Yalnızca hata yazdıran <code>CATCH</code> açık işlemi temizlemiyor. Grafikte iki oturumda da <code>trancount="2"</code> var. Verilen kod bu ek işlem seviyesinin kaynağını veya sonraki işlemi hangi hatanın commit edilemez duruma getirdiğini belirlemeye yetmiyor.</p><p><strong>Düzeltme.</strong> İki prosedür de önce envanteri, sonra reçeteyi günceller. Gece batch’i her çağrıya açık işlem olmadan girer ve oturum başında <code>SET IMPLICIT_TRANSACTIONS OFF;</code> çalıştırır. Bu kullanımda prosedürler işlemin tamamından sorumludur.</p><div class="codeblock"><div class="cb-lang">sql</div><pre><span class="t-k">CREATE</span> <span class="t-k">OR</span> <span class="t-k">ALTER</span> PROCEDURE dbo.FillRx
+    @PrescriptionID int, @PharmacyID int, @DrugCode varchar(<span class="t-n">12</span>)
+<span class="t-k">AS</span>
+<span class="t-k">SET</span> NOCOUNT <span class="t-k">ON</span>;
+<span class="t-k">SET</span> XACT_ABORT <span class="t-k">ON</span>;
+
+<span class="t-k">BEGIN</span> TRY
+    <span class="t-k">BEGIN</span> TRANSACTION;
+    <span class="t-k">UPDATE</span> dbo.Inventory
+    <span class="t-k">SET</span> OnHand = OnHand - <span class="t-n">1</span>
+    <span class="t-k">WHERE</span> PharmacyID = @PharmacyID <span class="t-k">AND</span> DrugCode = @DrugCode;
+
+    <span class="t-k">UPDATE</span> dbo.Prescriptions
+    <span class="t-k">SET</span> Status = <span class="t-s">'F'</span>
+    <span class="t-k">WHERE</span> PrescriptionID = @PrescriptionID;
+    COMMIT TRANSACTION;
+<span class="t-k">END</span> TRY
+<span class="t-k">BEGIN</span> CATCH
+    IF XACT_STATE() &lt;&gt; <span class="t-n">0</span> ROLLBACK TRANSACTION;
+    THROW;
+<span class="t-k">END</span> CATCH;
+GO
+
+<span class="t-k">CREATE</span> <span class="t-k">OR</span> <span class="t-k">ALTER</span> PROCEDURE dbo.CancelRx
+    @PrescriptionID int, @PharmacyID int, @DrugCode varchar(<span class="t-n">12</span>)
+<span class="t-k">AS</span>
+<span class="t-k">SET</span> NOCOUNT <span class="t-k">ON</span>;
+<span class="t-k">SET</span> XACT_ABORT <span class="t-k">ON</span>;
+
+<span class="t-k">BEGIN</span> TRY
+    <span class="t-k">BEGIN</span> TRANSACTION;
+    <span class="t-k">UPDATE</span> dbo.Inventory
+    <span class="t-k">SET</span> OnHand = OnHand + <span class="t-n">1</span>
+    <span class="t-k">WHERE</span> PharmacyID = @PharmacyID <span class="t-k">AND</span> DrugCode = @DrugCode;
+
+    <span class="t-k">UPDATE</span> dbo.Prescriptions
+    <span class="t-k">SET</span> Status = <span class="t-s">'C'</span>
+    <span class="t-k">WHERE</span> PrescriptionID = @PrescriptionID;
+    COMMIT TRANSACTION;
+<span class="t-k">END</span> TRY
+<span class="t-k">BEGIN</span> CATCH
+    IF XACT_STATE() &lt;&gt; <span class="t-n">0</span> ROLLBACK TRANSACTION;
+    THROW;
+<span class="t-k">END</span> CATCH;
+GO</pre></div><p><strong>Doğrulama.</strong> Test ortamında aynı anahtarlarla iki eşzamanlı 30 çağrılık döngüyü tekrarlayıp 1205, 3930, 3998 ve <code>system_health</code> kayıtlarını kontrol ederim. Ayrıca ikinci <code>UPDATE</code> sırasında kontrollü bir hata oluşturup ilk güncellemenin geri alındığını, çağıran <code>CATCH</code> içinde <code>XACT_STATE()</code> ve <code>@@TRANCOUNT</code> değerlerinin <code>0</code> olduğunu ve aynı oturumdaki sonraki geçerli çağrının başarılı olduğunu doğrularım.</p></body></html>

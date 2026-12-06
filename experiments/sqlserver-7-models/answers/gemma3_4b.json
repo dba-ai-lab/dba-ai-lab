@@ -1,0 +1,7 @@
+{
+ "model": "gemma3:4b",
+ "runs_on": "local CPU (Ollama)",
+ "seconds": 562,
+ "tokens_in": 3471,
+ "tokens_out": 1214
+}
