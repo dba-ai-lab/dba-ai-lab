@@ -5,6 +5,8 @@ No Python, no PL/SQL loop, no graphics library. Each one is a single `SELECT`.
 
 They only read. Nothing creates a table or writes a row, so you can paste them into any lab database.
 
+Blog page: [SQL Art for Fun](https://www.dba-ai-lab.com/p/sql-art-for-fun.html) · Snake write-up: [I Made SQL Play Snake](https://www.dba-ai-lab.com/2026/12/i-made-sql-play-snake-postgresql-sql.html)
+
 | Folder | Database | What it does |
 |---|---|---|
 | [sqlserver-mandala](sqlserver-mandala) | SQL Server 2022 | Draws a mandala with the `geometry` type. 83 rows = 83 shapes |
