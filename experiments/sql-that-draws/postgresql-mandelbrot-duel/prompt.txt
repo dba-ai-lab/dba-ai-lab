@@ -1,0 +1,6 @@
+Write ONE PostgreSQL 17 query that draws the Mandelbrot set as ASCII art.
+Rules: plain SQL only (no CREATE FUNCTION, no DO blocks, no extensions, no temp tables). Use a recursive CTE.
+Output: exactly 40 rows, each row one text line of exactly 100 characters, top to bottom.
+Use a character ramp so the edge of the set shows detail, and make it look as good as you can.
+It must finish in under 10 seconds on a laptop.
+Reply with the SQL only, no explanation, no markdown fences.
