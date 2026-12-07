@@ -28,7 +28,7 @@ experiments/   one question, one test, one report
 | [tools/oracle-morning-agent](tools/oracle-morning-agent) | Read-only morning checks, a local model reads them, HTML report by mail | [I Built an AI Agent That Does My Oracle Morning Check](https://www.dba-ai-lab.com/2026/12/i-built-ai-agent-that-does-my-oracle.html) |
 | [tools/oracle-user-audit](tools/oracle-user-audit) | AI audits every Oracle account through SQLcl MCP, read-only | [I Let an AI Audit 3,000 Oracle Accounts](https://www.dba-ai-lab.com/2026/12/i-let-ai-audit-3000-oracle-accounts-41.html) |
 | [experiments/sqlserver-7-models](experiments/sqlserver-7-models) | One broken SQL Server case, seven AI models, every fix measured | [Seven AI Models, One Broken SQL Server](https://www.dba-ai-lab.com/2026/12/seven-ai-models-one-broken-sql-server.html) |
-| [experiments/oracle-ai-model-duel](experiments/oracle-ai-model-duel) | Claude Opus 5.5 vs GPT-6.2 Astra on call for the same Oracle incident under load, 8 runs, every statement logged and scored | (blog link after the post is live) |
+| [experiments/oracle-ai-model-duel](experiments/oracle-ai-model-duel) | Claude Opus 5.5 vs GPT-6.2 Astra on call for the same Oracle incident under load, 8 runs, every statement logged and scored | [I Put Claude Opus 5.5 and GPT-6.2 Astra On Call for My Oracle Database](https://www.dba-ai-lab.com/2026/12/i-put-claude-opus-55-and-gpt-62-astra.html) |
 
 More labs and tools land here one at a time.
 Each folder has its own README with setup, security notes and how to stop or remove it.
