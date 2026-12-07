@@ -5,7 +5,7 @@ No Python, no PL/SQL loop, no graphics library. Each one is a single `SELECT`.
 
 They only read. Nothing creates a table or writes a row, so you can paste them into any lab database.
 
-Blog page: [SQL Art for Fun](https://www.dba-ai-lab.com/p/sql-art-for-fun.html) · Snake write-up: [I Made SQL Play Snake](https://www.dba-ai-lab.com/2026/12/i-made-sql-play-snake-postgresql-sql.html)
+Blog page: [SQL Art for Fun](https://www.dba-ai-lab.com/p/sql-art-for-fun.html) · Snake write-up: [I Made SQL Play Snake](https://www.dba-ai-lab.com/2026/12/i-made-sql-play-snake-postgresql-sql.html) · Maze write-up: [One SQL Query Digs a Maze and Solves It](https://www.dba-ai-lab.com/2026/12/one-sql-query-digs-maze-and-solves-it.html)
 
 | Folder | Database | What it does |
 |---|---|---|
@@ -112,6 +112,8 @@ sqlplus -s user@FREEPDB1 @snake_oracle.sql > ora.txt
 Each line is `step|score|apple_x|apple_y|` followed by the snake's body.
 
 ## Maze: dig it, then solve it
+
+The full story, including why Oracle saw a cycle: [the blog post](https://www.dba-ai-lab.com/2026/12/one-sql-query-digs-maze-and-solves-it.html).
 
 ![Solved maze](images/maze-solved.png)
 
