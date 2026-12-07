@@ -38,7 +38,7 @@ one `SELECT` each.
 
 | Folder | What it is | Page |
 |---|---|---|
-| [playground/sql-art-for-fun](playground/sql-art-for-fun) | A mandala drawn with SQL Server geometry, Game of Life in Oracle's MODEL clause, a Claude vs GPT Mandelbrot in PostgreSQL, and a Snake game that plays itself in all three | [SQL Art for Fun](https://www.dba-ai-lab.com/p/sql-art-for-fun.html) |
+| [playground/sql-art-for-fun](playground/sql-art-for-fun) | A mandala drawn with SQL Server geometry, Game of Life in Oracle's MODEL clause, a Claude vs GPT Mandelbrot in PostgreSQL, a Snake game that plays itself in all three, and a maze that digs and solves itself | [SQL Art for Fun](https://www.dba-ai-lab.com/p/sql-art-for-fun.html) |
 
 More labs and tools land here one at a time.
 Each folder has its own README with setup, security notes and how to stop or remove it.

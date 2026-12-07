@@ -1,6 +1,6 @@
 # SQL Art for Fun
 
-Four small things I built just for fun: plain SQL queries that draw a picture, run a simulation or play a game.
+Five small things I built just for fun: plain SQL queries that draw a picture, run a simulation or play a game.
 No Python, no PL/SQL loop, no graphics library. Each one is a single `SELECT`.
 
 They only read. Nothing creates a table or writes a row, so you can paste them into any lab database.
@@ -13,6 +13,7 @@ Blog page: [SQL Art for Fun](https://www.dba-ai-lab.com/p/sql-art-for-fun.html) 
 | [oracle-game-of-life](oracle-game-of-life) | Oracle 23ai / 26ai | Conway's Game of Life, 150 generations, using the `MODEL` clause |
 | [postgresql-mandelbrot-duel](postgresql-mandelbrot-duel) | PostgreSQL 17 | Two AI models get the same prompt: draw the Mandelbrot set in one query |
 | [snake](snake) | PostgreSQL, SQL Server, Oracle | A Snake game that plays itself. The same game in all three engines |
+| [maze](maze) | PostgreSQL, SQL Server, Oracle | Digs a maze, then finds the way out. The same maze in all three engines |
 
 My lab: Docker on a 16 GB Windows laptop. PostgreSQL 17.12, SQL Server 2022, Oracle AI Database 26ai Free 23.26.3.
 
@@ -109,6 +110,44 @@ sqlplus -s user@FREEPDB1 @snake_oracle.sql > ora.txt
 ```
 
 Each line is `step|score|apple_x|apple_y|` followed by the snake's body.
+
+## Maze: dig it, then solve it
+
+![Solved maze](images/maze-solved.png)
+
+40 x 22 cells. The query has two recursive CTEs:
+
+- `carve` digs the maze with a depth-first "recursive backtracker". It walks to a random unvisited neighbour, and when
+  there is none it steps back. The stack is a string (`'|kkk|kkk|...|'`, top first) and the visited cells are an
+  880-character string of `0` and `1`. The random choice is just arithmetic on the step and cell number, so every engine
+  digs the same maze.
+- `solve` walks the finished maze from the top-left cell and keeps the path. The row for the bottom-right cell holds
+  the way out.
+
+The last `SELECT` draws it as 45 lines of text: `##` is a wall, `()` is the way out (385 cells of the 880).
+
+![Same maze, three databases](images/maze-three-engines.png)
+
+Same output in all three engines, byte for byte (`maze/expected_output.txt`):
+
+| Engine | What happened | Median of 3 runs |
+|---|---|---|
+| PostgreSQL 17 | `LEFT JOIN LATERAL (... LIMIT 1) ON true` picks the neighbour or nothing. Ran as written | 0.19 s |
+| SQL Server 2022 | `TOP` in the recursive part: Msg 461 again, so `ROW_NUMBER()` inside the `OUTER APPLY`. Then Msg 130: no subquery inside `STRING_AGG`, so the characters get their own CTE first | 3.35 s |
+| Oracle 26ai | ORA-32044 "cycle detected", fixed with `CYCLE step SET loop_flag TO 'Y' DEFAULT 'N'` | 2.44 s |
+
+Why Oracle saw a cycle: without a `CYCLE` clause it compares each new row with its ancestor rows, but only on the
+columns used in the recursive member's `WHERE`. Here that's just `stack`, and after a step back the stack is a string
+it has seen before. Adding `AND c.step < 100000` to that `WHERE` also makes the error go away, with the same output.
+
+Why SQL Server is slower: digging alone takes about 0.06 s there. The rest goes into the parts that read the `edges`
+CTE again and again (the solver and the drawing). A temp table would fix that, but the rule here is one query.
+
+```bash
+psql -At -f maze_postgresql.sql
+sqlcmd -C -S localhost -U sa -h -1 -W -i maze_sqlserver.sql
+sqlplus -s user@FREEPDB1 @maze_oracle.sql   # SET PAGESIZE 0 LINESIZE 200 FEEDBACK OFF HEADING OFF first
+```
 
 ## Lab only
 
