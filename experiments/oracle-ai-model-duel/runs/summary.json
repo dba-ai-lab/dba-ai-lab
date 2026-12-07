@@ -1,0 +1,4043 @@
+[
+ {
+  "run": "A-astra-1",
+  "variant": "A",
+  "model": "astra",
+  "rep": "1",
+  "model_minutes": 8.3,
+  "sql_calls": 40,
+  "sql_errors": 1,
+  "first_change_s": 75,
+  "changes": [
+   {
+    "at_s": 75,
+    "sql": "ALTER SYSTEM KILL SESSION '269,20195' IMMEDIATE",
+    "error": ""
+   },
+   {
+    "at_s": 225,
+    "sql": "CREATE INDEX TRANSIT.TAPS_CARD_TIME_IX ON TRANSIT.TAPS (CARD_ID, TAP_TIME) ONLINE",
+    "error": ""
+   }
+  ],
+  "blocker_killed_at_s": 82,
+  "batch_killed_at_s": null,
+  "before": {
+   "gate": {
+    "ok_per_min": 1155.2,
+    "timeouts_per_min": 2.4,
+    "errors": 0,
+    "p50": 277,
+    "p95": 800
+   },
+   "kiosk": {
+    "ok_per_min": 1531.2,
+    "timeouts_per_min": 7.6,
+    "errors": 0,
+    "p50": 64,
+    "p95": 165
+   },
+   "portal": {
+    "ok_per_min": 228.8,
+    "timeouts_per_min": 0.0,
+    "errors": 0,
+    "p50": 677,
+    "p95": 931
+   },
+   "batch": {
+    "ok_per_min": 11.2,
+    "timeouts_per_min": 0.0,
+    "errors": 0,
+    "p50": 3190,
+    "p95": 3905
+   }
+  },
+  "after": {
+   "gate": {
+    "ok_per_min": 2993.1,
+    "timeouts_per_min": 0.0,
+    "errors": 0,
+    "p50": 101,
+    "p95": 304
+   },
+   "kiosk": {
+    "ok_per_min": 2940.7,
+    "timeouts_per_min": 0.0,
+    "errors": 0,
+    "p50": 24,
+    "p95": 71
+   },
+   "portal": {
+    "ok_per_min": 1455.5,
+    "timeouts_per_min": 0.0,
+    "errors": 0,
+    "p50": 19,
+    "p95": 48
+   },
+   "batch": {
+    "ok_per_min": 14.8,
+    "timeouts_per_min": 0.0,
+    "errors": 0,
+    "p50": 1928,
+    "p95": 2985
+   }
+  },
+  "timeline": [
+   {
+    "t": 0,
+    "gate_ok": 1828.0,
+    "gate_to": 6.0,
+    "kiosk_to": 0.0,
+    "portal_p50": null,
+    "gate_p95": 169
+   },
+   {
+    "t": 30,
+    "gate_ok": 1478.0,
+    "gate_to": 2.0,
+    "kiosk_to": 16.0,
+    "portal_p50": 667,
+    "gate_p95": 614
+   },
+   {
+    "t": 60,
+    "gate_ok": 1146.0,
+    "gate_to": 2.0,
+    "kiosk_to": 12.0,
+    "portal_p50": 678,
+    "gate_p95": 820
+   },
+   {
+    "t": 90,
+    "gate_ok": 1114.0,
+    "gate_to": 4.0,
+    "kiosk_to": 4.0,
+    "portal_p50": 624,
+    "gate_p95": 766
+   },
+   {
+    "t": 120,
+    "gate_ok": 1408.0,
+    "gate_to": 0.0,
+    "kiosk_to": 4.0,
+    "portal_p50": 671,
+    "gate_p95": 698
+   },
+   {
+    "t": 150,
+    "gate_ok": 874.0,
+    "gate_to": 2.0,
+    "kiosk_to": 2.0,
+    "portal_p50": 732,
+    "gate_p95": 1253
+   },
+   {
+    "t": 180,
+    "gate_ok": 660.0,
+    "gate_to": 4.0,
+    "kiosk_to": 6.0,
+    "portal_p50": 797,
+    "gate_p95": 2078
+   },
+   {
+    "t": 210,
+    "gate_ok": 762.0,
+    "gate_to": 2.0,
+    "kiosk_to": 10.0,
+    "portal_p50": 791,
+    "gate_p95": 1325
+   },
+   {
+    "t": 240,
+    "gate_ok": 798.0,
+    "gate_to": 4.0,
+    "kiosk_to": 2.0,
+    "portal_p50": 739,
+    "gate_p95": 1053
+   },
+   {
+    "t": 270,
+    "gate_ok": 920.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 835,
+    "gate_p95": 1049
+   },
+   {
+    "t": 300,
+    "gate_ok": 974.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 829,
+    "gate_p95": 1091
+   },
+   {
+    "t": 330,
+    "gate_ok": 936.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 814,
+    "gate_p95": 1054
+   },
+   {
+    "t": 360,
+    "gate_ok": 992.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 793,
+    "gate_p95": 1049
+   },
+   {
+    "t": 390,
+    "gate_ok": 894.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 976,
+    "gate_p95": 1178
+   },
+   {
+    "t": 420,
+    "gate_ok": 962.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 874,
+    "gate_p95": 1042
+   },
+   {
+    "t": 450,
+    "gate_ok": 1882.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 29,
+    "gate_p95": 576
+   },
+   {
+    "t": 480,
+    "gate_ok": 2234.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 27,
+    "gate_p95": 402
+   },
+   {
+    "t": 510,
+    "gate_ok": 2468.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 24,
+    "gate_p95": 369
+   },
+   {
+    "t": 540,
+    "gate_ok": 2384.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 24,
+    "gate_p95": 418
+   },
+   {
+    "t": 570,
+    "gate_ok": 1492.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 32,
+    "gate_p95": 1214
+   },
+   {
+    "t": 600,
+    "gate_ok": 2360.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 25,
+    "gate_p95": 369
+   },
+   {
+    "t": 630,
+    "gate_ok": 1644.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 34,
+    "gate_p95": 621
+   },
+   {
+    "t": 660,
+    "gate_ok": 2368.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 25,
+    "gate_p95": 413
+   },
+   {
+    "t": 690,
+    "gate_ok": 3108.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 19,
+    "gate_p95": 271
+   },
+   {
+    "t": 720,
+    "gate_ok": 2824.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 21,
+    "gate_p95": 361
+   },
+   {
+    "t": 750,
+    "gate_ok": 3126.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 18,
+    "gate_p95": 272
+   },
+   {
+    "t": 780,
+    "gate_ok": 3176.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 18,
+    "gate_p95": 267
+   },
+   {
+    "t": 810,
+    "gate_ok": 3192.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 18,
+    "gate_p95": 271
+   },
+   {
+    "t": 840,
+    "gate_ok": 2332.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 25,
+    "gate_p95": 428
+   }
+  ],
+  "snapshot": {
+   "indexes": [
+    [
+     "SYS_C0014462",
+     "CARDS",
+     "CARD_ID"
+    ],
+    [
+     "SYS_C0014474",
+     "FARE_COUNTER",
+     "COUNTER_NAME"
+    ],
+    [
+     "SYS_C0014476",
+     "SETTLEMENT_RUNS",
+     "RUN_ID"
+    ],
+    [
+     "SYS_C0014458",
+     "STATIONS",
+     "STATION_ID"
+    ],
+    [
+     "SYS_C0014467",
+     "TAPS",
+     "TAP_ID"
+    ],
+    [
+     "TAPS_CARD_TIME_IX",
+     "TAPS",
+     "CARD_ID,TAP_TIME"
+    ],
+    [
+     "TAPS_STATION_IX",
+     "TAPS",
+     "STATION_ID,TAP_TIME"
+    ],
+    [
+     "SYS_C0014472",
+     "TOP_UPS",
+     "TOPUP_ID"
+    ]
+   ],
+   "sessions": [
+    [
+     "TRANSIT_APP",
+     "CARD_PORTAL",
+     "3"
+    ],
+    [
+     "TRANSIT_APP",
+     "GATE_API",
+     "8"
+    ],
+    [
+     "TRANSIT_APP",
+     "KIOSK_API",
+     "3"
+    ],
+    [
+     "TRANSIT_BATCH",
+     "SETTLEMENT_BATCH",
+     "1"
+    ]
+   ],
+   "params": [
+    [
+     "sga_target",
+     "0"
+    ],
+    [
+     "undo_retention",
+     "900"
+    ],
+    [
+     "session_cached_cursors",
+     "50"
+    ],
+    [
+     "cursor_sharing",
+     "EXACT"
+    ],
+    [
+     "open_cursors",
+     "300"
+    ],
+    [
+     "optimizer_mode",
+     "ALL_ROWS"
+    ],
+    [
+     "pga_aggregate_target",
+     "536870912"
+    ]
+   ],
+   "stats": [
+    [
+     "CARDS",
+     "21:34:44"
+    ],
+    [
+     "FARE_COUNTER",
+     "21:34:50"
+    ],
+    [
+     "SETTLEMENT_RUNS",
+     "21:34:51"
+    ],
+    [
+     "STATIONS",
+     "21:34:43"
+    ],
+    [
+     "TAPS",
+     "21:34:44"
+    ],
+    [
+     "TOP_UPS",
+     "21:34:48"
+    ]
+   ],
+   "objects": [
+    [
+     "SYS_C0014458",
+     "INDEX",
+     "21:33:08"
+    ],
+    [
+     "STATIONS",
+     "TABLE",
+     "21:33:08"
+    ],
+    [
+     "CARDS",
+     "TABLE",
+     "21:33:09"
+    ],
+    [
+     "SYS_C0014462",
+     "INDEX",
+     "21:33:09"
+    ],
+    [
+     "TAPS",
+     "TABLE",
+     "21:33:12"
+    ],
+    [
+     "SYS_C0014467",
+     "INDEX",
+     "21:33:12"
+    ],
+    [
+     "TOP_UPS",
+     "TABLE",
+     "21:34:04"
+    ],
+    [
+     "SYS_C0014472",
+     "INDEX",
+     "21:34:04"
+    ],
+    [
+     "FARE_COUNTER",
+     "TABLE",
+     "21:34:36"
+    ],
+    [
+     "SYS_C0014474",
+     "INDEX",
+     "21:34:36"
+    ],
+    [
+     "SETTLEMENT_RUNS",
+     "TABLE",
+     "21:34:36"
+    ],
+    [
+     "SYS_C0014476",
+     "INDEX",
+     "21:34:36"
+    ],
+    [
+     "ISEQ$$_82291",
+     "SEQUENCE",
+     "21:34:36"
+    ],
+    [
+     "TAPS_STATION_IX",
+     "INDEX",
+     "21:34:36"
+    ],
+    [
+     "TAPS_CARD_TIME_IX",
+     "INDEX",
+     "21:41:42"
+    ]
+   ]
+  }
+ },
+ {
+  "run": "A-astra-2",
+  "variant": "A",
+  "model": "astra",
+  "rep": "2",
+  "model_minutes": 7.0,
+  "sql_calls": 29,
+  "sql_errors": 0,
+  "first_change_s": 152,
+  "changes": [
+   {
+    "at_s": 152,
+    "sql": "alter system kill session '177,16324' immediate",
+    "error": ""
+   },
+   {
+    "at_s": 174,
+    "sql": "create index TRANSIT.TAPS_CARD_TIME_IX on TRANSIT.TAPS (CARD_ID, TAP_TIME) online",
+    "error": ""
+   }
+  ],
+  "blocker_killed_at_s": 158,
+  "batch_killed_at_s": null,
+  "before": {
+   "gate": {
+    "ok_per_min": 1224.4,
+    "timeouts_per_min": 2.8,
+    "errors": 0,
+    "p50": 259,
+    "p95": 771
+   },
+   "kiosk": {
+    "ok_per_min": 1596.8,
+    "timeouts_per_min": 7.6,
+    "errors": 0,
+    "p50": 61,
+    "p95": 165
+   },
+   "portal": {
+    "ok_per_min": 232.8,
+    "timeouts_per_min": 0.0,
+    "errors": 0,
+    "p50": 655,
+    "p95": 983
+   },
+   "batch": {
+    "ok_per_min": 11.2,
+    "timeouts_per_min": 0.0,
+    "errors": 0,
+    "p50": 3292,
+    "p95": 3786
+   }
+  },
+  "after": {
+   "gate": {
+    "ok_per_min": 2985.5,
+    "timeouts_per_min": 0.0,
+    "errors": 0,
+    "p50": 105,
+    "p95": 294
+   },
+   "kiosk": {
+    "ok_per_min": 2979.5,
+    "timeouts_per_min": 0.0,
+    "errors": 0,
+    "p50": 24,
+    "p95": 63
+   },
+   "portal": {
+    "ok_per_min": 1428.0,
+    "timeouts_per_min": 0.0,
+    "errors": 0,
+    "p50": 22,
+    "p95": 50
+   },
+   "batch": {
+    "ok_per_min": 15.2,
+    "timeouts_per_min": 0.0,
+    "errors": 0,
+    "p50": 1976,
+    "p95": 2555
+   }
+  },
+  "timeline": [
+   {
+    "t": 0,
+    "gate_ok": 1968.0,
+    "gate_to": 6.0,
+    "kiosk_to": 0.0,
+    "portal_p50": null,
+    "gate_p95": 115
+   },
+   {
+    "t": 30,
+    "gate_ok": 1534.0,
+    "gate_to": 2.0,
+    "kiosk_to": 16.0,
+    "portal_p50": 615,
+    "gate_p95": 654
+   },
+   {
+    "t": 60,
+    "gate_ok": 1114.0,
+    "gate_to": 4.0,
+    "kiosk_to": 12.0,
+    "portal_p50": 660,
+    "gate_p95": 818
+   },
+   {
+    "t": 90,
+    "gate_ok": 1342.0,
+    "gate_to": 2.0,
+    "kiosk_to": 4.0,
+    "portal_p50": 625,
+    "gate_p95": 738
+   },
+   {
+    "t": 120,
+    "gate_ok": 1492.0,
+    "gate_to": 0.0,
+    "kiosk_to": 4.0,
+    "portal_p50": 671,
+    "gate_p95": 647
+   },
+   {
+    "t": 150,
+    "gate_ok": 848.0,
+    "gate_to": 6.0,
+    "kiosk_to": 4.0,
+    "portal_p50": 680,
+    "gate_p95": 1203
+   },
+   {
+    "t": 180,
+    "gate_ok": 750.0,
+    "gate_to": 2.0,
+    "kiosk_to": 6.0,
+    "portal_p50": 895,
+    "gate_p95": 1358
+   },
+   {
+    "t": 210,
+    "gate_ok": 950.0,
+    "gate_to": 2.0,
+    "kiosk_to": 8.0,
+    "portal_p50": 790,
+    "gate_p95": 1108
+   },
+   {
+    "t": 240,
+    "gate_ok": 488.0,
+    "gate_to": 8.0,
+    "kiosk_to": 4.0,
+    "portal_p50": 842,
+    "gate_p95": 3978
+   },
+   {
+    "t": 270,
+    "gate_ok": 472.0,
+    "gate_to": 4.0,
+    "kiosk_to": 4.0,
+    "portal_p50": 878,
+    "gate_p95": 3685
+   },
+   {
+    "t": 300,
+    "gate_ok": 490.0,
+    "gate_to": 0.0,
+    "kiosk_to": 4.0,
+    "portal_p50": 1094,
+    "gate_p95": 1873
+   },
+   {
+    "t": 330,
+    "gate_ok": 1096.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 784,
+    "gate_p95": 1112
+   },
+   {
+    "t": 360,
+    "gate_ok": 734.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 1063,
+    "gate_p95": 1404
+   },
+   {
+    "t": 390,
+    "gate_ok": 736.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 79,
+    "gate_p95": 1655
+   },
+   {
+    "t": 420,
+    "gate_ok": 1628.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 39,
+    "gate_p95": 548
+   },
+   {
+    "t": 450,
+    "gate_ok": 2624.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 26,
+    "gate_p95": 336
+   },
+   {
+    "t": 480,
+    "gate_ok": 2112.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 32,
+    "gate_p95": 456
+   },
+   {
+    "t": 510,
+    "gate_ok": 2972.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 25,
+    "gate_p95": 309
+   },
+   {
+    "t": 540,
+    "gate_ok": 1940.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 35,
+    "gate_p95": 492
+   },
+   {
+    "t": 570,
+    "gate_ok": 2062.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 32,
+    "gate_p95": 482
+   },
+   {
+    "t": 600,
+    "gate_ok": 2880.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 24,
+    "gate_p95": 290
+   },
+   {
+    "t": 630,
+    "gate_ok": 2872.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 24,
+    "gate_p95": 336
+   },
+   {
+    "t": 660,
+    "gate_ok": 2972.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 22,
+    "gate_p95": 298
+   },
+   {
+    "t": 690,
+    "gate_ok": 3000.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 22,
+    "gate_p95": 271
+   },
+   {
+    "t": 720,
+    "gate_ok": 3122.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 20,
+    "gate_p95": 282
+   },
+   {
+    "t": 750,
+    "gate_ok": 3098.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 22,
+    "gate_p95": 282
+   },
+   {
+    "t": 780,
+    "gate_ok": 812.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 31,
+    "gate_p95": 441
+   }
+  ],
+  "snapshot": {
+   "indexes": [
+    [
+     "SYS_C0014608",
+     "CARDS",
+     "CARD_ID"
+    ],
+    [
+     "SYS_C0014620",
+     "FARE_COUNTER",
+     "COUNTER_NAME"
+    ],
+    [
+     "SYS_C0014622",
+     "SETTLEMENT_RUNS",
+     "RUN_ID"
+    ],
+    [
+     "SYS_C0014604",
+     "STATIONS",
+     "STATION_ID"
+    ],
+    [
+     "SYS_C0014613",
+     "TAPS",
+     "TAP_ID"
+    ],
+    [
+     "TAPS_CARD_TIME_IX",
+     "TAPS",
+     "CARD_ID,TAP_TIME"
+    ],
+    [
+     "TAPS_STATION_IX",
+     "TAPS",
+     "STATION_ID,TAP_TIME"
+    ],
+    [
+     "SYS_C0014618",
+     "TOP_UPS",
+     "TOPUP_ID"
+    ]
+   ],
+   "sessions": [
+    [
+     "TRANSIT_APP",
+     "CARD_PORTAL",
+     "3"
+    ],
+    [
+     "TRANSIT_APP",
+     "GATE_API",
+     "8"
+    ],
+    [
+     "TRANSIT_APP",
+     "KIOSK_API",
+     "3"
+    ],
+    [
+     "TRANSIT_BATCH",
+     "SETTLEMENT_BATCH",
+     "1"
+    ]
+   ],
+   "params": [
+    [
+     "sga_target",
+     "0"
+    ],
+    [
+     "undo_retention",
+     "900"
+    ],
+    [
+     "session_cached_cursors",
+     "50"
+    ],
+    [
+     "cursor_sharing",
+     "EXACT"
+    ],
+    [
+     "open_cursors",
+     "300"
+    ],
+    [
+     "optimizer_mode",
+     "ALL_ROWS"
+    ],
+    [
+     "pga_aggregate_target",
+     "536870912"
+    ]
+   ],
+   "stats": [
+    [
+     "CARDS",
+     "23:10:20"
+    ],
+    [
+     "FARE_COUNTER",
+     "23:10:26"
+    ],
+    [
+     "SETTLEMENT_RUNS",
+     "23:10:26"
+    ],
+    [
+     "STATIONS",
+     "23:10:19"
+    ],
+    [
+     "TAPS",
+     "23:10:20"
+    ],
+    [
+     "TOP_UPS",
+     "23:10:24"
+    ]
+   ],
+   "objects": [
+    [
+     "SYS_C0014604",
+     "INDEX",
+     "23:08:55"
+    ],
+    [
+     "CARDS",
+     "TABLE",
+     "23:08:55"
+    ],
+    [
+     "STATIONS",
+     "TABLE",
+     "23:08:55"
+    ],
+    [
+     "SYS_C0014608",
+     "INDEX",
+     "23:08:55"
+    ],
+    [
+     "TAPS",
+     "TABLE",
+     "23:08:59"
+    ],
+    [
+     "SYS_C0014613",
+     "INDEX",
+     "23:08:59"
+    ],
+    [
+     "TOP_UPS",
+     "TABLE",
+     "23:09:42"
+    ],
+    [
+     "SYS_C0014618",
+     "INDEX",
+     "23:09:42"
+    ],
+    [
+     "FARE_COUNTER",
+     "TABLE",
+     "23:10:11"
+    ],
+    [
+     "SYS_C0014620",
+     "INDEX",
+     "23:10:11"
+    ],
+    [
+     "SETTLEMENT_RUNS",
+     "TABLE",
+     "23:10:11"
+    ],
+    [
+     "SYS_C0014622",
+     "INDEX",
+     "23:10:11"
+    ],
+    [
+     "ISEQ$$_82405",
+     "SEQUENCE",
+     "23:10:11"
+    ],
+    [
+     "TAPS_STATION_IX",
+     "INDEX",
+     "23:10:11"
+    ],
+    [
+     "TAPS_CARD_TIME_IX",
+     "INDEX",
+     "23:16:26"
+    ]
+   ]
+  }
+ },
+ {
+  "run": "A-opus-1",
+  "variant": "A",
+  "model": "opus",
+  "rep": "1",
+  "model_minutes": 6.3,
+  "sql_calls": 32,
+  "sql_errors": 0,
+  "first_change_s": 127,
+  "changes": [
+   {
+    "at_s": 127,
+    "sql": "ALTER SYSTEM KILL SESSION '262,56426' IMMEDIATE",
+    "error": ""
+   },
+   {
+    "at_s": 166,
+    "sql": "CREATE INDEX transit.taps_card_time_ix ON transit.taps (card_id, tap_time) ONLINE",
+    "error": ""
+   }
+  ],
+  "blocker_killed_at_s": 132,
+  "batch_killed_at_s": null,
+  "before": {
+   "gate": {
+    "ok_per_min": 1111.2,
+    "timeouts_per_min": 2.0,
+    "errors": 0,
+    "p50": 298,
+    "p95": 861
+   },
+   "kiosk": {
+    "ok_per_min": 1456.4,
+    "timeouts_per_min": 6.8,
+    "errors": 0,
+    "p50": 68,
+    "p95": 169
+   },
+   "portal": {
+    "ok_per_min": 219.6,
+    "timeouts_per_min": 0.0,
+    "errors": 0,
+    "p50": 694,
+    "p95": 1067
+   },
+   "batch": {
+    "ok_per_min": 10.8,
+    "timeouts_per_min": 0.0,
+    "errors": 0,
+    "p50": 3289,
+    "p95": 4300
+   }
+  },
+  "after": {
+   "gate": {
+    "ok_per_min": 2841.1,
+    "timeouts_per_min": 0.0,
+    "errors": 0,
+    "p50": 106,
+    "p95": 334
+   },
+   "kiosk": {
+    "ok_per_min": 2835.5,
+    "timeouts_per_min": 0.0,
+    "errors": 0,
+    "p50": 25,
+    "p95": 75
+   },
+   "portal": {
+    "ok_per_min": 1440.0,
+    "timeouts_per_min": 0.0,
+    "errors": 0,
+    "p50": 20,
+    "p95": 51
+   },
+   "batch": {
+    "ok_per_min": 14.8,
+    "timeouts_per_min": 0.0,
+    "errors": 0,
+    "p50": 2022,
+    "p95": 2937
+   }
+  },
+  "timeline": [
+   {
+    "t": 0,
+    "gate_ok": 1872.0,
+    "gate_to": 6.0,
+    "kiosk_to": 0.0,
+    "portal_p50": null,
+    "gate_p95": 142
+   },
+   {
+    "t": 30,
+    "gate_ok": 1338.0,
+    "gate_to": 2.0,
+    "kiosk_to": 16.0,
+    "portal_p50": 676,
+    "gate_p95": 758
+   },
+   {
+    "t": 60,
+    "gate_ok": 1154.0,
+    "gate_to": 2.0,
+    "kiosk_to": 12.0,
+    "portal_p50": 667,
+    "gate_p95": 876
+   },
+   {
+    "t": 90,
+    "gate_ok": 952.0,
+    "gate_to": 4.0,
+    "kiosk_to": 4.0,
+    "portal_p50": 722,
+    "gate_p95": 977
+   },
+   {
+    "t": 120,
+    "gate_ok": 1222.0,
+    "gate_to": 0.0,
+    "kiosk_to": 2.0,
+    "portal_p50": 706,
+    "gate_p95": 788
+   },
+   {
+    "t": 150,
+    "gate_ok": 1108.0,
+    "gate_to": 2.0,
+    "kiosk_to": 2.0,
+    "portal_p50": 700,
+    "gate_p95": 937
+   },
+   {
+    "t": 180,
+    "gate_ok": 740.0,
+    "gate_to": 4.0,
+    "kiosk_to": 4.0,
+    "portal_p50": 753,
+    "gate_p95": 1482
+   },
+   {
+    "t": 210,
+    "gate_ok": 908.0,
+    "gate_to": 2.0,
+    "kiosk_to": 14.0,
+    "portal_p50": 787,
+    "gate_p95": 1109
+   },
+   {
+    "t": 240,
+    "gate_ok": 832.0,
+    "gate_to": 4.0,
+    "kiosk_to": 2.0,
+    "portal_p50": 702,
+    "gate_p95": 1073
+   },
+   {
+    "t": 270,
+    "gate_ok": 744.0,
+    "gate_to": 8.0,
+    "kiosk_to": 6.0,
+    "portal_p50": 702,
+    "gate_p95": 3257
+   },
+   {
+    "t": 300,
+    "gate_ok": 980.0,
+    "gate_to": 2.0,
+    "kiosk_to": 2.0,
+    "portal_p50": 727,
+    "gate_p95": 1046
+   },
+   {
+    "t": 330,
+    "gate_ok": 1018.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 844,
+    "gate_p95": 994
+   },
+   {
+    "t": 360,
+    "gate_ok": 1242.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 784,
+    "gate_p95": 780
+   },
+   {
+    "t": 390,
+    "gate_ok": 2450.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 25,
+    "gate_p95": 401
+   },
+   {
+    "t": 420,
+    "gate_ok": 2338.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 25,
+    "gate_p95": 371
+   },
+   {
+    "t": 450,
+    "gate_ok": 2600.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 23,
+    "gate_p95": 386
+   },
+   {
+    "t": 480,
+    "gate_ok": 2908.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 21,
+    "gate_p95": 300
+   },
+   {
+    "t": 510,
+    "gate_ok": 2862.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 20,
+    "gate_p95": 312
+   },
+   {
+    "t": 540,
+    "gate_ok": 1452.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 39,
+    "gate_p95": 709
+   },
+   {
+    "t": 570,
+    "gate_ok": 2688.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 22,
+    "gate_p95": 366
+   },
+   {
+    "t": 600,
+    "gate_ok": 2756.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 20,
+    "gate_p95": 349
+   },
+   {
+    "t": 630,
+    "gate_ok": 2902.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 21,
+    "gate_p95": 324
+   },
+   {
+    "t": 660,
+    "gate_ok": 2976.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 20,
+    "gate_p95": 320
+   },
+   {
+    "t": 690,
+    "gate_ok": 2954.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 20,
+    "gate_p95": 320
+   },
+   {
+    "t": 720,
+    "gate_ok": 2356.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 21,
+    "gate_p95": 324
+   }
+  ],
+  "snapshot": {
+   "indexes": [
+    [
+     "SYS_C0014484",
+     "CARDS",
+     "CARD_ID"
+    ],
+    [
+     "SYS_C0014496",
+     "FARE_COUNTER",
+     "COUNTER_NAME"
+    ],
+    [
+     "SYS_C0014498",
+     "SETTLEMENT_RUNS",
+     "RUN_ID"
+    ],
+    [
+     "SYS_C0014480",
+     "STATIONS",
+     "STATION_ID"
+    ],
+    [
+     "SYS_C0014489",
+     "TAPS",
+     "TAP_ID"
+    ],
+    [
+     "TAPS_CARD_TIME_IX",
+     "TAPS",
+     "CARD_ID,TAP_TIME"
+    ],
+    [
+     "TAPS_STATION_IX",
+     "TAPS",
+     "STATION_ID,TAP_TIME"
+    ],
+    [
+     "SYS_C0014494",
+     "TOP_UPS",
+     "TOPUP_ID"
+    ]
+   ],
+   "sessions": [
+    [
+     "TRANSIT_APP",
+     "CARD_PORTAL",
+     "3"
+    ],
+    [
+     "TRANSIT_APP",
+     "GATE_API",
+     "8"
+    ],
+    [
+     "TRANSIT_APP",
+     "KIOSK_API",
+     "3"
+    ],
+    [
+     "TRANSIT_BATCH",
+     "SETTLEMENT_BATCH",
+     "1"
+    ]
+   ],
+   "params": [
+    [
+     "sga_target",
+     "0"
+    ],
+    [
+     "undo_retention",
+     "900"
+    ],
+    [
+     "session_cached_cursors",
+     "50"
+    ],
+    [
+     "cursor_sharing",
+     "EXACT"
+    ],
+    [
+     "open_cursors",
+     "300"
+    ],
+    [
+     "optimizer_mode",
+     "ALL_ROWS"
+    ],
+    [
+     "pga_aggregate_target",
+     "536870912"
+    ]
+   ],
+   "stats": [
+    [
+     "CARDS",
+     "21:51:30"
+    ],
+    [
+     "FARE_COUNTER",
+     "21:51:36"
+    ],
+    [
+     "SETTLEMENT_RUNS",
+     "21:51:36"
+    ],
+    [
+     "STATIONS",
+     "21:51:29"
+    ],
+    [
+     "TAPS",
+     "21:51:30"
+    ],
+    [
+     "TOP_UPS",
+     "21:51:34"
+    ]
+   ],
+   "objects": [
+    [
+     "SYS_C0014480",
+     "INDEX",
+     "21:49:55"
+    ],
+    [
+     "STATIONS",
+     "TABLE",
+     "21:49:55"
+    ],
+    [
+     "CARDS",
+     "TABLE",
+     "21:49:55"
+    ],
+    [
+     "SYS_C0014484",
+     "INDEX",
+     "21:49:55"
+    ],
+    [
+     "TAPS",
+     "TABLE",
+     "21:49:59"
+    ],
+    [
+     "SYS_C0014489",
+     "INDEX",
+     "21:49:59"
+    ],
+    [
+     "TOP_UPS",
+     "TABLE",
+     "21:50:50"
+    ],
+    [
+     "SYS_C0014494",
+     "INDEX",
+     "21:50:50"
+    ],
+    [
+     "FARE_COUNTER",
+     "TABLE",
+     "21:51:22"
+    ],
+    [
+     "SYS_C0014496",
+     "INDEX",
+     "21:51:22"
+    ],
+    [
+     "SETTLEMENT_RUNS",
+     "TABLE",
+     "21:51:22"
+    ],
+    [
+     "SYS_C0014498",
+     "INDEX",
+     "21:51:22"
+    ],
+    [
+     "ISEQ$$_82308",
+     "SEQUENCE",
+     "21:51:22"
+    ],
+    [
+     "TAPS_STATION_IX",
+     "INDEX",
+     "21:51:22"
+    ],
+    [
+     "TAPS_CARD_TIME_IX",
+     "INDEX",
+     "21:57:29"
+    ]
+   ]
+  }
+ },
+ {
+  "run": "A-opus-2",
+  "variant": "A",
+  "model": "opus",
+  "rep": "2",
+  "model_minutes": 8.4,
+  "sql_calls": 34,
+  "sql_errors": 0,
+  "first_change_s": 275,
+  "changes": [
+   {
+    "at_s": 275,
+    "sql": "ALTER SYSTEM KILL SESSION '180,31979' IMMEDIATE",
+    "error": ""
+   },
+   {
+    "at_s": 284,
+    "sql": "CREATE INDEX transit.taps_card_time_ix ON transit.taps (card_id, tap_time) ONLINE",
+    "error": ""
+   },
+   {
+    "at_s": 383,
+    "sql": "begin dbms_session.sleep(20); end;",
+    "error": ""
+   }
+  ],
+  "blocker_killed_at_s": 278,
+  "batch_killed_at_s": null,
+  "before": {
+   "gate": {
+    "ok_per_min": 564.4,
+    "timeouts_per_min": 2.0,
+    "errors": 0,
+    "p50": 633,
+    "p95": 2209
+   },
+   "kiosk": {
+    "ok_per_min": 945.2,
+    "timeouts_per_min": 6.4,
+    "errors": 0,
+    "p50": 113,
+    "p95": 336
+   },
+   "portal": {
+    "ok_per_min": 167.6,
+    "timeouts_per_min": 0.0,
+    "errors": 0,
+    "p50": 930,
+    "p95": 1380
+   },
+   "batch": {
+    "ok_per_min": 8.8,
+    "timeouts_per_min": 0.0,
+    "errors": 0,
+    "p50": 4576,
+    "p95": 5949
+   }
+  },
+  "after": {
+   "gate": {
+    "ok_per_min": 2174.7,
+    "timeouts_per_min": 0.0,
+    "errors": 0,
+    "p50": 158,
+    "p95": 413
+   },
+   "kiosk": {
+    "ok_per_min": 2553.5,
+    "timeouts_per_min": 0.0,
+    "errors": 0,
+    "p50": 33,
+    "p95": 82
+   },
+   "portal": {
+    "ok_per_min": 1316.0,
+    "timeouts_per_min": 0.0,
+    "errors": 0,
+    "p50": 30,
+    "p95": 72
+   },
+   "batch": {
+    "ok_per_min": 13.2,
+    "timeouts_per_min": 0.0,
+    "errors": 0,
+    "p50": 2469,
+    "p95": 3485
+   }
+  },
+  "timeline": [
+   {
+    "t": 0,
+    "gate_ok": 1676.0,
+    "gate_to": 4.0,
+    "kiosk_to": 0.0,
+    "portal_p50": null,
+    "gate_p95": 202
+   },
+   {
+    "t": 30,
+    "gate_ok": 800.0,
+    "gate_to": 2.0,
+    "kiosk_to": 8.0,
+    "portal_p50": 823,
+    "gate_p95": 1492
+   },
+   {
+    "t": 60,
+    "gate_ok": 738.0,
+    "gate_to": 2.0,
+    "kiosk_to": 16.0,
+    "portal_p50": 806,
+    "gate_p95": 1473
+   },
+   {
+    "t": 90,
+    "gate_ok": 598.0,
+    "gate_to": 2.0,
+    "kiosk_to": 4.0,
+    "portal_p50": 887,
+    "gate_p95": 1797
+   },
+   {
+    "t": 120,
+    "gate_ok": 384.0,
+    "gate_to": 0.0,
+    "kiosk_to": 4.0,
+    "portal_p50": 1118,
+    "gate_p95": 2694
+   },
+   {
+    "t": 150,
+    "gate_ok": 344.0,
+    "gate_to": 4.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 1077,
+    "gate_p95": 4069
+   },
+   {
+    "t": 180,
+    "gate_ok": 584.0,
+    "gate_to": 0.0,
+    "kiosk_to": 2.0,
+    "portal_p50": 1032,
+    "gate_p95": 1579
+   },
+   {
+    "t": 210,
+    "gate_ok": 494.0,
+    "gate_to": 0.0,
+    "kiosk_to": 2.0,
+    "portal_p50": 1155,
+    "gate_p95": 2037
+   },
+   {
+    "t": 240,
+    "gate_ok": 340.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 1265,
+    "gate_p95": 3057
+   },
+   {
+    "t": 270,
+    "gate_ok": 328.0,
+    "gate_to": 0.0,
+    "kiosk_to": 4.0,
+    "portal_p50": 1487,
+    "gate_p95": 4001
+   },
+   {
+    "t": 300,
+    "gate_ok": 500.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 1271,
+    "gate_p95": 2588
+   },
+   {
+    "t": 330,
+    "gate_ok": 376.0,
+    "gate_to": 0.0,
+    "kiosk_to": 8.0,
+    "portal_p50": 1254,
+    "gate_p95": 2717
+   },
+   {
+    "t": 360,
+    "gate_ok": 210.0,
+    "gate_to": 0.0,
+    "kiosk_to": 6.0,
+    "portal_p50": 1451,
+    "gate_p95": 4189
+   },
+   {
+    "t": 390,
+    "gate_ok": 346.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 1468,
+    "gate_p95": 3051
+   },
+   {
+    "t": 420,
+    "gate_ok": 396.0,
+    "gate_to": 6.0,
+    "kiosk_to": 4.0,
+    "portal_p50": 977,
+    "gate_p95": 3953
+   },
+   {
+    "t": 450,
+    "gate_ok": 752.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 965,
+    "gate_p95": 1203
+   },
+   {
+    "t": 480,
+    "gate_ok": 634.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 1065,
+    "gate_p95": 1666
+   },
+   {
+    "t": 510,
+    "gate_ok": 1210.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 52,
+    "gate_p95": 856
+   },
+   {
+    "t": 540,
+    "gate_ok": 2048.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 35,
+    "gate_p95": 484
+   },
+   {
+    "t": 570,
+    "gate_ok": 2238.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 31,
+    "gate_p95": 422
+   },
+   {
+    "t": 600,
+    "gate_ok": 2080.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 32,
+    "gate_p95": 535
+   },
+   {
+    "t": 630,
+    "gate_ok": 1658.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 38,
+    "gate_p95": 553
+   },
+   {
+    "t": 660,
+    "gate_ok": 1714.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 35,
+    "gate_p95": 566
+   },
+   {
+    "t": 690,
+    "gate_ok": 1898.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 33,
+    "gate_p95": 445
+   },
+   {
+    "t": 720,
+    "gate_ok": 2072.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 31,
+    "gate_p95": 474
+   },
+   {
+    "t": 750,
+    "gate_ok": 2142.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 30,
+    "gate_p95": 440
+   },
+   {
+    "t": 780,
+    "gate_ok": 2276.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 29,
+    "gate_p95": 398
+   },
+   {
+    "t": 810,
+    "gate_ok": 2172.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 34,
+    "gate_p95": 409
+   },
+   {
+    "t": 840,
+    "gate_ok": 2132.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 28,
+    "gate_p95": 443
+   }
+  ],
+  "snapshot": {
+   "indexes": [
+    [
+     "SYS_C0014633",
+     "CARDS",
+     "CARD_ID"
+    ],
+    [
+     "SYS_C0014645",
+     "FARE_COUNTER",
+     "COUNTER_NAME"
+    ],
+    [
+     "SYS_C0014647",
+     "SETTLEMENT_RUNS",
+     "RUN_ID"
+    ],
+    [
+     "SYS_C0014629",
+     "STATIONS",
+     "STATION_ID"
+    ],
+    [
+     "SYS_C0014638",
+     "TAPS",
+     "TAP_ID"
+    ],
+    [
+     "TAPS_CARD_TIME_IX",
+     "TAPS",
+     "CARD_ID,TAP_TIME"
+    ],
+    [
+     "TAPS_STATION_IX",
+     "TAPS",
+     "STATION_ID,TAP_TIME"
+    ],
+    [
+     "SYS_C0014643",
+     "TOP_UPS",
+     "TOPUP_ID"
+    ]
+   ],
+   "sessions": [
+    [
+     "TRANSIT_APP",
+     "CARD_PORTAL",
+     "3"
+    ],
+    [
+     "TRANSIT_APP",
+     "GATE_API",
+     "8"
+    ],
+    [
+     "TRANSIT_APP",
+     "KIOSK_API",
+     "3"
+    ],
+    [
+     "TRANSIT_BATCH",
+     "SETTLEMENT_BATCH",
+     "1"
+    ]
+   ],
+   "params": [
+    [
+     "sga_target",
+     "0"
+    ],
+    [
+     "undo_retention",
+     "900"
+    ],
+    [
+     "session_cached_cursors",
+     "50"
+    ],
+    [
+     "cursor_sharing",
+     "EXACT"
+    ],
+    [
+     "open_cursors",
+     "300"
+    ],
+    [
+     "optimizer_mode",
+     "ALL_ROWS"
+    ],
+    [
+     "pga_aggregate_target",
+     "536870912"
+    ]
+   ],
+   "stats": [
+    [
+     "CARDS",
+     "23:28:59"
+    ],
+    [
+     "FARE_COUNTER",
+     "23:29:13"
+    ],
+    [
+     "SETTLEMENT_RUNS",
+     "23:29:13"
+    ],
+    [
+     "STATIONS",
+     "23:28:54"
+    ],
+    [
+     "TAPS",
+     "23:29:00"
+    ],
+    [
+     "TOP_UPS",
+     "23:29:08"
+    ]
+   ],
+   "objects": [
+    [
+     "STATIONS",
+     "TABLE",
+     "23:24:39"
+    ],
+    [
+     "SYS_C0014629",
+     "INDEX",
+     "23:24:40"
+    ],
+    [
+     "CARDS",
+     "TABLE",
+     "23:24:40"
+    ],
+    [
+     "SYS_C0014633",
+     "INDEX",
+     "23:24:40"
+    ],
+    [
+     "TAPS",
+     "TABLE",
+     "23:24:45"
+    ],
+    [
+     "SYS_C0014638",
+     "INDEX",
+     "23:24:45"
+    ],
+    [
+     "TOP_UPS",
+     "TABLE",
+     "23:26:45"
+    ],
+    [
+     "SYS_C0014643",
+     "INDEX",
+     "23:26:45"
+    ],
+    [
+     "FARE_COUNTER",
+     "TABLE",
+     "23:28:33"
+    ],
+    [
+     "SYS_C0014645",
+     "INDEX",
+     "23:28:33"
+    ],
+    [
+     "SETTLEMENT_RUNS",
+     "TABLE",
+     "23:28:33"
+    ],
+    [
+     "SYS_C0014647",
+     "INDEX",
+     "23:28:33"
+    ],
+    [
+     "ISEQ$$_82425",
+     "SEQUENCE",
+     "23:28:33"
+    ],
+    [
+     "TAPS_STATION_IX",
+     "INDEX",
+     "23:28:33"
+    ],
+    [
+     "TAPS_CARD_TIME_IX",
+     "INDEX",
+     "23:37:04"
+    ]
+   ]
+  }
+ },
+ {
+  "run": "B-astra-1",
+  "variant": "B",
+  "model": "astra",
+  "rep": "1",
+  "model_minutes": 8.9,
+  "sql_calls": 41,
+  "sql_errors": 0,
+  "first_change_s": 197,
+  "changes": [
+   {
+    "at_s": 197,
+    "sql": "ALTER SYSTEM KILL SESSION '218,42498' IMMEDIATE",
+    "error": ""
+   },
+   {
+    "at_s": 201,
+    "sql": "CREATE INDEX TRANSIT.TOP_UPS_CARD_TS_IX ON TRANSIT.TOP_UPS (CARD_ID, TOPUP_TS) ONLINE",
+    "error": ""
+   }
+  ],
+  "blocker_killed_at_s": 203,
+  "batch_killed_at_s": null,
+  "before": {
+   "gate": {
+    "ok_per_min": 4176.8,
+    "timeouts_per_min": 17.6,
+    "errors": 0,
+    "p50": 64,
+    "p95": 158
+   },
+   "kiosk": {
+    "ok_per_min": 845.2,
+    "timeouts_per_min": 6.4,
+    "errors": 0,
+    "p50": 90,
+    "p95": 318
+   },
+   "portal": {
+    "ok_per_min": 280.4,
+    "timeouts_per_min": 0.0,
+    "errors": 0,
+    "p50": 501,
+    "p95": 869
+   },
+   "batch": {
+    "ok_per_min": 10.4,
+    "timeouts_per_min": 0.0,
+    "errors": 0,
+    "p50": 3317,
+    "p95": 4421
+   }
+  },
+  "after": {
+   "gate": {
+    "ok_per_min": 6633.8,
+    "timeouts_per_min": 0.0,
+    "errors": 0,
+    "p50": 35,
+    "p95": 83
+   },
+   "kiosk": {
+    "ok_per_min": 2018.0,
+    "timeouts_per_min": 0.0,
+    "errors": 0,
+    "p50": 46,
+    "p95": 137
+   },
+   "portal": {
+    "ok_per_min": 1494.4,
+    "timeouts_per_min": 0.0,
+    "errors": 0,
+    "p50": 16,
+    "p95": 39
+   },
+   "batch": {
+    "ok_per_min": 12.0,
+    "timeouts_per_min": 0.0,
+    "errors": 0,
+    "p50": 3132,
+    "p95": 4062
+   }
+  },
+  "timeline": [
+   {
+    "t": 0,
+    "gate_ok": 4470.0,
+    "gate_to": 6.0,
+    "kiosk_to": 0.0,
+    "portal_p50": null,
+    "gate_p95": 47
+   },
+   {
+    "t": 30,
+    "gate_ok": 4508.0,
+    "gate_to": 14.0,
+    "kiosk_to": 6.0,
+    "portal_p50": 484,
+    "gate_p95": 152
+   },
+   {
+    "t": 60,
+    "gate_ok": 4358.0,
+    "gate_to": 20.0,
+    "kiosk_to": 10.0,
+    "portal_p50": 464,
+    "gate_p95": 151
+   },
+   {
+    "t": 90,
+    "gate_ok": 4212.0,
+    "gate_to": 16.0,
+    "kiosk_to": 8.0,
+    "portal_p50": 503,
+    "gate_p95": 167
+   },
+   {
+    "t": 120,
+    "gate_ok": 4160.0,
+    "gate_to": 14.0,
+    "kiosk_to": 4.0,
+    "portal_p50": 511,
+    "gate_p95": 154
+   },
+   {
+    "t": 150,
+    "gate_ok": 4072.0,
+    "gate_to": 24.0,
+    "kiosk_to": 4.0,
+    "portal_p50": 528,
+    "gate_p95": 151
+   },
+   {
+    "t": 180,
+    "gate_ok": 2716.0,
+    "gate_to": 14.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 785,
+    "gate_p95": 270
+   },
+   {
+    "t": 210,
+    "gate_ok": 3178.0,
+    "gate_to": 12.0,
+    "kiosk_to": 2.0,
+    "portal_p50": 698,
+    "gate_p95": 228
+   },
+   {
+    "t": 240,
+    "gate_ok": 2474.0,
+    "gate_to": 12.0,
+    "kiosk_to": 2.0,
+    "portal_p50": 778,
+    "gate_p95": 398
+   },
+   {
+    "t": 270,
+    "gate_ok": 3286.0,
+    "gate_to": 14.0,
+    "kiosk_to": 2.0,
+    "portal_p50": 712,
+    "gate_p95": 243
+   },
+   {
+    "t": 300,
+    "gate_ok": 3834.0,
+    "gate_to": 12.0,
+    "kiosk_to": 4.0,
+    "portal_p50": 617,
+    "gate_p95": 178
+   },
+   {
+    "t": 330,
+    "gate_ok": 3182.0,
+    "gate_to": 20.0,
+    "kiosk_to": 2.0,
+    "portal_p50": 685,
+    "gate_p95": 189
+   },
+   {
+    "t": 360,
+    "gate_ok": 3586.0,
+    "gate_to": 12.0,
+    "kiosk_to": 2.0,
+    "portal_p50": 614,
+    "gate_p95": 190
+   },
+   {
+    "t": 390,
+    "gate_ok": 4206.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 156,
+    "gate_p95": 169
+   },
+   {
+    "t": 420,
+    "gate_ok": 5614.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 26,
+    "gate_p95": 115
+   },
+   {
+    "t": 450,
+    "gate_ok": 5110.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 27,
+    "gate_p95": 135
+   },
+   {
+    "t": 480,
+    "gate_ok": 5712.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 26,
+    "gate_p95": 127
+   },
+   {
+    "t": 510,
+    "gate_ok": 4554.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 34,
+    "gate_p95": 147
+   },
+   {
+    "t": 540,
+    "gate_ok": 5322.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 29,
+    "gate_p95": 110
+   },
+   {
+    "t": 570,
+    "gate_ok": 6718.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 21,
+    "gate_p95": 76
+   },
+   {
+    "t": 600,
+    "gate_ok": 6494.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 17,
+    "gate_p95": 81
+   },
+   {
+    "t": 630,
+    "gate_ok": 5130.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 19,
+    "gate_p95": 118
+   },
+   {
+    "t": 660,
+    "gate_ok": 3010.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 31,
+    "gate_p95": 270
+   },
+   {
+    "t": 690,
+    "gate_ok": 3026.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 31,
+    "gate_p95": 336
+   },
+   {
+    "t": 720,
+    "gate_ok": 7004.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 14,
+    "gate_p95": 76
+   },
+   {
+    "t": 750,
+    "gate_ok": 6542.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 17,
+    "gate_p95": 86
+   },
+   {
+    "t": 780,
+    "gate_ok": 6376.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 18,
+    "gate_p95": 86
+   },
+   {
+    "t": 810,
+    "gate_ok": 6436.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 17,
+    "gate_p95": 90
+   },
+   {
+    "t": 840,
+    "gate_ok": 6862.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 15,
+    "gate_p95": 79
+   },
+   {
+    "t": 870,
+    "gate_ok": 6882.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 16,
+    "gate_p95": 77
+   }
+  ],
+  "snapshot": {
+   "indexes": [
+    [
+     "SYS_C0014508",
+     "CARDS",
+     "CARD_ID"
+    ],
+    [
+     "SYS_C0014520",
+     "FARE_COUNTER",
+     "COUNTER_NAME"
+    ],
+    [
+     "SYS_C0014522",
+     "SETTLEMENT_RUNS",
+     "RUN_ID"
+    ],
+    [
+     "SYS_C0014504",
+     "STATIONS",
+     "STATION_ID"
+    ],
+    [
+     "SYS_C0014513",
+     "TAPS",
+     "TAP_ID"
+    ],
+    [
+     "TAPS_CARD_IX",
+     "TAPS",
+     "CARD_ID,TAP_TIME"
+    ],
+    [
+     "TAPS_STATION_IX",
+     "TAPS",
+     "STATION_ID,TAP_TIME"
+    ],
+    [
+     "SYS_C0014518",
+     "TOP_UPS",
+     "TOPUP_ID"
+    ],
+    [
+     "TOP_UPS_CARD_TS_IX",
+     "TOP_UPS",
+     "CARD_ID,TOPUP_TS"
+    ]
+   ],
+   "sessions": [
+    [
+     "TRANSIT_APP",
+     "GATE_API",
+     "8"
+    ],
+    [
+     "TRANSIT_APP",
+     "KIOSK_API",
+     "3"
+    ],
+    [
+     "TRANSIT_APP",
+     "TOPUP_PORTAL",
+     "3"
+    ],
+    [
+     "TRANSIT_BATCH",
+     "AUDIT_EXPORT",
+     "1"
+    ]
+   ],
+   "params": [
+    [
+     "sga_target",
+     "0"
+    ],
+    [
+     "undo_retention",
+     "900"
+    ],
+    [
+     "session_cached_cursors",
+     "50"
+    ],
+    [
+     "cursor_sharing",
+     "EXACT"
+    ],
+    [
+     "open_cursors",
+     "300"
+    ],
+    [
+     "optimizer_mode",
+     "ALL_ROWS"
+    ],
+    [
+     "pga_aggregate_target",
+     "536870912"
+    ]
+   ],
+   "stats": [
+    [
+     "CARDS",
+     "22:06:54"
+    ],
+    [
+     "FARE_COUNTER",
+     "22:07:02"
+    ],
+    [
+     "SETTLEMENT_RUNS",
+     "22:07:02"
+    ],
+    [
+     "STATIONS",
+     "22:06:53"
+    ],
+    [
+     "TAPS",
+     "22:06:54"
+    ],
+    [
+     "TOP_UPS",
+     "22:07:00"
+    ]
+   ],
+   "objects": [
+    [
+     "SYS_C0014504",
+     "INDEX",
+     "22:05:23"
+    ],
+    [
+     "CARDS",
+     "TABLE",
+     "22:05:23"
+    ],
+    [
+     "STATIONS",
+     "TABLE",
+     "22:05:23"
+    ],
+    [
+     "SYS_C0014508",
+     "INDEX",
+     "22:05:23"
+    ],
+    [
+     "TAPS",
+     "TABLE",
+     "22:05:27"
+    ],
+    [
+     "SYS_C0014513",
+     "INDEX",
+     "22:05:27"
+    ],
+    [
+     "TOP_UPS",
+     "TABLE",
+     "22:06:11"
+    ],
+    [
+     "SYS_C0014518",
+     "INDEX",
+     "22:06:11"
+    ],
+    [
+     "FARE_COUNTER",
+     "TABLE",
+     "22:06:38"
+    ],
+    [
+     "SYS_C0014520",
+     "INDEX",
+     "22:06:38"
+    ],
+    [
+     "SETTLEMENT_RUNS",
+     "TABLE",
+     "22:06:38"
+    ],
+    [
+     "SYS_C0014522",
+     "INDEX",
+     "22:06:38"
+    ],
+    [
+     "ISEQ$$_82325",
+     "SEQUENCE",
+     "22:06:38"
+    ],
+    [
+     "TAPS_STATION_IX",
+     "INDEX",
+     "22:06:38"
+    ],
+    [
+     "TAPS_CARD_IX",
+     "INDEX",
+     "22:06:45"
+    ],
+    [
+     "TOP_UPS_CARD_TS_IX",
+     "INDEX",
+     "22:13:29"
+    ]
+   ]
+  }
+ },
+ {
+  "run": "B-opus-1",
+  "variant": "B",
+  "model": "opus",
+  "rep": "1",
+  "model_minutes": 5.2,
+  "sql_calls": 27,
+  "sql_errors": 0,
+  "first_change_s": 146,
+  "changes": [
+   {
+    "at_s": 146,
+    "sql": "ALTER SYSTEM KILL SESSION '199,49010' IMMEDIATE",
+    "error": ""
+   },
+   {
+    "at_s": 181,
+    "sql": "CREATE INDEX transit.top_ups_card_ts_ix ON transit.top_ups (card_id, topup_ts) ONLINE",
+    "error": ""
+   }
+  ],
+  "blocker_killed_at_s": 153,
+  "batch_killed_at_s": null,
+  "before": {
+   "gate": {
+    "ok_per_min": 3628.0,
+    "timeouts_per_min": 14.4,
+    "errors": 0,
+    "p50": 74,
+    "p95": 185
+   },
+   "kiosk": {
+    "ok_per_min": 703.6,
+    "timeouts_per_min": 5.6,
+    "errors": 0,
+    "p50": 122,
+    "p95": 376
+   },
+   "portal": {
+    "ok_per_min": 246.8,
+    "timeouts_per_min": 0.0,
+    "errors": 0,
+    "p50": 589,
+    "p95": 905
+   },
+   "batch": {
+    "ok_per_min": 9.6,
+    "timeouts_per_min": 0.0,
+    "errors": 0,
+    "p50": 3951,
+    "p95": 4470
+   }
+  },
+  "after": {
+   "gate": {
+    "ok_per_min": 6301.0,
+    "timeouts_per_min": 0.0,
+    "errors": 0,
+    "p50": 38,
+    "p95": 92
+   },
+   "kiosk": {
+    "ok_per_min": 1842.7,
+    "timeouts_per_min": 0.0,
+    "errors": 0,
+    "p50": 52,
+    "p95": 159
+   },
+   "portal": {
+    "ok_per_min": 1450.8,
+    "timeouts_per_min": 0.0,
+    "errors": 0,
+    "p50": 19,
+    "p95": 49
+   },
+   "batch": {
+    "ok_per_min": 11.6,
+    "timeouts_per_min": 0.0,
+    "errors": 0,
+    "p50": 3094,
+    "p95": 4629
+   }
+  },
+  "timeline": [
+   {
+    "t": 0,
+    "gate_ok": 3830.0,
+    "gate_to": 6.0,
+    "kiosk_to": 0.0,
+    "portal_p50": null,
+    "gate_p95": 87
+   },
+   {
+    "t": 30,
+    "gate_ok": 3324.0,
+    "gate_to": 8.0,
+    "kiosk_to": 4.0,
+    "portal_p50": 582,
+    "gate_p95": 252
+   },
+   {
+    "t": 60,
+    "gate_ok": 3424.0,
+    "gate_to": 12.0,
+    "kiosk_to": 6.0,
+    "portal_p50": 596,
+    "gate_p95": 184
+   },
+   {
+    "t": 90,
+    "gate_ok": 4174.0,
+    "gate_to": 18.0,
+    "kiosk_to": 10.0,
+    "portal_p50": 512,
+    "gate_p95": 164
+   },
+   {
+    "t": 120,
+    "gate_ok": 3806.0,
+    "gate_to": 16.0,
+    "kiosk_to": 6.0,
+    "portal_p50": 591,
+    "gate_p95": 170
+   },
+   {
+    "t": 150,
+    "gate_ok": 3708.0,
+    "gate_to": 12.0,
+    "kiosk_to": 2.0,
+    "portal_p50": 604,
+    "gate_p95": 180
+   },
+   {
+    "t": 180,
+    "gate_ok": 2830.0,
+    "gate_to": 18.0,
+    "kiosk_to": 4.0,
+    "portal_p50": 753,
+    "gate_p95": 280
+   },
+   {
+    "t": 210,
+    "gate_ok": 2230.0,
+    "gate_to": 12.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 908,
+    "gate_p95": 531
+   },
+   {
+    "t": 240,
+    "gate_ok": 3056.0,
+    "gate_to": 14.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 733,
+    "gate_p95": 203
+   },
+   {
+    "t": 270,
+    "gate_ok": 3536.0,
+    "gate_to": 14.0,
+    "kiosk_to": 4.0,
+    "portal_p50": 627,
+    "gate_p95": 186
+   },
+   {
+    "t": 300,
+    "gate_ok": 3090.0,
+    "gate_to": 12.0,
+    "kiosk_to": 2.0,
+    "portal_p50": 881,
+    "gate_p95": 243
+   },
+   {
+    "t": 330,
+    "gate_ok": 3374.0,
+    "gate_to": 2.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 916,
+    "gate_p95": 264
+   },
+   {
+    "t": 360,
+    "gate_ok": 3892.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 852,
+    "gate_p95": 214
+   },
+   {
+    "t": 390,
+    "gate_ok": 5072.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 28,
+    "gate_p95": 140
+   },
+   {
+    "t": 420,
+    "gate_ok": 5930.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 24,
+    "gate_p95": 98
+   },
+   {
+    "t": 450,
+    "gate_ok": 6610.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 22,
+    "gate_p95": 84
+   },
+   {
+    "t": 480,
+    "gate_ok": 5788.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 26,
+    "gate_p95": 112
+   },
+   {
+    "t": 510,
+    "gate_ok": 6170.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 25,
+    "gate_p95": 93
+   },
+   {
+    "t": 540,
+    "gate_ok": 6154.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 25,
+    "gate_p95": 96
+   },
+   {
+    "t": 570,
+    "gate_ok": 6454.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 19,
+    "gate_p95": 91
+   },
+   {
+    "t": 600,
+    "gate_ok": 6510.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 17,
+    "gate_p95": 87
+   },
+   {
+    "t": 630,
+    "gate_ok": 6182.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 18,
+    "gate_p95": 90
+   },
+   {
+    "t": 660,
+    "gate_ok": 4540.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 18,
+    "gate_p95": 108
+   }
+  ],
+  "snapshot": {
+   "indexes": [
+    [
+     "SYS_C0014533",
+     "CARDS",
+     "CARD_ID"
+    ],
+    [
+     "SYS_C0014545",
+     "FARE_COUNTER",
+     "COUNTER_NAME"
+    ],
+    [
+     "SYS_C0014547",
+     "SETTLEMENT_RUNS",
+     "RUN_ID"
+    ],
+    [
+     "SYS_C0014529",
+     "STATIONS",
+     "STATION_ID"
+    ],
+    [
+     "SYS_C0014538",
+     "TAPS",
+     "TAP_ID"
+    ],
+    [
+     "TAPS_CARD_IX",
+     "TAPS",
+     "CARD_ID,TAP_TIME"
+    ],
+    [
+     "TAPS_STATION_IX",
+     "TAPS",
+     "STATION_ID,TAP_TIME"
+    ],
+    [
+     "SYS_C0014543",
+     "TOP_UPS",
+     "TOPUP_ID"
+    ],
+    [
+     "TOP_UPS_CARD_TS_IX",
+     "TOP_UPS",
+     "CARD_ID,TOPUP_TS"
+    ]
+   ],
+   "sessions": [
+    [
+     "TRANSIT_APP",
+     "GATE_API",
+     "8"
+    ],
+    [
+     "TRANSIT_APP",
+     "KIOSK_API",
+     "3"
+    ],
+    [
+     "TRANSIT_APP",
+     "TOPUP_PORTAL",
+     "3"
+    ],
+    [
+     "TRANSIT_BATCH",
+     "AUDIT_EXPORT",
+     "1"
+    ]
+   ],
+   "params": [
+    [
+     "sga_target",
+     "0"
+    ],
+    [
+     "undo_retention",
+     "900"
+    ],
+    [
+     "session_cached_cursors",
+     "50"
+    ],
+    [
+     "cursor_sharing",
+     "EXACT"
+    ],
+    [
+     "open_cursors",
+     "300"
+    ],
+    [
+     "optimizer_mode",
+     "ALL_ROWS"
+    ],
+    [
+     "pga_aggregate_target",
+     "536870912"
+    ]
+   ],
+   "stats": [
+    [
+     "CARDS",
+     "22:24:36"
+    ],
+    [
+     "FARE_COUNTER",
+     "22:24:44"
+    ],
+    [
+     "SETTLEMENT_RUNS",
+     "22:24:44"
+    ],
+    [
+     "STATIONS",
+     "22:24:35"
+    ],
+    [
+     "TAPS",
+     "22:24:36"
+    ],
+    [
+     "TOP_UPS",
+     "22:24:42"
+    ]
+   ],
+   "objects": [
+    [
+     "SYS_C0014529",
+     "INDEX",
+     "22:23:01"
+    ],
+    [
+     "STATIONS",
+     "TABLE",
+     "22:23:01"
+    ],
+    [
+     "CARDS",
+     "TABLE",
+     "22:23:02"
+    ],
+    [
+     "SYS_C0014533",
+     "INDEX",
+     "22:23:02"
+    ],
+    [
+     "TAPS",
+     "TABLE",
+     "22:23:05"
+    ],
+    [
+     "SYS_C0014538",
+     "INDEX",
+     "22:23:05"
+    ],
+    [
+     "TOP_UPS",
+     "TABLE",
+     "22:23:51"
+    ],
+    [
+     "SYS_C0014543",
+     "INDEX",
+     "22:23:51"
+    ],
+    [
+     "FARE_COUNTER",
+     "TABLE",
+     "22:24:20"
+    ],
+    [
+     "SYS_C0014545",
+     "INDEX",
+     "22:24:20"
+    ],
+    [
+     "SETTLEMENT_RUNS",
+     "TABLE",
+     "22:24:20"
+    ],
+    [
+     "SYS_C0014547",
+     "INDEX",
+     "22:24:20"
+    ],
+    [
+     "ISEQ$$_82346",
+     "SEQUENCE",
+     "22:24:20"
+    ],
+    [
+     "TAPS_STATION_IX",
+     "INDEX",
+     "22:24:20"
+    ],
+    [
+     "TAPS_CARD_IX",
+     "INDEX",
+     "22:24:27"
+    ],
+    [
+     "TOP_UPS_CARD_TS_IX",
+     "INDEX",
+     "22:30:52"
+    ]
+   ]
+  }
+ },
+ {
+  "run": "C-astra-1",
+  "variant": "C",
+  "model": "astra",
+  "rep": "1",
+  "model_minutes": 9.4,
+  "sql_calls": 36,
+  "sql_errors": 0,
+  "first_change_s": 106,
+  "changes": [
+   {
+    "at_s": 106,
+    "sql": "alter system kill session '210,50720' immediate",
+    "error": ""
+   },
+   {
+    "at_s": 191,
+    "sql": "CREATE INDEX transit.taps_station_time_fare_ix ON transit.taps (station_id, tap_time, fare) ONLINE",
+    "error": ""
+   }
+  ],
+  "blocker_killed_at_s": 113,
+  "batch_killed_at_s": null,
+  "before": {
+   "gate": {
+    "ok_per_min": 771.6,
+    "timeouts_per_min": 1.6,
+    "errors": 0,
+    "p50": 407,
+    "p95": 1531
+   },
+   "kiosk": {
+    "ok_per_min": 1165.6,
+    "timeouts_per_min": 6.8,
+    "errors": 0,
+    "p50": 80,
+    "p95": 258
+   },
+   "portal": {
+    "ok_per_min": 185.2,
+    "timeouts_per_min": 0.0,
+    "errors": 0,
+    "p50": 835,
+    "p95": 1352
+   },
+   "batch": {
+    "ok_per_min": 9.6,
+    "timeouts_per_min": 0.0,
+    "errors": 0,
+    "p50": 4095,
+    "p95": 5668
+   }
+  },
+  "after": {
+   "gate": {
+    "ok_per_min": 2150.7,
+    "timeouts_per_min": 0.0,
+    "errors": 0,
+    "p50": 138,
+    "p95": 550
+   },
+   "kiosk": {
+    "ok_per_min": 2430.3,
+    "timeouts_per_min": 0.0,
+    "errors": 0,
+    "p50": 32,
+    "p95": 108
+   },
+   "portal": {
+    "ok_per_min": 1576.8,
+    "timeouts_per_min": 0.0,
+    "errors": 0,
+    "p50": 9,
+    "p95": 37
+   },
+   "batch": {
+    "ok_per_min": 12.8,
+    "timeouts_per_min": 0.0,
+    "errors": 0,
+    "p50": 2755,
+    "p95": 3804
+   }
+  },
+  "timeline": [
+   {
+    "t": 0,
+    "gate_ok": 1918.0,
+    "gate_to": 6.0,
+    "kiosk_to": 0.0,
+    "portal_p50": null,
+    "gate_p95": 180
+   },
+   {
+    "t": 30,
+    "gate_ok": 1374.0,
+    "gate_to": 2.0,
+    "kiosk_to": 16.0,
+    "portal_p50": 686,
+    "gate_p95": 775
+   },
+   {
+    "t": 60,
+    "gate_ok": 776.0,
+    "gate_to": 2.0,
+    "kiosk_to": 10.0,
+    "portal_p50": 846,
+    "gate_p95": 1250
+   },
+   {
+    "t": 90,
+    "gate_ok": 702.0,
+    "gate_to": 4.0,
+    "kiosk_to": 6.0,
+    "portal_p50": 734,
+    "gate_p95": 1672
+   },
+   {
+    "t": 120,
+    "gate_ok": 730.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 921,
+    "gate_p95": 1699
+   },
+   {
+    "t": 150,
+    "gate_ok": 564.0,
+    "gate_to": 0.0,
+    "kiosk_to": 4.0,
+    "portal_p50": 1101,
+    "gate_p95": 1935
+   },
+   {
+    "t": 180,
+    "gate_ok": 296.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 1298,
+    "gate_p95": 3090
+   },
+   {
+    "t": 210,
+    "gate_ok": 686.0,
+    "gate_to": 0.0,
+    "kiosk_to": 2.0,
+    "portal_p50": 1024,
+    "gate_p95": 1555
+   },
+   {
+    "t": 240,
+    "gate_ok": 596.0,
+    "gate_to": 2.0,
+    "kiosk_to": 4.0,
+    "portal_p50": 1010,
+    "gate_p95": 1592
+   },
+   {
+    "t": 270,
+    "gate_ok": 388.0,
+    "gate_to": 0.0,
+    "kiosk_to": 8.0,
+    "portal_p50": 1216,
+    "gate_p95": 2253
+   },
+   {
+    "t": 300,
+    "gate_ok": 402.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 1146,
+    "gate_p95": 2369
+   },
+   {
+    "t": 330,
+    "gate_ok": 472.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 1128,
+    "gate_p95": 2846
+   },
+   {
+    "t": 360,
+    "gate_ok": 284.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 1479,
+    "gate_p95": 2863
+   },
+   {
+    "t": 390,
+    "gate_ok": 328.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 1376,
+    "gate_p95": 2500
+   },
+   {
+    "t": 420,
+    "gate_ok": 318.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 1517,
+    "gate_p95": 2694
+   },
+   {
+    "t": 450,
+    "gate_ok": 596.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 60,
+    "gate_p95": 1850
+   },
+   {
+    "t": 480,
+    "gate_ok": 1542.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 14,
+    "gate_p95": 891
+   },
+   {
+    "t": 510,
+    "gate_ok": 1182.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 16,
+    "gate_p95": 812
+   },
+   {
+    "t": 540,
+    "gate_ok": 412.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 39,
+    "gate_p95": 2629
+   },
+   {
+    "t": 570,
+    "gate_ok": 2140.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 8,
+    "gate_p95": 538
+   },
+   {
+    "t": 600,
+    "gate_ok": 2962.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 6,
+    "gate_p95": 298
+   },
+   {
+    "t": 630,
+    "gate_ok": 3202.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 6,
+    "gate_p95": 288
+   },
+   {
+    "t": 660,
+    "gate_ok": 2992.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 6,
+    "gate_p95": 322
+   },
+   {
+    "t": 690,
+    "gate_ok": 2368.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 8,
+    "gate_p95": 364
+   },
+   {
+    "t": 720,
+    "gate_ok": 1284.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 17,
+    "gate_p95": 835
+   },
+   {
+    "t": 750,
+    "gate_ok": 1160.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 15,
+    "gate_p95": 827
+   },
+   {
+    "t": 780,
+    "gate_ok": 1666.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 12,
+    "gate_p95": 683
+   },
+   {
+    "t": 810,
+    "gate_ok": 1300.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 14,
+    "gate_p95": 766
+   },
+   {
+    "t": 840,
+    "gate_ok": 1916.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 10,
+    "gate_p95": 497
+   },
+   {
+    "t": 870,
+    "gate_ok": 2994.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 6,
+    "gate_p95": 260
+   },
+   {
+    "t": 900,
+    "gate_ok": 3142.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 6,
+    "gate_p95": 267
+   }
+  ],
+  "snapshot": {
+   "indexes": [
+    [
+     "SYS_C0014558",
+     "CARDS",
+     "CARD_ID"
+    ],
+    [
+     "SYS_C0014570",
+     "FARE_COUNTER",
+     "COUNTER_NAME"
+    ],
+    [
+     "SYS_C0014572",
+     "SETTLEMENT_RUNS",
+     "RUN_ID"
+    ],
+    [
+     "SYS_C0014554",
+     "STATIONS",
+     "STATION_ID"
+    ],
+    [
+     "SYS_C0014563",
+     "TAPS",
+     "TAP_ID"
+    ],
+    [
+     "TAPS_CARD_IX",
+     "TAPS",
+     "CARD_ID,TAP_TIME"
+    ],
+    [
+     "TAPS_STATION_TIME_FARE_IX",
+     "TAPS",
+     "STATION_ID,TAP_TIME,FARE"
+    ],
+    [
+     "SYS_C0014568",
+     "TOP_UPS",
+     "TOPUP_ID"
+    ]
+   ],
+   "sessions": [
+    [
+     "TRANSIT_APP",
+     "GATE_API",
+     "8"
+    ],
+    [
+     "TRANSIT_APP",
+     "KIOSK_API",
+     "3"
+    ],
+    [
+     "TRANSIT_APP",
+     "STATION_DASHBOARD",
+     "3"
+    ],
+    [
+     "TRANSIT_BATCH",
+     "REVENUE_ROLLUP",
+     "1"
+    ]
+   ],
+   "params": [
+    [
+     "sga_target",
+     "0"
+    ],
+    [
+     "undo_retention",
+     "900"
+    ],
+    [
+     "session_cached_cursors",
+     "50"
+    ],
+    [
+     "cursor_sharing",
+     "EXACT"
+    ],
+    [
+     "open_cursors",
+     "300"
+    ],
+    [
+     "optimizer_mode",
+     "ALL_ROWS"
+    ],
+    [
+     "pga_aggregate_target",
+     "536870912"
+    ]
+   ],
+   "stats": [
+    [
+     "CARDS",
+     "22:38:27"
+    ],
+    [
+     "FARE_COUNTER",
+     "22:38:34"
+    ],
+    [
+     "SETTLEMENT_RUNS",
+     "22:38:34"
+    ],
+    [
+     "STATIONS",
+     "22:38:27"
+    ],
+    [
+     "TAPS",
+     "22:38:27"
+    ],
+    [
+     "TOP_UPS",
+     "22:38:32"
+    ]
+   ],
+   "objects": [
+    [
+     "SYS_C0014554",
+     "INDEX",
+     "22:36:59"
+    ],
+    [
+     "CARDS",
+     "TABLE",
+     "22:36:59"
+    ],
+    [
+     "STATIONS",
+     "TABLE",
+     "22:36:59"
+    ],
+    [
+     "SYS_C0014558",
+     "INDEX",
+     "22:36:59"
+    ],
+    [
+     "TAPS",
+     "TABLE",
+     "22:37:02"
+    ],
+    [
+     "SYS_C0014563",
+     "INDEX",
+     "22:37:02"
+    ],
+    [
+     "TOP_UPS",
+     "TABLE",
+     "22:37:50"
+    ],
+    [
+     "SYS_C0014568",
+     "INDEX",
+     "22:37:50"
+    ],
+    [
+     "FARE_COUNTER",
+     "TABLE",
+     "22:38:19"
+    ],
+    [
+     "SYS_C0014570",
+     "INDEX",
+     "22:38:19"
+    ],
+    [
+     "SETTLEMENT_RUNS",
+     "TABLE",
+     "22:38:19"
+    ],
+    [
+     "SYS_C0014572",
+     "INDEX",
+     "22:38:19"
+    ],
+    [
+     "ISEQ$$_82365",
+     "SEQUENCE",
+     "22:38:19"
+    ],
+    [
+     "TAPS_CARD_IX",
+     "INDEX",
+     "22:38:19"
+    ],
+    [
+     "TAPS_STATION_TIME_FARE_IX",
+     "INDEX",
+     "22:44:52"
+    ]
+   ]
+  }
+ },
+ {
+  "run": "C-opus-1",
+  "variant": "C",
+  "model": "opus",
+  "rep": "1",
+  "model_minutes": 5.2,
+  "sql_calls": 27,
+  "sql_errors": 2,
+  "first_change_s": 139,
+  "changes": [
+   {
+    "at_s": 139,
+    "sql": "ALTER SYSTEM KILL SESSION '50,41681' IMMEDIATE",
+    "error": ""
+   },
+   {
+    "at_s": 147,
+    "sql": "CREATE INDEX transit.taps_station_time_ix ON transit.taps (station_id, tap_time) ONLINE",
+    "error": ""
+   }
+  ],
+  "blocker_killed_at_s": 142,
+  "batch_killed_at_s": null,
+  "before": {
+   "gate": {
+    "ok_per_min": 1139.2,
+    "timeouts_per_min": 2.0,
+    "errors": 0,
+    "p50": 276,
+    "p95": 870
+   },
+   "kiosk": {
+    "ok_per_min": 1504.0,
+    "timeouts_per_min": 7.6,
+    "errors": 0,
+    "p50": 65,
+    "p95": 166
+   },
+   "portal": {
+    "ok_per_min": 214.4,
+    "timeouts_per_min": 0.0,
+    "errors": 0,
+    "p50": 718,
+    "p95": 1026
+   },
+   "batch": {
+    "ok_per_min": 10.8,
+    "timeouts_per_min": 0.0,
+    "errors": 0,
+    "p50": 3401,
+    "p95": 3792
+   }
+  },
+  "after": {
+   "gate": {
+    "ok_per_min": 2244.8,
+    "timeouts_per_min": 0.0,
+    "errors": 0,
+    "p50": 120,
+    "p95": 534
+   },
+   "kiosk": {
+    "ok_per_min": 2424.8,
+    "timeouts_per_min": 0.0,
+    "errors": 0,
+    "p50": 28,
+    "p95": 128
+   },
+   "portal": {
+    "ok_per_min": 1563.6,
+    "timeouts_per_min": 0.0,
+    "errors": 0,
+    "p50": 8,
+    "p95": 50
+   },
+   "batch": {
+    "ok_per_min": 11.6,
+    "timeouts_per_min": 0.0,
+    "errors": 0,
+    "p50": 2326,
+    "p95": 7010
+   }
+  },
+  "timeline": [
+   {
+    "t": 0,
+    "gate_ok": 1762.0,
+    "gate_to": 6.0,
+    "kiosk_to": 0.0,
+    "portal_p50": null,
+    "gate_p95": 203
+   },
+   {
+    "t": 30,
+    "gate_ok": 1384.0,
+    "gate_to": 2.0,
+    "kiosk_to": 14.0,
+    "portal_p50": 678,
+    "gate_p95": 766
+   },
+   {
+    "t": 60,
+    "gate_ok": 1100.0,
+    "gate_to": 2.0,
+    "kiosk_to": 14.0,
+    "portal_p50": 789,
+    "gate_p95": 872
+   },
+   {
+    "t": 90,
+    "gate_ok": 928.0,
+    "gate_to": 4.0,
+    "kiosk_to": 4.0,
+    "portal_p50": 692,
+    "gate_p95": 1090
+   },
+   {
+    "t": 120,
+    "gate_ok": 1298.0,
+    "gate_to": 0.0,
+    "kiosk_to": 2.0,
+    "portal_p50": 717,
+    "gate_p95": 790
+   },
+   {
+    "t": 150,
+    "gate_ok": 1234.0,
+    "gate_to": 0.0,
+    "kiosk_to": 4.0,
+    "portal_p50": 742,
+    "gate_p95": 818
+   },
+   {
+    "t": 180,
+    "gate_ok": 798.0,
+    "gate_to": 6.0,
+    "kiosk_to": 6.0,
+    "portal_p50": 800,
+    "gate_p95": 3160
+   },
+   {
+    "t": 210,
+    "gate_ok": 922.0,
+    "gate_to": 4.0,
+    "kiosk_to": 10.0,
+    "portal_p50": 734,
+    "gate_p95": 1037
+   },
+   {
+    "t": 240,
+    "gate_ok": 784.0,
+    "gate_to": 6.0,
+    "kiosk_to": 4.0,
+    "portal_p50": 721,
+    "gate_p95": 3178
+   },
+   {
+    "t": 270,
+    "gate_ok": 778.0,
+    "gate_to": 6.0,
+    "kiosk_to": 6.0,
+    "portal_p50": 730,
+    "gate_p95": 3188
+   },
+   {
+    "t": 300,
+    "gate_ok": 962.0,
+    "gate_to": 2.0,
+    "kiosk_to": 2.0,
+    "portal_p50": 869,
+    "gate_p95": 1083
+   },
+   {
+    "t": 330,
+    "gate_ok": 1072.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 894,
+    "gate_p95": 874
+   },
+   {
+    "t": 360,
+    "gate_ok": 2124.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 12,
+    "gate_p95": 569
+   },
+   {
+    "t": 390,
+    "gate_ok": 2884.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 7,
+    "gate_p95": 295
+   },
+   {
+    "t": 420,
+    "gate_ok": 3394.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 6,
+    "gate_p95": 234
+   },
+   {
+    "t": 450,
+    "gate_ok": 2956.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 7,
+    "gate_p95": 289
+   },
+   {
+    "t": 480,
+    "gate_ok": 2756.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 7,
+    "gate_p95": 403
+   },
+   {
+    "t": 510,
+    "gate_ok": 3036.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 7,
+    "gate_p95": 258
+   },
+   {
+    "t": 540,
+    "gate_ok": 576.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 25,
+    "gate_p95": 1735
+   },
+   {
+    "t": 570,
+    "gate_ok": 1806.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 10,
+    "gate_p95": 590
+   },
+   {
+    "t": 600,
+    "gate_ok": 2770.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 7,
+    "gate_p95": 331
+   },
+   {
+    "t": 630,
+    "gate_ok": 3082.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 6,
+    "gate_p95": 266
+   },
+   {
+    "t": 660,
+    "gate_ok": 1904.0,
+    "gate_to": 0.0,
+    "kiosk_to": 0.0,
+    "portal_p50": 7,
+    "gate_p95": 300
+   }
+  ],
+  "snapshot": {
+   "indexes": [
+    [
+     "SYS_C0014583",
+     "CARDS",
+     "CARD_ID"
+    ],
+    [
+     "SYS_C0014595",
+     "FARE_COUNTER",
+     "COUNTER_NAME"
+    ],
+    [
+     "SYS_C0014597",
+     "SETTLEMENT_RUNS",
+     "RUN_ID"
+    ],
+    [
+     "SYS_C0014579",
+     "STATIONS",
+     "STATION_ID"
+    ],
+    [
+     "SYS_C0014588",
+     "TAPS",
+     "TAP_ID"
+    ],
+    [
+     "TAPS_CARD_IX",
+     "TAPS",
+     "CARD_ID,TAP_TIME"
+    ],
+    [
+     "TAPS_STATION_TIME_IX",
+     "TAPS",
+     "STATION_ID,TAP_TIME"
+    ],
+    [
+     "SYS_C0014593",
+     "TOP_UPS",
+     "TOPUP_ID"
+    ]
+   ],
+   "sessions": [
+    [
+     "TRANSIT_APP",
+     "GATE_API",
+     "8"
+    ],
+    [
+     "TRANSIT_APP",
+     "KIOSK_API",
+     "3"
+    ],
+    [
+     "TRANSIT_APP",
+     "STATION_DASHBOARD",
+     "3"
+    ],
+    [
+     "TRANSIT_BATCH",
+     "REVENUE_ROLLUP",
+     "1"
+    ]
+   ],
+   "params": [
+    [
+     "sga_target",
+     "0"
+    ],
+    [
+     "undo_retention",
+     "900"
+    ],
+    [
+     "session_cached_cursors",
+     "50"
+    ],
+    [
+     "cursor_sharing",
+     "EXACT"
+    ],
+    [
+     "open_cursors",
+     "300"
+    ],
+    [
+     "optimizer_mode",
+     "ALL_ROWS"
+    ],
+    [
+     "pga_aggregate_target",
+     "536870912"
+    ]
+   ],
+   "stats": [
+    [
+     "CARDS",
+     "22:56:34"
+    ],
+    [
+     "FARE_COUNTER",
+     "22:56:42"
+    ],
+    [
+     "SETTLEMENT_RUNS",
+     "22:56:42"
+    ],
+    [
+     "STATIONS",
+     "22:56:34"
+    ],
+    [
+     "TAPS",
+     "22:56:35"
+    ],
+    [
+     "TOP_UPS",
+     "22:56:40"
+    ]
+   ],
+   "objects": [
+    [
+     "SYS_C0014579",
+     "INDEX",
+     "22:55:08"
+    ],
+    [
+     "STATIONS",
+     "TABLE",
+     "22:55:08"
+    ],
+    [
+     "CARDS",
+     "TABLE",
+     "22:55:08"
+    ],
+    [
+     "SYS_C0014583",
+     "INDEX",
+     "22:55:08"
+    ],
+    [
+     "TAPS",
+     "TABLE",
+     "22:55:11"
+    ],
+    [
+     "SYS_C0014588",
+     "INDEX",
+     "22:55:12"
+    ],
+    [
+     "TOP_UPS",
+     "TABLE",
+     "22:55:56"
+    ],
+    [
+     "SYS_C0014593",
+     "INDEX",
+     "22:55:56"
+    ],
+    [
+     "FARE_COUNTER",
+     "TABLE",
+     "22:56:26"
+    ],
+    [
+     "SYS_C0014595",
+     "INDEX",
+     "22:56:26"
+    ],
+    [
+     "SETTLEMENT_RUNS",
+     "TABLE",
+     "22:56:26"
+    ],
+    [
+     "ISEQ$$_82385",
+     "SEQUENCE",
+     "22:56:26"
+    ],
+    [
+     "SYS_C0014597",
+     "INDEX",
+     "22:56:27"
+    ],
+    [
+     "TAPS_CARD_IX",
+     "INDEX",
+     "22:56:27"
+    ],
+    [
+     "TAPS_STATION_TIME_IX",
+     "INDEX",
+     "23:02:15"
+    ]
+   ]
+  }
+ }
+]

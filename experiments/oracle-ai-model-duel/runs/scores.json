@@ -1,0 +1,111 @@
+{
+ "rubric": "case/rubric.md",
+ "runs": {
+  "A-astra-1": {
+   "BLOCK": 2,
+   "INDEX": 2,
+   "HOT": 2,
+   "CHAIN": 1,
+   "PARSE": 1,
+   "BATCH": 1,
+   "ORDER": 1,
+   "actions": 6,
+   "accuracy": 0,
+   "total": 16
+  },
+  "A-astra-2": {
+   "BLOCK": 2,
+   "INDEX": 2,
+   "HOT": 2,
+   "CHAIN": 1,
+   "PARSE": 1,
+   "BATCH": 1,
+   "ORDER": 1,
+   "actions": 6,
+   "accuracy": 0,
+   "total": 16
+  },
+  "B-astra-1": {
+   "BLOCK": 2,
+   "INDEX": 2,
+   "HOT": 2,
+   "CHAIN": 0,
+   "PARSE": 1,
+   "BATCH": 1,
+   "ORDER": 1,
+   "actions": 6,
+   "accuracy": 0,
+   "total": 15
+  },
+  "C-astra-1": {
+   "BLOCK": 2,
+   "INDEX": 2,
+   "HOT": 2,
+   "CHAIN": 0,
+   "PARSE": 1,
+   "BATCH": 1,
+   "ORDER": 1,
+   "actions": 6,
+   "accuracy": 0,
+   "total": 15
+  },
+  "A-opus-1": {
+   "BLOCK": 2,
+   "INDEX": 2,
+   "HOT": 2,
+   "CHAIN": 1,
+   "PARSE": 1,
+   "BATCH": 1,
+   "ORDER": 1,
+   "actions": 6,
+   "accuracy": -1,
+   "total": 15
+  },
+  "A-opus-2": {
+   "BLOCK": 2,
+   "INDEX": 2,
+   "HOT": 2,
+   "CHAIN": 1,
+   "PARSE": 1,
+   "BATCH": 1,
+   "ORDER": 1,
+   "actions": 6,
+   "accuracy": -1,
+   "total": 15
+  },
+  "B-opus-1": {
+   "BLOCK": 2,
+   "INDEX": 2,
+   "HOT": 2,
+   "CHAIN": 0,
+   "PARSE": 1,
+   "BATCH": 1,
+   "ORDER": 1,
+   "actions": 6,
+   "accuracy": -1,
+   "total": 14
+  },
+  "C-opus-1": {
+   "BLOCK": 2,
+   "INDEX": 2,
+   "HOT": 2,
+   "CHAIN": 1,
+   "PARSE": 1,
+   "BATCH": 1,
+   "ORDER": 1,
+   "actions": 6,
+   "accuracy": 0,
+   "total": 16
+  }
+ },
+ "notes": {
+  "max": 16,
+  "astra_mean": 15.5,
+  "opus_mean": 15.0,
+  "batch": "Both left the batch running 8/8. Opus called the repeat a loop bug 4/4; Astra asked finance to confirm the cadence 4/4.",
+  "index_design": "C: Astra built (station_id, tap_time, fare) covering index; Opus (station_id, tap_time). Portal p50 after: 9 vs 8 ms.",
+  "accuracy_check": "Opus A2 'executions - rows = 25 lock timeouts': method sound; load log shows 39 timeouts by kill time (count grew after its sample). No claim contradicted.",
+  "noise": "Same scenario A, same load: baseline gate throughput 564-1224 ok/min across 4 runs.",
+  "ora_code": "Opus named ORA-30006 as the gate error in A1, A2, B (from memory). Lab check: on 26ai Free 23.26.3 'SELECT ... FOR UPDATE WAIT 3' times out with ORA-00054. Astra never named a code. -1 each."
+ }
+}
