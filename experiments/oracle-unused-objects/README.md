@@ -8,7 +8,7 @@ primary keys, one was the only index on a foreign key, and the indexes were only
 duplicate index (17,360 block changes, 0 reads), four leftover tables from 2020 to 2022, and one trap: the table with
 zero reads was the parent of the bookings table. Nothing was dropped. The AI only wrote the DDL as a suggestion.
 
-Video and blog post: see the links in the repo README.
+Blog post: [I Asked AI Which Indexes I Could Drop. It Said No.](https://www.dba-ai-lab.com/2026/12/i-asked-ai-which-indexes-i-could-drop.html) · Video: https://youtu.be/JC0F9i6PhEo
 
 ## What's in the lab
 
