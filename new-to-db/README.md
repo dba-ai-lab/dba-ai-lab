@@ -4,6 +4,8 @@ Lab files for the **New to DB?** series on [dba-ai-lab.com](https://www.dba-ai-l
 
 Start with the Level 1 post: [What a Database Is, and What a DBA Actually Does](https://www.dba-ai-lab.com/2026/12/new-to-db-level-1-what-database-is-and.html), or watch it as an [8-minute video](https://youtu.be/XND3M6Fq7Ao).
 
+The files here are PostgreSQL. Each blog post also has a section for Oracle and SQL Server people: the same exercises in your engine, what's different, and the real outputs for levels 1 and 3.
+
 ## What you need
 
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/)
@@ -55,14 +57,16 @@ docker exec -i newdb-pg psql -U postgres -d library < level-4/level-4.sql
 
 Running them is fine, but you learn more by typing the queries yourself in `docker exec -it newdb-pg psql -U postgres -d library`, guessing the result first.
 
-| Folder | Level | What you do |
-|---|---|---|
-| `level-1` | Understanding Databases | Break a foreign key rule, undo a delete |
-| `level-2` | SQL with AI | Four queries and the golden rule (look before you delete) |
-| `level-3` | Becoming a Real DBA | Backup and restore, a read-only user, a first query plan |
-| `level-4` | AI in Daily DBA Work | 200,000 loans, a slow query, one index, measured before and after |
-| `level-5` | AI in Your Lab (MCP) | Claude Code reads the database through Postgres MCP Pro, read-only twice |
-| `level-6` | Your AI Team | Team rules and a first helper (Claude Code subagent) |
+| Folder | Level | What you do | Blog post |
+|---|---|---|---|
+| `level-1` | Understanding Databases | Break a foreign key rule, undo a delete | [Read](https://www.dba-ai-lab.com/2026/12/new-to-db-level-1-what-database-is-and.html) |
+| `level-2` | SQL with AI | Four queries and the golden rule (look before you delete) | [Read](https://www.dba-ai-lab.com/2026/12/new-to-db-level-2-learning-sql-with-ai.html) |
+| `level-3` | Becoming a Real DBA | Backup and restore, a read-only user, a first query plan | [Read](https://www.dba-ai-lab.com/2026/12/new-to-db-level-3-becoming-real-dba.html) |
+| `level-4` | AI in Daily DBA Work | 200,000 loans, a slow query, one index, measured before and after | [Read](https://www.dba-ai-lab.com/2026/12/new-to-db-level-4-using-ai-in-your.html) |
+| `level-5` | AI in Your Lab (MCP) | Claude Code reads the database through Postgres MCP Pro, read-only twice | [Read](https://www.dba-ai-lab.com/2026/12/new-to-db-level-5-let-ai-into-your-lab.html) |
+| `level-6` | Your AI Team | Team rules and a first helper (Claude Code subagent) | [Read](https://www.dba-ai-lab.com/2026/12/new-to-db-level-6-build-small-ai-team.html) |
+
+After level 6, read [The Modern DBA Survival Guide](https://www.dba-ai-lab.com/2026/12/the-modern-dba-survival-guide-what-ai.html): which skills lose and gain value with AI, and a 6-week plan.
 
 Level 3 creates the `ai_reader` user that level 5 needs. Level 4 creates the index that level 6 drops.
 
