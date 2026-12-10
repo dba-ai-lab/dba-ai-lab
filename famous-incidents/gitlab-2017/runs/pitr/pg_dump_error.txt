@@ -1,0 +1,2 @@
+pg_dump: server version: 17.12 (Debian 17.12-1.pgdg13+1); pg_dump version: 9.6.24
+pg_dump: aborting because of server version mismatch

@@ -1,0 +1,35 @@
+{
+ "t0": "2026-12-07T19:10:17.152",
+ "deletion": "2026-12-07T19:16:41.268",
+ "acked_total": 1220,
+ "acked_before_deletion": 1218,
+ "acked_after_deletion": 2,
+ "writer_errors": 19,
+ "copy": {
+  "rows": 65,
+  "lost_before_deletion": 1153,
+  "lost_window": [
+   "2026-12-07T19:10:16.218",
+   "2026-12-07T19:16:41.248"
+  ],
+  "restore_seconds": 6.4
+ },
+ "archive": {
+  "rows": 1181,
+  "lost_before_deletion": 37,
+  "lost_window": [
+   "2026-12-07T19:16:29.470",
+   "2026-12-07T19:16:41.248"
+  ],
+  "restore_seconds": 25.3
+ },
+ "stream": {
+  "rows": 1215,
+  "lost_before_deletion": 3,
+  "lost_window": [
+   "2026-12-07T19:16:40.584",
+   "2026-12-07T19:16:41.248"
+  ],
+  "restore_seconds": 16.0
+ }
+}

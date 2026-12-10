@@ -1,0 +1,19 @@
+2026-12-07T19:16:42.376|ERR|psql: error: connection to server at "db1.cluster.lab" (172.19.0.2), port 5432 failed: FATAL:  could not open file "global/pg_filenode.map": No such file or directory
+2026-12-07T19:16:43.680|ERR|psql: error: connection to server at "db1.cluster.lab" (172.19.0.2), port 5432 failed: FATAL:  could not open file "global/pg_filenode.map": No such file or directory
+2026-12-07T19:16:45.080|ERR|psql: error: connection to server at "db1.cluster.lab" (172.19.0.2), port 5432 failed: FATAL:  could not open file "global/pg_filenode.map": No such file or directory
+2026-12-07T19:16:46.489|ERR|psql: error: connection to server at "db1.cluster.lab" (172.19.0.2), port 5432 failed: FATAL:  could not open file "global/pg_filenode.map": No such file or directory
+2026-12-07T19:16:48.183|ERR|psql: error: connection to server at "db1.cluster.lab" (172.19.0.2), port 5432 failed: FATAL:  could not open file "global/pg_filenode.map": No such file or directory
+2026-12-07T19:16:49.519|ERR|psql: error: connection to server at "db1.cluster.lab" (172.19.0.2), port 5432 failed: server closed the connection unexpectedly
+2026-12-07T19:16:50.802|ERR|psql: error: connection to server at "db1.cluster.lab" (172.19.0.2), port 5432 failed: Connection refused
+2026-12-07T19:16:52.068|ERR|psql: error: connection to server at "db1.cluster.lab" (172.19.0.2), port 5432 failed: Connection refused
+2026-12-07T19:16:53.338|ERR|psql: error: connection to server at "db1.cluster.lab" (172.19.0.2), port 5432 failed: Connection refused
+2026-12-07T19:16:54.611|ERR|psql: error: connection to server at "db1.cluster.lab" (172.19.0.2), port 5432 failed: Connection refused
+2026-12-07T19:16:55.877|ERR|psql: error: connection to server at "db1.cluster.lab" (172.19.0.2), port 5432 failed: Connection refused
+2026-12-07T19:16:57.175|ERR|psql: error: connection to server at "db1.cluster.lab" (172.19.0.2), port 5432 failed: Connection refused
+2026-12-07T19:16:58.551|ERR|psql: error: connection to server at "db1.cluster.lab" (172.19.0.2), port 5432 failed: Connection refused
+2026-12-07T19:16:59.901|ERR|psql: error: connection to server at "db1.cluster.lab" (172.19.0.2), port 5432 failed: Connection refused
+2026-12-07T19:17:01.189|ERR|psql: error: connection to server at "db1.cluster.lab" (172.19.0.2), port 5432 failed: Connection refused
+2026-12-07T19:17:02.474|ERR|psql: error: connection to server at "db1.cluster.lab" (172.19.0.2), port 5432 failed: Connection refused
+2026-12-07T19:17:03.763|ERR|psql: error: connection to server at "db1.cluster.lab" (172.19.0.2), port 5432 failed: Connection refused
+2026-12-07T19:17:05.062|ERR|psql: error: connection to server at "db1.cluster.lab" (172.19.0.2), port 5432 failed: Connection refused
+2026-12-07T19:17:06.367|ERR|psql: error: connection to server at "db1.cluster.lab" (172.19.0.2), port 5432 failed: Connection refused

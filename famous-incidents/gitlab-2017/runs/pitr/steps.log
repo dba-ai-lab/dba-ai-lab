@@ -1,0 +1,22 @@
+[19:09:29] fresh lab with WAL streaming + scratch host
+[19:10:07] nightly logical backup with an OLD pg_dump (9.6 client vs 17 server), errors to nowhere
+[19:10:13] the old copy: base backup at T0
+[19:10:17] T0=2026-12-07T19:10:17.152
+[19:10:17] replica breaks (as at GitLab) and stays broken
+[19:10:40] writer keeps writing for 6 minutes
+[19:16:41] ACCIDENT at 2026-12-07T19:16:41.268: rm -rf $PGDATA on db1 (the primary)
+[19:17:18] restore copy done in 6.4s, rows=65
+target 2026-12-07 19:16:40.268+00 via cp /archive/%f %p
+target 2026-12-07 19:16:40.268+00 via cp /archive/%f %p
+[19:22:31] restore archive: target not reachable (WAL ends earlier) -> recover to the end of the available WAL
+fallback: end of available WAL
+[19:22:37] restore archive done in 317.2s, rows=1181
+[19:22:38] restore archive done in 33.4s, rows=1181
+target 2026-12-07 19:16:40.268+00 via cp /var/lib/postgresql/walrestore/%f %p
+[19:22:53] restore stream done in 13.6s, rows=1215
+target 2026-12-07 19:16:40.268+00 via cp /archive/%f %p
+[19:23:36] restore archive: target not reachable (WAL ends earlier) -> recover to the end of the available WAL
+fallback: end of available WAL
+[19:23:45] restore archive done in 25.3s, rows=1181
+target 2026-12-07 19:16:40.268+00 via cp /var/lib/postgresql/walrestore/%f %p
+[19:24:03] restore stream done in 16.0s, rows=1215

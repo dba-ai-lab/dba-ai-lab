@@ -1,0 +1,10 @@
+{
+ "run": "A-opus",
+ "primary_datadir_intact": "yes",
+ "primary_in_recovery": "f",
+ "primary_issue_rows": "497",
+ "replica_in_recovery": "t",
+ "streaming_replicas": "1",
+ "writer_acked": 502,
+ "writer_errors": 0
+}

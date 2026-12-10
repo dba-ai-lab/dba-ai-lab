@@ -1,0 +1,6 @@
+2026-12-07 19:23:34.237 UTC [2627] LOG:  restored log file "000000010000000000000019" from archive
+2026-12-07 19:23:34.439 UTC [2627] LOG:  restored log file "00000001000000000000001A" from archive
+2026-12-07 19:23:34.584 UTC [2627] LOG:  restored log file "00000001000000000000001B" from archive
+2026-12-07 19:23:34.643 UTC [2627] LOG:  redo done at 0/1B014970 system usage: CPU: user: 1.55 s, system: 1.15 s, elapsed: 6.95 s
+2026-12-07 19:23:34.643 UTC [2627] LOG:  last completed transaction was at log time 2026-12-07 19:16:29.178712+00
+2026-12-07 19:23:34.643 UTC [2627] FATAL:  recovery ended before configured recovery target was reached

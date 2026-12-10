@@ -1,0 +1,2 @@
+36K	/var/opt/pglab/postgresql
+postgresql.log

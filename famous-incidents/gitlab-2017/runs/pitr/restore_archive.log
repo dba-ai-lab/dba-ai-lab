@@ -1,0 +1,6 @@
+2026-12-07 19:23:40.760 UTC [2767] LOG:  restartpoint complete: wrote 24 buffers (0.1%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.166 s, sync=0.130 s, total=0.464 s; sync files=13, longest=0.028 s, average=0.010 s; distance=32768 kB, estimate=32768 kB; lsn=0/1A00B8B8, redo lsn=0/1A000088
+2026-12-07 19:23:40.760 UTC [2767] LOG:  recovery restart point at 0/1A000088
+2026-12-07 19:23:40.760 UTC [2767] DETAIL:  Last completed transaction was at log time 2026-12-07 19:16:29.178712+00.
+2026-12-07 19:23:40.767 UTC [2767] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-12-07 19:23:40.897 UTC [2767] LOG:  checkpoint complete: wrote 2 buffers (0.0%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.010 s, sync=0.004 s, total=0.137 s; sync files=2, longest=0.002 s, average=0.002 s; distance=32767 kB, estimate=32768 kB; lsn=0/1C000028, redo lsn=0/1C000028
+2026-12-07 19:23:40.967 UTC [2766] LOG:  database system is ready to accept connections
