@@ -7,7 +7,7 @@ This experiment runs one simulated day of app traffic against the `BikeShareLab`
 the missing index DMVs through Microsoft's SQL MCP Server with a read-only login, and then measures every index
 the DBA creates: logical reads, size, writes, page splits, and what a restart does to the DMVs.
 
-Video: [SQL Server Missing Index Suggestions: What the DMVs Don't Tell You (with AI)](https://www.youtube.com/watch?v=wZoBRDW3bgY)
+Blog post: [SQL Server Gave Me 4 Missing Index Suggestions. One Index Made Them All Disappear.](https://www.dba-ai-lab.com/2026/12/sql-server-gave-me-4-missing-index.html) · Video: https://youtu.be/wZoBRDW3bgY
 
 **Lab only.** It creates indexes, inserts rows and rebuilds an index in the lab database. Don't run it on a real server.
 
