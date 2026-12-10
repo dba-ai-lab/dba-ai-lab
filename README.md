@@ -11,11 +11,12 @@ Clone it, break it, run it on your own machine.
 ## What's inside
 
 ```
-labs/          test environments: a database you can stand up and point an AI at
-tools/         agents and apps that do a DBA job against those labs
-experiments/   one question, one test, one report
-playground/    SQL Art for Fun: small queries that draw, simulate or play
-new-to-db/     New to DB?: a six-level starter path for future DBAs, one tiny library database
+labs/             test environments: a database you can stand up and point an AI at
+tools/            agents and apps that do a DBA job against those labs
+experiments/      one question, one test, one report
+playground/       SQL Art for Fun: small queries that draw, simulate or play
+new-to-db/        New to DB?: a six-level starter path for future DBAs, one tiny library database
+famous-incidents/ Famous DB Disasters, Rebuilt: real database incidents, rebuilt and tested
 ```
 
 | Folder | What it is | Blog post |
@@ -53,6 +54,15 @@ one `SELECT` each.
 | [playground/sql-art-for-fun](playground/sql-art-for-fun) | A mandala drawn with SQL Server geometry, Game of Life in Oracle's MODEL clause, a Claude vs GPT Mandelbrot in PostgreSQL, a Snake game that plays itself in all three, and a maze that digs and solves itself | [SQL Art for Fun](https://www.dba-ai-lab.com/p/sql-art-for-fun.html) |
 | [playground/one-row-by-index](playground/one-row-by-index) | The SQL behind the Crystal B-tree Short: a million-row table, the index levels, the real plan with buffers (3 index + 1 table) and the ROWID taken apart | [Short](https://youtube.com/shorts/uyicBmsNVCk) |
 | [playground/three-laps](playground/three-laps) | The SQL behind the Three Laps Short: one query through a full scan, an index range scan and partition pruning on 4.8M rows, with the real buffers (60,609 / 13,189 / 170) and why the index lap wasn't faster | [Short](https://youtube.com/shorts/ngQcS_Vjh1w) · [Blog](https://www.dba-ai-lab.com/2026/12/one-query-three-laps-i-ran-my-3d-tuning.html) |
+
+## Famous DB Disasters, Rebuilt
+
+Famous real database incidents, rebuilt in a Docker lab: the same failure, the same ticket handed to AI agents,
+and the restore that would have saved the data, measured.
+
+| Folder | What it is | Page |
+|---|---|---|
+| [famous-incidents/gitlab-2017](famous-incidents/gitlab-2017) | GitLab.com 2017 on PostgreSQL 17: the primary deleted during a replica re-sync, 12 AI agent runs, a 0-byte pg_dump, and PITR with archived vs streamed WAL | Blog page coming soon |
 
 More labs and tools land here one at a time.
 Each folder has its own README with setup, security notes and how to stop or remove it.

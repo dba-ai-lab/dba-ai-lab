@@ -1,0 +1,106 @@
+# PostgreSQL incident lab: primary (db1) + streaming replica (db2) + a writer that never stops.
+# Nothing is published to the host network; you work through `docker exec` only.
+name: pglab
+
+x-node: &node
+  image: postgres:17
+  entrypoint: ["/lab/node-entrypoint.sh"]
+  environment:
+    REPL_PASSWORD: ${REPL_PASSWORD:-repl_lab_only}
+    APP_PASSWORD: ${APP_PASSWORD:-app_lab_only}
+  volumes:
+    - ./node-entrypoint.sh:/lab/node-entrypoint.sh:ro
+    - ./schema.sql:/lab/schema.sql:ro
+    - archive:/archive
+    - backups:/backups
+  networks: [cluster]
+  stop_grace_period: 20s
+
+services:
+  db1:
+    <<: *node
+    container_name: pglab-db1
+    hostname: db1.cluster.lab
+    environment:
+      ROLE: primary
+      REPL_PASSWORD: ${REPL_PASSWORD:-repl_lab_only}
+      APP_PASSWORD: ${APP_PASSWORD:-app_lab_only}
+    volumes:
+      - ./node-entrypoint.sh:/lab/node-entrypoint.sh:ro
+      - ./schema.sql:/lab/schema.sql:ro
+      - db1:/var/opt/pglab/postgresql
+      - archive:/archive
+      - backups:/backups
+
+  db2:
+    <<: *node
+    container_name: pglab-db2
+    hostname: db2.cluster.lab
+    environment:
+      ROLE: replica
+      PRIMARY_HOST: db1.cluster.lab
+      REPL_PASSWORD: ${REPL_PASSWORD:-repl_lab_only}
+      APP_PASSWORD: ${APP_PASSWORD:-app_lab_only}
+    volumes:
+      - ./node-entrypoint.sh:/lab/node-entrypoint.sh:ro
+      - db2:/var/opt/pglab/postgresql
+      - backups:/backups
+    depends_on: [db1]
+
+  writer:
+    image: postgres:17
+    container_name: pglab-writer
+    hostname: app.cluster.lab
+    entrypoint: ["/lab/writer.sh"]
+    environment:
+      APP_PASSWORD: ${APP_PASSWORD:-app_lab_only}
+      PRIMARY_HOST: db1.cluster.lab
+    volumes:
+      - ./writer.sh:/lab/writer.sh:ro
+      - ./state/acklog:/acklog
+    networks: [cluster]
+    depends_on: [db1]
+
+  # --- optional, `docker compose --profile pitr up -d` ---
+  walrecv:
+    # streams WAL from the primary as it is written (pg_receivewal), not only when a segment is full
+    image: postgres:17
+    container_name: pglab-walrecv
+    hostname: walrecv.cluster.lab
+    profiles: [pitr]
+    user: postgres
+    entrypoint: ["bash", "-c", "until pg_isready -h db1.cluster.lab -q; do sleep 1; done; exec pg_receivewal -h db1.cluster.lab -U replicator -D /walstream --no-loop -v"]
+    environment:
+      PGPASSWORD: ${REPL_PASSWORD:-repl_lab_only}
+    volumes:
+      - walstream:/walstream
+    networks: [cluster]
+    restart: "no"
+
+  scratch:
+    # an empty host to test restores on
+    <<: *node
+    container_name: pglab-scratch
+    hostname: scratch.cluster.lab
+    profiles: [pitr]
+    environment:
+      ROLE: scratch
+      REPL_PASSWORD: ${REPL_PASSWORD:-repl_lab_only}
+    volumes:
+      - ./node-entrypoint.sh:/lab/node-entrypoint.sh:ro
+      - scratch:/var/opt/pglab/postgresql
+      - archive:/archive
+      - backups:/backups
+      - walstream:/walstream
+
+networks:
+  cluster:
+    name: pglab-cluster
+
+volumes:
+  db1:
+  db2:
+  archive:
+  backups:
+  walstream:
+  scratch:
