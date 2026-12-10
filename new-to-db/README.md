@@ -1,6 +1,8 @@
 # New to DB? Start Here
 
-Lab files for the **New to DB?** series on [dba-ai-lab.com](https://www.dba-ai-lab.com): six short levels for people who want to become a DBA, with AI as a study partner. One tiny PostgreSQL database (a neighbourhood library with members, books and loans) runs through all of them.
+Lab files for the **New to DB?** series on [dba-ai-lab.com](https://www.dba-ai-lab.com/p/new-to-db.html): six short levels for people who want to become a DBA, with AI as a study partner. One tiny PostgreSQL database (a neighbourhood library with members, books and loans) runs through all of them.
+
+Start with the Level 1 post: [What a Database Is, and What a DBA Actually Does](https://www.dba-ai-lab.com/2026/12/new-to-db-level-1-what-database-is-and.html), or watch it as an [8-minute video](https://youtu.be/XND3M6Fq7Ao).
 
 ## What you need
 
