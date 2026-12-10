@@ -15,6 +15,7 @@ labs/          test environments: a database you can stand up and point an AI at
 tools/         agents and apps that do a DBA job against those labs
 experiments/   one question, one test, one report
 playground/    SQL Art for Fun: small queries that draw, simulate or play
+new-to-db/     New to DB?: a six-level starter path for future DBAs, one tiny library database
 ```
 
 | Folder | What it is | Blog post |
@@ -32,6 +33,15 @@ playground/    SQL Art for Fun: small queries that draw, simulate or play
 | [experiments/oracle-ai-model-duel](experiments/oracle-ai-model-duel) | Claude Opus 5.5 vs GPT-6.2 Astra on call for the same Oracle incident under load, 8 runs, every statement logged and scored | [I Put Claude Opus 5.5 and GPT-6.2 Astra On Call for My Oracle Database](https://www.dba-ai-lab.com/2026/12/i-put-claude-opus-55-and-gpt-62-astra.html) |
 | [experiments/sqlserver-missing-index](experiments/sqlserver-missing-index) | Four SQL Server missing index suggestions read by an AI through SQL MCP Server, one CREATE INDEX that cleared them all, wide vs narrow, page splits and a restart, every step measured | [SQL Server Gave Me 4 Missing Index Suggestions. One Index Made Them All Disappear.](https://www.dba-ai-lab.com/2026/12/sql-server-gave-me-4-missing-index.html) |
 | [experiments/oracle-unused-objects](experiments/oracle-unused-objects) | An AI finds unused indexes and forgotten tables through SQLcl MCP, then explains which ones must stay: FK index, 34-minute window, a costly duplicate | [I Asked AI Which Indexes I Could Drop. It Said No.](https://www.dba-ai-lab.com/2026/12/i-asked-ai-which-indexes-i-could-drop.html) |
+
+## New to DB? Start here
+
+Never touched a database? This is the place to begin: six short levels, each with a small lab and an AI as study partner,
+from "what is a table?" to a read-only MCP connection and a small team of AI helpers.
+
+| Folder | What it is | Blog |
+|---|---|---|
+| [new-to-db](new-to-db) | One PostgreSQL 17 library database (members, books, loans) and the SQL for every level: foreign keys, rollback, backup and restore, a read-only user, a slow query fixed and measured, Postgres MCP Pro read-only, a first Claude Code subagent | Series link coming with the first post |
 
 ## Playground: SQL Art for Fun
 

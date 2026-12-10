@@ -1,0 +1,91 @@
+# New to DB? Start Here
+
+Lab files for the **New to DB?** series on [dba-ai-lab.com](https://www.dba-ai-lab.com): six short levels for people who want to become a DBA, with AI as a study partner. One tiny PostgreSQL database (a neighbourhood library with members, books and loans) runs through all of them.
+
+## What you need
+
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/)
+- Any AI chat assistant. For level 5 and 6: an MCP client such as Claude Code.
+
+## 1. Make two lab passwords
+
+They stay in your terminal session, never in a file. Run this in every new terminal you use for the lab.
+
+PowerShell:
+
+```powershell
+$env:NEWDB_PG_PASSWORD = [guid]::NewGuid().ToString('N')
+$env:NEWDB_READER_PASSWORD = [guid]::NewGuid().ToString('N')
+```
+
+bash:
+
+```bash
+export NEWDB_PG_PASSWORD=$(openssl rand -hex 16)
+export NEWDB_READER_PASSWORD=$(openssl rand -hex 16)
+```
+
+The blog posts use simple values like `labonly` to keep the text short. Here we generate them instead.
+
+## 2. Start the lab
+
+```bash
+cd postgres
+docker compose up -d
+cd ..
+```
+
+The library database is created on the first start. The port listens on `127.0.0.1` only.
+
+## 3. Run the levels in order
+
+Each `.sql` file holds the SQL from that blog post, in the same order. Run them from the `new-to-db` folder:
+
+```bash
+docker exec -i newdb-pg psql -U postgres -d library < level-1/level-1.sql
+docker exec -i newdb-pg psql -U postgres -d library < level-2/level-2.sql
+docker exec -i newdb-pg psql -U postgres -d library -v reader_pw="$NEWDB_READER_PASSWORD" < level-3/level-3.sql
+sh level-3/backup-restore.sh
+docker exec -i newdb-pg psql -U postgres -d library < level-4/level-4.sql
+```
+
+(In PowerShell, `<` doesn't work: use `Get-Content level-1/level-1.sql | docker exec -i newdb-pg psql -U postgres -d library`, and `$env:NEWDB_READER_PASSWORD` for level 3.)
+
+Running them is fine, but you learn more by typing the queries yourself in `docker exec -it newdb-pg psql -U postgres -d library`, guessing the result first.
+
+| Folder | Level | What you do |
+|---|---|---|
+| `level-1` | Understanding Databases | Break a foreign key rule, undo a delete |
+| `level-2` | SQL with AI | Four queries and the golden rule (look before you delete) |
+| `level-3` | Becoming a Real DBA | Backup and restore, a read-only user, a first query plan |
+| `level-4` | AI in Daily DBA Work | 200,000 loans, a slow query, one index, measured before and after |
+| `level-5` | AI in Your Lab (MCP) | Claude Code reads the database through Postgres MCP Pro, read-only twice |
+| `level-6` | Your AI Team | Team rules and a first helper (Claude Code subagent) |
+
+Level 3 creates the `ai_reader` user that level 5 needs. Level 4 creates the index that level 6 drops.
+
+## What I got
+
+Checked on PostgreSQL 17.12 in Docker.
+
+| Step | Result |
+|---|---|
+| Level 1, loan for member 99 | `violates foreign key constraint "loans_member_id_fkey"` |
+| Level 1, delete then rollback | 3 rows, then 6 again |
+| Level 3, restore check | 6 loans in `library_restore` |
+| Level 3, `DELETE` as `ai_reader` | `permission denied for table loans` |
+| Level 3, index on 6 rows | still a Seq Scan, which is correct |
+| Level 4, index on 200,000 loans | about 15 ms to about 0.1 ms (your numbers will differ) |
+| Level 5, `DELETE` through MCP | refused by restricted mode, and by `ai_reader` when restricted mode is off |
+
+## Stop or remove
+
+```bash
+cd postgres
+docker compose stop        # stop, keep the data
+docker compose down -v     # remove the container and the data
+```
+
+Remove the level 5 MCP server from Claude Code with `claude mcp remove library-db`.
+
+**Lab only.** Fake data, local passwords, nothing here is meant for production.

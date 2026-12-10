@@ -1,0 +1,13 @@
+# New to DB? lab: PostgreSQL 17 with the library database.
+# The password comes from your environment (see the README), it is never stored in the repo.
+services:
+  db:
+    image: postgres:17
+    container_name: newdb-pg
+    environment:
+      POSTGRES_PASSWORD: ${NEWDB_PG_PASSWORD:?Set NEWDB_PG_PASSWORD first, see the README}
+      POSTGRES_DB: library
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - ./library.sql:/docker-entrypoint-initdb.d/01_library.sql:ro
