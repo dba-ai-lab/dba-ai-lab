@@ -4,7 +4,7 @@ The SQL behind the "One query. Three laps." Short: the same query driven three t
 with a pit stop in between. Lap 1 is a full table scan, lap 2 an index range scan, lap 3 reads one partition.
 The film's lap times are made up. This script gives you the real ones from your own database.
 
-Short: [One Query, Three Laps](https://youtube.com/shorts/ngQcS_Vjh1w) · More 3D films: [3D Database Worlds](https://www.dba-ai-lab.com/2026/12/3d-database-worlds-7-short-films-of.html)
+Short: [One Query, Three Laps](https://youtube.com/shorts/ngQcS_Vjh1w) · Write-up: [One Query, Three Laps: I Ran My 3D Tuning Film in a Real Oracle Lab](https://www.dba-ai-lab.com/2026/12/one-query-three-laps-i-ran-my-3d-tuning.html) · More 3D films: [3D Database Worlds](https://www.dba-ai-lab.com/2026/12/3d-database-worlds-7-short-films-of.html)
 
 ## What it does
 

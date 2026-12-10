@@ -42,7 +42,7 @@ one `SELECT` each.
 |---|---|---|
 | [playground/sql-art-for-fun](playground/sql-art-for-fun) | A mandala drawn with SQL Server geometry, Game of Life in Oracle's MODEL clause, a Claude vs GPT Mandelbrot in PostgreSQL, a Snake game that plays itself in all three, and a maze that digs and solves itself | [SQL Art for Fun](https://www.dba-ai-lab.com/p/sql-art-for-fun.html) |
 | [playground/one-row-by-index](playground/one-row-by-index) | The SQL behind the Crystal B-tree Short: a million-row table, the index levels, the real plan with buffers (3 index + 1 table) and the ROWID taken apart | [Short](https://youtube.com/shorts/uyicBmsNVCk) |
-| [playground/three-laps](playground/three-laps) | The SQL behind the Three Laps Short: one query through a full scan, an index range scan and partition pruning on 4.8M rows, with the real buffers (60,609 / 13,189 / 170) and why the index lap wasn't faster | [Short](https://youtube.com/shorts/ngQcS_Vjh1w) |
+| [playground/three-laps](playground/three-laps) | The SQL behind the Three Laps Short: one query through a full scan, an index range scan and partition pruning on 4.8M rows, with the real buffers (60,609 / 13,189 / 170) and why the index lap wasn't faster | [Short](https://youtube.com/shorts/ngQcS_Vjh1w) · [Blog](https://www.dba-ai-lab.com/2026/12/one-query-three-laps-i-ran-my-3d-tuning.html) |
 
 More labs and tools land here one at a time.
 Each folder has its own README with setup, security notes and how to stop or remove it.
