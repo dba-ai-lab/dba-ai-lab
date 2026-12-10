@@ -1,0 +1,94 @@
+{
+  "MissingIndexes": {
+    "description": "Missing index suggestions from SQL Server (sys.dm_db_missing_index_* DMVs) for this database: table, equality, inequality and included columns, seeks, average query cost, average impact percent and improvement measure. Cleared when SQL Server restarts.",
+    "source": {
+      "object": "dba.vMissingIndexes",
+      "type": "view",
+      "key-fields": [
+        "SuggestionId"
+      ]
+    },
+    "graphql": {
+      "enabled": true,
+      "type": {
+        "singular": "MissingIndex",
+        "plural": "MissingIndexes"
+      }
+    },
+    "rest": {
+      "enabled": true
+    },
+    "permissions": [
+      {
+        "role": "anonymous",
+        "actions": [
+          {
+            "action": "read"
+          }
+        ]
+      }
+    ]
+  },
+  "MissingIndexQueries": {
+    "description": "The queries behind each missing index suggestion (sys.dm_db_missing_index_group_stats_query): query hash, executions, cost, impact and the query text.",
+    "source": {
+      "object": "dba.vMissingIndexQueries",
+      "type": "view",
+      "key-fields": [
+        "SuggestionId",
+        "QueryHash"
+      ]
+    },
+    "graphql": {
+      "enabled": true,
+      "type": {
+        "singular": "MissingIndexQuery",
+        "plural": "MissingIndexQueries"
+      }
+    },
+    "rest": {
+      "enabled": true
+    },
+    "permissions": [
+      {
+        "role": "anonymous",
+        "actions": [
+          {
+            "action": "read"
+          }
+        ]
+      }
+    ]
+  },
+  "IndexUsage": {
+    "description": "Existing indexes per table with key and included columns, size in MB, and usage since the last restart: seeks, scans, lookups and updates (writes).",
+    "source": {
+      "object": "dba.vIndexUsage",
+      "type": "view",
+      "key-fields": [
+        "TableName",
+        "IndexName"
+      ]
+    },
+    "graphql": {
+      "enabled": true,
+      "type": {
+        "singular": "IndexUsage",
+        "plural": "IndexUsages"
+      }
+    },
+    "rest": {
+      "enabled": true
+    },
+    "permissions": [
+      {
+        "role": "anonymous",
+        "actions": [
+          {
+            "action": "read"
+          }
+        ]
+      }
+    ]
+  }
+}

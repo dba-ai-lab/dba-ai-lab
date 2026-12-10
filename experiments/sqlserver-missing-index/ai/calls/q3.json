@@ -1,0 +1,9 @@
+[
+  {
+    "tool": "read_records",
+    "args": {
+      "entity": "IndexUsage",
+      "filter": "TableName eq 'dbo.Rides'"
+    }
+  }
+]

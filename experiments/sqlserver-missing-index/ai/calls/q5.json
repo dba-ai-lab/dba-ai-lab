@@ -1,0 +1,16 @@
+[
+  {
+    "tool": "read_records",
+    "args": {
+      "entity": "MissingIndexes"
+    }
+  },
+  {
+    "tool": "read_records",
+    "args": {
+      "entity": "IndexUsage",
+      "filter": "TableName eq 'dbo.Rides'",
+      "select": "IndexName,UserSeeks,UserScans,UserUpdates,SizeMB"
+    }
+  }
+]

@@ -1,0 +1,15 @@
+[
+  {
+    "tool": "describe_entities",
+    "args": {}
+  },
+  {
+    "tool": "read_records",
+    "args": {
+      "entity": "MissingIndexes",
+      "orderby": [
+        "ImprovementMeasure desc"
+      ]
+    }
+  }
+]

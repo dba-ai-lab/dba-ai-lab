@@ -1,0 +1,12 @@
+[
+  {
+    "tool": "read_records",
+    "args": {
+      "entity": "MissingIndexQueries",
+      "select": "SuggestionId,Executions,AvgQueryCost,AvgImpactPct,QueryText",
+      "orderby": [
+        "Executions desc"
+      ]
+    }
+  }
+]
