@@ -2,7 +2,7 @@
 
 Write team rules, create a first helper (a Claude Code subagent) and run a practice incident with it.
 
-Blog post: [read it here](https://www.dba-ai-lab.com/2026/12/new-to-db-level-6-build-small-ai-team.html)
+Blog post: [read it here](https://www.dba-ai-lab.com/2026/12/new-to-db-level-6-build-small-ai-team.html) · Video: [watch it](https://youtu.be/qpbbj_VWt0Q) (8 min)
 
 ## Run it
 

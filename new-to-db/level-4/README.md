@@ -2,7 +2,7 @@
 
 Load 200,000 loans, find a slow query, add one index and measure before and after.
 
-Blog post: [read it here](https://www.dba-ai-lab.com/2026/12/new-to-db-level-4-using-ai-in-your.html)
+Blog post: [read it here](https://www.dba-ai-lab.com/2026/12/new-to-db-level-4-using-ai-in-your.html) · Video: [watch it](https://youtu.be/HX_HBfmxkRM) (6 min)
 
 ## Run it
 

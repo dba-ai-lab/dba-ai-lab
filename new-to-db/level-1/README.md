@@ -2,7 +2,7 @@
 
 Break a foreign key rule on purpose, then delete inside a transaction and undo it.
 
-Blog post: [read it here](https://www.dba-ai-lab.com/2026/12/new-to-db-level-1-what-database-is-and.html)
+Blog post: [read it here](https://www.dba-ai-lab.com/2026/12/new-to-db-level-1-what-database-is-and.html) · Video: [watch it](https://youtu.be/XND3M6Fq7Ao) (8 min)
 
 ## Run it
 

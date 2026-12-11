@@ -2,7 +2,7 @@
 
 Back up and restore the database, create a read-only user, read your first query plan.
 
-Blog post: [read it here](https://www.dba-ai-lab.com/2026/12/new-to-db-level-3-becoming-real-dba.html)
+Blog post: [read it here](https://www.dba-ai-lab.com/2026/12/new-to-db-level-3-becoming-real-dba.html) · Video: [watch it](https://youtu.be/TsymbgASE5U) (7 min)
 
 ## Run it
 

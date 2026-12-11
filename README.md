@@ -42,7 +42,7 @@ from "what is a table?" to a read-only MCP connection and a small team of AI hel
 
 | Folder | What it is | Blog |
 |---|---|---|
-| [new-to-db](new-to-db) | One PostgreSQL 17 library database (members, books, loans) and the SQL for every level: foreign keys, rollback, backup and restore, a read-only user, a slow query fixed and measured, Postgres MCP Pro read-only, a first Claude Code subagent | [Series page](https://www.dba-ai-lab.com/p/new-to-db.html) · [Level 1](https://www.dba-ai-lab.com/2026/12/new-to-db-level-1-what-database-is-and.html) · [Video](https://youtu.be/XND3M6Fq7Ao) |
+| [new-to-db](new-to-db) | One PostgreSQL 17 library database (members, books, loans) and the SQL for every level: foreign keys, rollback, backup and restore, a read-only user, a slow query fixed and measured, Postgres MCP Pro read-only, a first Claude Code subagent | [Series page](https://www.dba-ai-lab.com/p/new-to-db.html) · [Level 1](https://www.dba-ai-lab.com/2026/12/new-to-db-level-1-what-database-is-and.html) · Videos: [1](https://youtu.be/XND3M6Fq7Ao) [2](https://youtu.be/1H3f_Lqy0kY) [3](https://youtu.be/TsymbgASE5U) [4](https://youtu.be/HX_HBfmxkRM) [5](https://youtu.be/Oc2F-DCg15o) [6](https://youtu.be/qpbbj_VWt0Q) |
 
 ## Playground: SQL Art for Fun
 

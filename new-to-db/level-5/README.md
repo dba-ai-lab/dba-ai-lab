@@ -2,7 +2,7 @@
 
 Connect Claude Code to the library database through an MCP server, read-only twice, and watch a DELETE get blocked.
 
-Blog post: [read it here](https://www.dba-ai-lab.com/2026/12/new-to-db-level-5-let-ai-into-your-lab.html)
+Blog post: [read it here](https://www.dba-ai-lab.com/2026/12/new-to-db-level-5-let-ai-into-your-lab.html) · Video: [watch it](https://youtu.be/Oc2F-DCg15o) (8 min)
 
 ## Run it
 

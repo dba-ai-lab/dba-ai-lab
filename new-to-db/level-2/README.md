@@ -2,7 +2,7 @@
 
 Four queries on the library, and the golden rule: look at the rows before you delete them.
 
-Blog post: [read it here](https://www.dba-ai-lab.com/2026/12/new-to-db-level-2-learning-sql-with-ai.html)
+Blog post: [read it here](https://www.dba-ai-lab.com/2026/12/new-to-db-level-2-learning-sql-with-ai.html) · Video: [watch it](https://youtu.be/1H3f_Lqy0kY) (7 min)
 
 ## Run it
 
