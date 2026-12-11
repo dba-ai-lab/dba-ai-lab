@@ -4,6 +4,23 @@ An AI (through the SQLcl MCP server, read-only) audits every database account: l
 passwords from years ago, accounts on the wrong profile, passwords about to expire, failed logins nobody saw,
 and the DBA role in the wrong hands. The result is one HTML report for the security team.
 
+## Lab card
+
+| | |
+|---|---|
+| **Problem and risk** | Audit every database account: locked, idle, old passwords, wrong profile, failed logins nobody saw, the DBA role in the wrong hands. Risk: giving an AI a powerful saved connection. |
+| **Environment** | Oracle 23ai/26ai (lab: Docker, `FREEPDB1`, 2,949 synthetic accounts), SQLcl MCP server in VS Code, Python 3.12 (`oracledb`, `keyring`). |
+| **Permission model** | The AI is told read-only and to only suggest DDL (`.github/copilot-instructions.md`). The report runs as `AUDIT_READER` (`CREATE SESSION`, `SELECT_CATALOG_ROLE`, `AUDIT_VIEWER`). The lab MCP connection uses SYSTEM; on a real database save a read-only account. |
+| **Run it** | Setup in **1. Setup** below, questions in **2. Questions asked**, then `python tools\make_report.py` (after `pip install -r requirements.txt`). |
+| **Expected output** | `reports/user-audit-*.html`: one HTML report for the security team. |
+| **Where the AI was wrong** | Not recorded in this README; see the post. |
+| **Measured** | Counts per finding. Cost: not measured. |
+| **Audit log** | `audit policy ora_logon_failures` must be on, otherwise failed logins are not recorded at all. The AI's SQL goes through the SQLcl MCP server. |
+| **Rollback** | The AI never locks or drops an account; it only suggests DDL. Lab scenario scripts are in `lab/`. |
+| **Do NOT do in production** | Do not save a SYSTEM connection for the AI. Do not run `lab/failed_logins.py` or `lab/make_users.py` on a real database. Always pass `machine=` so your PC name never lands in the audit trail. |
+| **Links** | [Post](https://www.dba-ai-lab.com/2026/12/i-let-ai-audit-3000-oracle-accounts-41.html) · [Video](https://youtu.be/t_RyZgx0Wqs) · this folder |
+| **Last verified** | First run, December 2026. Fresh-clone re-run: pending. |
+
 ## 1. Setup
 
 1. SQLcl MCP server in VS Code, `.vscode/mcp.json`:
