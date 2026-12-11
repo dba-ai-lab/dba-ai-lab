@@ -81,7 +81,7 @@ Open an issue. A different result on different hardware is interesting too.
 ## Follow the lab
 
 - Blog: [dba-ai-lab.com](https://www.dba-ai-lab.com)
-- YouTube: [@diy_ai_dba](https://www.youtube.com/@diy_ai_dba)
+- YouTube: [@dba_ai_lab](https://www.youtube.com/@dba_ai_lab)
 - X: [@DBA_AI_Lab](https://x.com/DBA_AI_Lab)
 
 ## License
