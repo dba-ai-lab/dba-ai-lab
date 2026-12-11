@@ -19,21 +19,35 @@ new-to-db/        New to DB?: a six-level starter path for future DBAs, one tiny
 famous-incidents/ Famous DB Disasters, Rebuilt: real database incidents, rebuilt and tested
 ```
 
-| Folder | What it is | Blog post |
-|---|---|---|
-| [labs/oracle](labs/oracle) | Oracle Database Free in Docker + Ollama + VS Code, step by step | [I Let an AI Agent Build My Oracle AI Lab](https://www.dba-ai-lab.com/2026/11/local-oracle-ai-lab-one-prompt.html) |
-| [labs/sqlserver](labs/sqlserver) | SQL Server 2022 in Docker, sample data, SQL MCP Server for Copilot | [I Built a SQL Server Lab for AI Tests](https://www.dba-ai-lab.com/2026/11/sqlserver-ai-lab-docker-mcp-copilot.html) |
-| [experiments/postgresql-pgvector-mcp](experiments/postgresql-pgvector-mcp) | pgvector cosine search and a read-only MCP Toolbox tool on PostgreSQL 17 | [PostgreSQL + AI: I Tested pgvector Search and a Read-Only MCP Tool](https://www.dba-ai-lab.com/2026/12/postgresql-ai-i-tested-pgvector-search.html) |
-| [experiments/sqlserver-copilot-mcp](experiments/sqlserver-copilot-mcp) | A T-SQL report Copilot drafts and I review, then served read-only through SQL MCP Server (Data API builder) | [SQL Server + AI: Copilot Drafts the Query, MCP Serves the Report](https://www.dba-ai-lab.com/2026/12/sql-server-ai-copilot-drafts-query-mcp.html) |
-| [labs/postgres](labs/postgres) | PostgreSQL 17 + pgvector + pgAdmin, MCP server for VS Code | [A PostgreSQL Lab for AI Tests](https://www.dba-ai-lab.com/2026/11/postgresql-ai-lab-docker-pgadmin-mcp-vscode.html) |
-| [experiments/postgresql-health-top-queries](experiments/postgresql-health-top-queries) | A rushed release, an AI health check over read-only MCP, top queries from pg_stat_statements, every fix measured with pgbench | [PostgreSQL + AI: I Broke My Lab With One Release, Then Let an AI Run the Health Check](https://www.dba-ai-lab.com/2026/12/postgresql-ai-i-broke-my-lab-with-one.html) |
-| [experiments/oracle-apex-ai-assistant](experiments/oracle-apex-ai-assistant) | APEX 26.2 AI Assistant on a local Ollama model: the DBA setup (ORDS, one-host ACL, token budget), four real prompts checked against a truth query | [I Set Up the Oracle APEX AI Assistant From Zero. Then I Checked Its SQL.](https://www.dba-ai-lab.com/2026/12/i-set-up-oracle-apex-ai-assistant-from.html) |
-| [tools/oracle-morning-agent](tools/oracle-morning-agent) | Read-only morning checks, a local model reads them, HTML report by mail | [I Built an AI Agent That Does My Oracle Morning Check](https://www.dba-ai-lab.com/2026/12/i-built-ai-agent-that-does-my-oracle.html) |
-| [tools/oracle-user-audit](tools/oracle-user-audit) | AI audits every Oracle account through SQLcl MCP, read-only | [I Let an AI Audit 3,000 Oracle Accounts](https://www.dba-ai-lab.com/2026/12/i-let-ai-audit-3000-oracle-accounts-41.html) |
-| [experiments/sqlserver-7-models](experiments/sqlserver-7-models) | One broken SQL Server case, seven AI models, every fix measured | [Seven AI Models, One Broken SQL Server](https://www.dba-ai-lab.com/2026/12/seven-ai-models-one-broken-sql-server.html) |
-| [experiments/oracle-ai-model-duel](experiments/oracle-ai-model-duel) | Claude Opus 5.5 vs GPT-6.2 Astra on call for the same Oracle incident under load, 8 runs, every statement logged and scored | [I Put Claude Opus 5.5 and GPT-6.2 Astra On Call for My Oracle Database](https://www.dba-ai-lab.com/2026/12/i-put-claude-opus-55-and-gpt-62-astra.html) |
-| [experiments/sqlserver-missing-index](experiments/sqlserver-missing-index) | Four SQL Server missing index suggestions read by an AI through SQL MCP Server, one CREATE INDEX that cleared them all, wide vs narrow, page splits and a restart, every step measured | [SQL Server Gave Me 4 Missing Index Suggestions. One Index Made Them All Disappear.](https://www.dba-ai-lab.com/2026/12/sql-server-gave-me-4-missing-index.html) |
-| [experiments/oracle-unused-objects](experiments/oracle-unused-objects) | An AI finds unused indexes and forgotten tables through SQLcl MCP, then explains which ones must stay: FK index, 34-minute window, a costly duplicate | [I Asked AI Which Indexes I Could Drop. It Said No.](https://www.dba-ai-lab.com/2026/12/i-asked-ai-which-indexes-i-could-drop.html) |
+## Lab index
+
+Every lab on the blog, matched to its code, post and video.
+**Full** = code + blog + video. **Blog-only** and **Explainer** mean there is no runnable folder here, on purpose.
+
+| Lab | Database | Code | Blog | Video | Status |
+|---|---|---|---|---|---|
+| Oracle AI lab in one prompt | Oracle | [labs/oracle](labs/oracle) | [post](https://www.dba-ai-lab.com/2026/11/local-oracle-ai-lab-one-prompt.html) | [video](https://youtu.be/Ipwa1IFQCw0) | Full |
+| Oracle morning-check agent | Oracle | [tools/oracle-morning-agent](tools/oracle-morning-agent) | [post](https://www.dba-ai-lab.com/2026/12/i-built-ai-agent-that-does-my-oracle.html) | [video](https://youtu.be/t6S0E-Xdy4s) | Full |
+| Audit 3,000 Oracle accounts (SQLcl MCP) | Oracle | [tools/oracle-user-audit](tools/oracle-user-audit) | [post](https://www.dba-ai-lab.com/2026/12/i-let-ai-audit-3000-oracle-accounts-41.html) | [video](https://youtu.be/t_RyZgx0Wqs) | Full |
+| Claude Opus 5.5 vs GPT-6.2 Astra on call | Oracle | [experiments/oracle-ai-model-duel](experiments/oracle-ai-model-duel) | [post](https://www.dba-ai-lab.com/2026/12/i-put-claude-opus-55-and-gpt-62-astra.html) | [video](https://youtu.be/f-615nUyrhc) | Full |
+| Which indexes can I drop? (SQLcl MCP) | Oracle | [experiments/oracle-unused-objects](experiments/oracle-unused-objects) | [post](https://www.dba-ai-lab.com/2026/12/i-asked-ai-which-indexes-i-could-drop.html) | [video](https://youtu.be/JC0F9i6PhEo) | Full |
+| APEX AI Assistant from zero | Oracle | [experiments/oracle-apex-ai-assistant](experiments/oracle-apex-ai-assistant) | [post](https://www.dba-ai-lab.com/2026/12/i-set-up-oracle-apex-ai-assistant-from.html) | [video](https://youtu.be/pzVrBziLB7E) | Full |
+| SQL Server AI lab (Docker, SQL MCP Server) | SQL Server | [labs/sqlserver](labs/sqlserver) | [post](https://www.dba-ai-lab.com/2026/11/sqlserver-ai-lab-docker-mcp-copilot.html) | [video](https://youtu.be/iURDC-uyCdE) | Full |
+| Copilot drafts, MCP serves the report | SQL Server | [experiments/sqlserver-copilot-mcp](experiments/sqlserver-copilot-mcp) | [post](https://www.dba-ai-lab.com/2026/12/sql-server-ai-copilot-drafts-query-mcp.html) | [video](https://youtu.be/ckOCZtGxTpE) | Full |
+| Seven AI models, one broken server | SQL Server | [experiments/sqlserver-7-models](experiments/sqlserver-7-models) | [post](https://www.dba-ai-lab.com/2026/12/seven-ai-models-one-broken-sql-server.html) | [video](https://youtu.be/5fNhpAfgQzk) | Full |
+| Missing index suggestions | SQL Server | [experiments/sqlserver-missing-index](experiments/sqlserver-missing-index) | [post](https://www.dba-ai-lab.com/2026/12/sql-server-gave-me-4-missing-index.html) | [video](https://youtu.be/wZoBRDW3bgY) | Full |
+| PostgreSQL AI lab (Docker, pgAdmin, MCP) | PostgreSQL | [labs/postgres](labs/postgres) | [post](https://www.dba-ai-lab.com/2026/11/postgresql-ai-lab-docker-pgadmin-mcp-vscode.html) | [video](https://youtu.be/sxPZfU997TU) | Full |
+| pgvector search + read-only MCP tool | PostgreSQL | [experiments/postgresql-pgvector-mcp](experiments/postgresql-pgvector-mcp) | [post](https://www.dba-ai-lab.com/2026/12/postgresql-ai-i-tested-pgvector-search.html) | [video](https://youtu.be/fP2Uw0_JXOg) | Full |
+| Health check and top queries after a bad release | PostgreSQL | [experiments/postgresql-health-top-queries](experiments/postgresql-health-top-queries) | [post](https://www.dba-ai-lab.com/2026/12/postgresql-ai-i-broke-my-lab-with-one.html) | [video](https://youtu.be/183Jy3_K5_U) | Full |
+| SQL Snake in three databases | All three | [playground/sql-art-for-fun/snake](playground/sql-art-for-fun/snake) | [post](https://www.dba-ai-lab.com/2026/12/i-made-sql-play-snake-postgresql-sql.html) | - | Code + blog |
+| SQL maze that digs and solves itself | All three | [playground/sql-art-for-fun/maze](playground/sql-art-for-fun/maze) | [post](https://www.dba-ai-lab.com/2026/12/one-sql-query-digs-maze-and-solves-it.html) | - | Code + blog |
+| One row out of millions (B-tree) | Oracle | [playground/one-row-by-index](playground/one-row-by-index) | [post](https://www.dba-ai-lab.com/2026/12/one-row-out-of-millions-i-ran-my-3d.html) | [short](https://youtube.com/shorts/uyicBmsNVCk) | Full |
+| One query, three laps | Oracle | [playground/three-laps](playground/three-laps) | [post](https://www.dba-ai-lab.com/2026/12/one-query-three-laps-i-ran-my-3d-tuning.html) | [short](https://youtube.com/shorts/ngQcS_Vjh1w) | Full |
+| 3D Database Worlds: short films | Oracle / SQL Server | - | [post](https://www.dba-ai-lab.com/2026/12/3d-database-worlds-7-short-films-of.html) | - | Blog-only |
+| AI is coming to the DBA world (what I will test) | All three | - | [post](https://www.dba-ai-lab.com/2026/11/ai-for-oracle-sqlserver-postgresql-dba-intro.html) | [video](https://youtu.be/_6Ahwj8779Y) | Explainer, no code |
+| You Already Speak AI: Oracle | Oracle | - | [post](https://www.dba-ai-lab.com/2026/11/ai-explained-for-dbas.html) | [video](https://youtu.be/2OryzLfNPWs) | Explainer, no code |
+| You Already Speak AI: SQL Server | SQL Server | - | [post](https://www.dba-ai-lab.com/2026/11/you-already-speak-ai-sql-server-dbas.html) | [video](https://youtu.be/flfDHO3F4J0) | Explainer, no code |
+| You Already Speak AI: PostgreSQL | PostgreSQL | - | [post](https://www.dba-ai-lab.com/2026/11/you-already-speak-ai-postgresql-dbas.html) | [video](https://youtu.be/EjWarF8yUfA) | Explainer, no code |
 
 ## New to DB? Start here
 
@@ -66,6 +80,18 @@ and the restore that would have saved the data, measured.
 
 More labs and tools land here one at a time.
 Each folder has its own README with setup, security notes and how to stop or remove it.
+
+## Lab standard
+
+New labs follow one pattern, and older ones are being brought in line:
+
+1. Problem and risk, in one paragraph
+2. Environment, product and version
+3. Read-only user: what it can and cannot do
+4. One command to start, one file with the expected output
+5. Where the AI was wrong, with the measurement
+6. Audit log, rollback, and a "do not do this in production" list
+7. Links to the blog post and the video, and a `Last verified` date
 
 ## Ground rules in every lab
 
