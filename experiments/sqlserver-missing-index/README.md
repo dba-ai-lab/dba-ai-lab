@@ -11,6 +11,23 @@ Blog post: [SQL Server Gave Me 4 Missing Index Suggestions. One Index Made Them 
 
 **Lab only.** It creates indexes, inserts rows and rebuilds an index in the lab database. Don't run it on a real server.
 
+## Lab card
+
+| | |
+|---|---|
+| **Problem and risk** | SQL Server gave four missing index suggestions for one table. One index made all four disappear, but one of them was still a full table scan, 600 times a day. |
+| **Environment** | SQL Server 2022 in Docker (`sqlserver-ai-lab`, `127.0.0.1:1433`), database `BikeShareLab`, Data API builder 2.1.7 (SQL MCP Server), Node.js, PowerShell 5.1 or 7. |
+| **Permission model** | Read-only login `mcp_lab`: `SELECT ON SCHEMA::dba` (three views) and `VIEW SERVER PERFORMANCE STATE`. The `sa` password stays in the container (`tools/run-sql.ps1`). |
+| **Run it** | See **Run it** below (exact commands, PowerShell, lab container running). |
+| **Expected output** | 4 suggestions on `dbo.Rides` after one app day; one `CREATE INDEX` for #3 and #5 leaves 0; 1,169 logical reads per app query before, 3 / 40 / 66 after. See **What I got**. |
+| **Where the AI was wrong** | Not covered in this README. |
+| **Measured** | Logical reads, elapsed time, index size, writes, page splits, and what a restart does to the DMVs. Cost: not measured. |
+| **Audit log** | `ai/session.md` and `ai/calls/q1..q5.json`; `mcp_call.mjs` logs every request and response to `*-log.json` (ignored by git). |
+| **Rollback** | `.\tools\run-sql.ps1 sql\99-cleanup.sql` drops the indexes and views and revokes the server permission. |
+| **Do NOT do in production** | The experiment creates indexes, inserts rows and rebuilds an index. Lab only: do not run it on a real server. |
+| **Links** | [Post](https://www.dba-ai-lab.com/2026/12/sql-server-gave-me-4-missing-index.html) · [Video](https://youtu.be/wZoBRDW3bgY) · this folder |
+| **Last verified** | 2026-12-10, fresh-clone re-test in a separate container. |
+
 ## What you need
 
 - The SQL Server lab from [labs/sqlserver](../../labs/sqlserver): SQL Server 2022 in Docker (container
