@@ -2,6 +2,8 @@
 
 Oracle AI Database 26ai Free in Docker, Ollama for local models, VS Code for SQL. Everything on `localhost`.
 
+Blog post: [I Let an AI Agent Build My Oracle AI Lab. One Prompt](https://www.dba-ai-lab.com/2026/11/local-oracle-ai-lab-one-prompt.html) · Video: https://youtu.be/Ipwa1IFQCw0
+
 | File | What |
 |---|---|
 | `docker-compose.yml` | Oracle Free container, port 1521 on 127.0.0.1 only, 3 GB RAM cap |

@@ -2,6 +2,8 @@
 
 A small, local PostgreSQL lab for AI and MCP tests on a 16 GB Windows laptop.
 
+Blog post: [A PostgreSQL Lab for AI Tests: Docker, pgAdmin, an MCP Server and VS Code](https://www.dba-ai-lab.com/2026/11/postgresql-ai-lab-docker-pgadmin-mcp-vscode.html) · Video: https://youtu.be/sxPZfU997TU
+
 | Part | What | Where |
 |---|---|---|
 | PostgreSQL 17 | `pgvector/pgvector:pg17` + `hypopg` (PGDG apt) | `127.0.0.1:5433` |

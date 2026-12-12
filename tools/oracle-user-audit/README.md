@@ -4,6 +4,8 @@ An AI (through the SQLcl MCP server, read-only) audits every database account: l
 passwords from years ago, accounts on the wrong profile, passwords about to expire, failed logins nobody saw,
 and the DBA role in the wrong hands. The result is one HTML report for the security team.
 
+Blog post: [I Let an AI Audit 3,000 Oracle Accounts. 41 Failed Logins, Still Open.](https://www.dba-ai-lab.com/2026/12/i-let-ai-audit-3000-oracle-accounts-41.html) · Video: https://youtu.be/t_RyZgx0Wqs
+
 ## 1. Setup
 
 1. SQLcl MCP server in VS Code, `.vscode/mcp.json`:

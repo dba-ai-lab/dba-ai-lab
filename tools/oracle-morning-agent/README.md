@@ -4,6 +4,8 @@ Every morning at 07:00 this agent runs ten read-only DBA checks against an Oracl
 model read the results like a DBA, writes an HTML report and mails it. Nothing leaves your machine: the model runs
 in Ollama and the mail goes to the SMTP server you configure.
 
+Blog post: [I Built an AI Agent That Does My Oracle Morning Check. It Got Three Things Wrong.](https://www.dba-ai-lab.com/2026/12/i-built-ai-agent-that-does-my-oracle.html) · Video: https://youtu.be/t6S0E-Xdy4s
+
 ```
 SQL checks (read-only)  ->  fixed rules: OK / WARN / CRIT  ->  local model (Ollama)  ->  HTML report  ->  mail
 ```

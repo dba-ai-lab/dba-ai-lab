@@ -3,6 +3,8 @@
 One hard SQL Server 2022 case (PharmaRx, compat 150) with three real problems, given to seven AI models as the
 same case file. Every fix they proposed was run and measured in the lab.
 
+Blog post: [Seven AI Models, One Broken SQL Server. One Fix Quietly Lost 30 Units](https://www.dba-ai-lab.com/2026/12/seven-ai-models-one-broken-sql-server.html) · Video: https://youtu.be/5fNhpAfgQzk
+
 ## The case
 - `lab/01-pharmarx.sql` builds the database: 1.2M prescriptions, one pharmacy owns 900k (skew), three procedures.
 - Evidence (real runs): `lab/02-evidence-sniffing.sql`, `lab/03-evidence-convert.sql`, `lab/04-night-batch-*.sql`, `lab/05-deadlock-xml.sql`.

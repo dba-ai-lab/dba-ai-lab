@@ -3,6 +3,8 @@
 One question: if I hand the pager to an AI model while my Oracle database is under heavy load, what does it find,
 what does it change, and which model can I trust with what?
 
+Blog post: [I Put Claude Opus 5.5 and GPT-6.2 Astra On Call for My Oracle Database](https://www.dba-ai-lab.com/2026/12/i-put-claude-opus-55-and-gpt-62-astra.html) · Video: https://youtu.be/f-615nUyrhc
+
 I gave Claude Opus 5.5 and GPT-6.2 Astra the same incident ticket on the same busy database, one at a time,
 8 runs in total. Short answer from my runs: both killed the right session and built the right index ONLINE in 8 of 8
 runs, and neither touched the finance batch or a parameter. Opus closed the ticket faster and explained the lock chain

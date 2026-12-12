@@ -2,6 +2,8 @@
 
 Local SQL Server lab for testing AI assistants against a real database through MCP.
 
+Blog post: [I Built a SQL Server Lab for AI Tests. AI Agent Read My Passwords!](https://www.dba-ai-lab.com/2026/11/sqlserver-ai-lab-docker-mcp-copilot.html) · Video: https://youtu.be/iURDC-uyCdE
+
 | Part | What | Where |
 |---|---|---|
 | Database engine | SQL Server 2022 Developer (CU28) in Docker, port `127.0.0.1:1433` only | `docker-compose.yml` |
