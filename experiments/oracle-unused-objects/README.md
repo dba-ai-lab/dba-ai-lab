@@ -10,23 +10,6 @@ zero reads was the parent of the bookings table. Nothing was dropped. The AI onl
 
 Blog post: [I Asked AI Which Indexes I Could Drop. It Said No.](https://www.dba-ai-lab.com/2026/12/i-asked-ai-which-indexes-i-could-drop.html) · Video: https://youtu.be/JC0F9i6PhEo
 
-## Lab card
-
-| | |
-|---|---|
-| **Problem and risk** | Can an AI tell which indexes and tables nobody uses, and which of them are safe to drop? Risk: dropping an index that supports a foreign key or a month-end job. |
-| **Environment** | Oracle 26ai Free in Docker (`oracle-free`, PDB `FREEPDB1`), schema `HOTELAPP` with synthetic hotel booking data, SQLcl MCP server, Claude Opus 5.5. |
-| **Permission model** | The AI reads the data dictionary through SQLcl MCP; `ai/copilot-instructions.md` tells it read-only, DDL only as a suggestion. The lab connection is SYSTEM to keep it simple; anywhere else use a monitoring user with only the grants it needs. `HOTELAPP` is a schema-only account (no authentication). |
-| **Run it** | See **Run it** below (exact commands, PowerShell, from this folder). Then **Ask the AI**: five plain sentences. |
-| **Expected output** | 12 of 18 indexes with 0 accesses (7 non-unique, 5 primary keys); the AI says do not drop them all; 1 duplicate index (17,360 block changes, 0 reads); old leftover tables; the zero-read table `ROOMS` is the parent of `BOOKINGS`. Your numbers will differ a little, the picture should be the same. |
-| **Where the AI was wrong** | None in this run. It said "zero only means zero while tracking was on". The weak point is the data: indexes were only 34 minutes old. |
-| **Measured** | Index accesses and block changes from `DBA_INDEX_USAGE` and `V$SEGMENT_STATISTICS`, space that would come back (about 52 MB of 205 MB). Cost: not measured. |
-| **Audit log** | `ai/session/q1.md` to `q5.md`: every SQL the AI sent, the result as it came back, and the answer. |
-| **Rollback** | Nothing was dropped. Undo and clean up with the commands in **Clean up** below (`09_tracking_off.sql`, `99_cleanup.sql`). |
-| **Do NOT do in production** | Do not set underscore parameters on a real database. Never drop on a short window: invisible first, a full business cycle, then drop, with a way back (Data Pump export or a tested backup). |
-| **Links** | [Post](https://www.dba-ai-lab.com/2026/12/i-asked-ai-which-indexes-i-could-drop.html) · [Video](https://youtu.be/JC0F9i6PhEo) · this folder |
-| **Last verified** | 2026-12-08, fresh-clone re-test (13 of 18 indexes at 0 accesses, the picture was the same). |
-
 ## What's in the lab
 
 `HOTELAPP`, a small hotel booking app in `FREEPDB1`. All data is synthetic.
