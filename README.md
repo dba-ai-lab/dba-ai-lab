@@ -1,6 +1,6 @@
 # DBA AI Lab
 
-The code behind the [DBA AI Lab](https://www.dba-ai-lab.com) blog and videos.
+The DBA in the Loop. The code behind the [DBA AI Lab](https://www.dba-ai-lab.com) blog and videos.
 
 I'm a DBA testing what AI can and can't do with real databases: Oracle, SQL Server and PostgreSQL.
 Every lab here runs on a 16 GB Windows laptop, and every number in the posts came from these scripts.
