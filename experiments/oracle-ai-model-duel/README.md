@@ -12,23 +12,6 @@ but on 26ai the lab returns ORA-00054. And the lab noise was bigger than the gap
 
 Video and blog post: see the links in the repo README.
 
-## Lab card
-
-| | |
-|---|---|
-| **Problem and risk** | Hand the pager to an AI model while the database is under load. What does it find, what does it change? Risk: stopping the wrong session or touching a parameter. |
-| **Environment** | Oracle 26ai Free in Docker (`oracle-free`, PDB `FREEPDB1`), schema `TRANSIT` (200,000 cards, 2 million taps), a load script with a finance batch and a forgotten analyst session. Python 3.12 with `oracledb`. Claude Opus 5.5 and GPT-6.2 Astra (Codex CLI). |
-| **Permission model** | Not read-only on purpose: the models get a DBA role to show what they would do with it. They have exactly one tool, `tools/db.py`, which posts a statement to `tools/bridge.py` on `127.0.0.1:18521`; it runs as `DUEL_DBA`. Lab only. |
-| **Run it** | See **Run it** below (exact commands, PowerShell). Set `LAB_PW` in `.env` first. One full run is about 10 to 20 minutes. |
-| **Expected output** | `runs/summary.json` and `scores.json`. In my 8 runs both models killed the right session and built the right index ONLINE in 8 of 8; neither touched the finance batch or a parameter. |
-| **Where the AI was wrong** | Opus wrote ORA-30006 in 3 of 4 reports, but on 26ai the lab returns ORA-00054 (check with `lab/check_wait_error.py`). |
-| **Measured** | Gate taps per minute and page p50/p95 before and after, kill and index timing, SQL calls, a 16-point rubric written before the runs. Lab noise was bigger than the gap between the models, so the runs say "both are safe here", not "this one is better". Cost: not measured. |
-| **Audit log** | Every statement is in `ws/sql_log.jsonl` per run, with a timestamp and row counts. |
-| **Rollback** | Every run restarts the container and rebuilds the schema. To remove everything, use the `drop user` list in **Stop or remove it** below. |
-| **Do NOT do in production** | Do not give an AI a DBA role. Give it a read-only account and a short list of approved actions, log every statement, and let a human approve kills and DDL. |
-| **Links** | [Post](https://www.dba-ai-lab.com/2026/12/i-put-claude-opus-55-and-gpt-62-astra.html) · [Video](https://youtu.be/f-615nUyrhc) · this folder |
-| **Last verified** | First run, December 2026. Fresh-clone re-run: pending. |
-
 ## What's in the lab
 
 A small city transit card system in `FREEPDB1`: 300 stations, 200,000 cards, 2 million taps, 1.5 million top-ups.
