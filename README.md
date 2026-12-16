@@ -77,7 +77,7 @@ and the restore that would have saved the data, measured.
 | Folder | What it is | Page |
 |---|---|---|
 | [famous-incidents/gitlab-2017](famous-incidents/gitlab-2017) | GitLab.com 2017 on PostgreSQL 17: the primary deleted during a replica re-sync, 12 AI agent runs, a 0-byte pg_dump, and PITR with archived vs streamed WAL | Blog page coming soon |
-| [experiments/oracle-db-resource-usage](experiments/oracle-db-resource-usage) | Top CPU, PGA, SGA, locks, deadlocks and this week's top SQL asked to Copilot + SQLcl MCP on a busy lab, with my reference queries | [I Asked AI Which Session Uses the Most CPU](https://youtu.be/G7qU_Tp8kfU) |
+| [experiments/oracle-db-resource-usage](experiments/oracle-db-resource-usage) | Top CPU, PGA, SGA, locks, deadlocks and this week's top SQL asked to Copilot + SQLcl MCP on a busy lab, with my reference queries | [I Asked AI Which Session Uses the Most CPU. It Was Wrong.](https://www.dba-ai-lab.com/2026/12/ai-oracle-cpu-memory-locks-sqlcl-mcp.html) |
 
 More labs and tools land here one at a time.
 Each folder has its own README with setup, security notes and how to stop or remove it.

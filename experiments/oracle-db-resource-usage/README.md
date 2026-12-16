@@ -9,7 +9,7 @@ in ASH. Two one-sentence nudges later it measured CPU per session over a short w
 first saw "no standout SQL" and missed 2,000 literal statements from one app. Locks, deadlocks and the weekly AWR
 questions were right first time.
 
-Video: [I Asked AI Which Session Uses the Most CPU. It Was Wrong.](https://youtu.be/G7qU_Tp8kfU) · The blog post link follows here once it is live.
+Blog post: [I Asked AI Which Session Uses the Most CPU. It Was Wrong.](https://www.dba-ai-lab.com/2026/12/ai-oracle-cpu-memory-locks-sqlcl-mcp.html) · Video: https://youtu.be/G7qU_Tp8kfU
 
 ## Lab card
 
