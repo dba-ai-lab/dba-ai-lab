@@ -77,7 +77,7 @@ and the restore that would have saved the data, measured.
 | Folder | What it is | Page |
 |---|---|---|
 | [famous-incidents/gitlab-2017](famous-incidents/gitlab-2017) | GitLab.com 2017 on PostgreSQL 17: the primary deleted during a replica re-sync, 12 AI agent runs, a 0-byte pg_dump, and PITR with archived vs streamed WAL | Blog page coming soon |
-| [experiments/oracle-awr-analysis](experiments/oracle-awr-analysis) | A slow night on a 2-CPU lab: AWR snapshots, the AWR report, ADDM, 104 literal SQL IDs AWR hid, a fix and a before/after compare, all asked in short sentences through SQLcl MCP | [Video](https://youtu.be/LU9-mFICaaw), blog post coming soon |
+| [experiments/oracle-awr-analysis](experiments/oracle-awr-analysis) | A slow night on a 2-CPU lab: AWR snapshots, the AWR report, ADDM, 104 literal SQL IDs AWR hid, a fix and a before/after compare, all asked in short sentences through SQLcl MCP | [I Asked AI to Read My AWR Report. It Found SQL the Report Was Hiding.](https://www.dba-ai-lab.com/2026/12/i-asked-ai-to-read-my-awr-report-it.html) |
 | [experiments/oracle-db-resource-usage](experiments/oracle-db-resource-usage) | Top CPU, PGA, SGA, locks, deadlocks and this week's top SQL asked to Copilot + SQLcl MCP on a busy lab, with my reference queries | [I Asked AI Which Session Uses the Most CPU. It Was Wrong.](https://www.dba-ai-lab.com/2026/12/ai-oracle-cpu-memory-locks-sqlcl-mcp.html) |
 
 More labs and tools land here one at a time.

@@ -8,7 +8,7 @@ its own, 104 literal-SQL copies that were each too small for the top list). But 
 with `ORA-00904` and was rewritten, the benefit of the sequence change was never shown by AWR, and after the fix the
 database was still overloaded: the queue just moved to the next bottleneck.
 
-Blog post: coming soon · Video: https://youtu.be/LU9-mFICaaw
+Blog post: [I Asked AI to Read My AWR Report. It Found SQL the Report Was Hiding.](https://www.dba-ai-lab.com/2026/12/i-asked-ai-to-read-my-awr-report-it.html) · Video: https://youtu.be/LU9-mFICaaw
 
 ## Lab card
 
@@ -24,7 +24,7 @@ Blog post: coming soon · Video: https://youtu.be/LU9-mFICaaw
 | **Audit log** | `ai/session/`: every MCP call, the result as it came back, and the answer shown in the video. The calls and results are real SQLcl MCP traffic recorded by `tools/mcp_client.js`; the chat answers were written from those results for the video. See [`ai/README.md`](ai/README.md). SQLcl also logs every call itself in `SYSTEM.DBTOOLS$MCP_LOG` |
 | **Rollback** | [Clean up](#clean-up). The DBA fixes have their own rollback: `lab/06_dba_fixes_rollback.sql` |
 | **Do NOT do in production** | Connect an AI as `SYSTEM`; use AWR, ASH or ADDM without a Diagnostics Pack license (extra-cost option on Enterprise Edition); create an index or change a sequence because an AI said so, without testing on a copy; change AWR interval and retention without checking `SYSAUX` space |
-| **Links** | Blog post (coming soon) and video above, this folder |
+| **Links** | Blog post and video above, this folder |
 | **Last verified** | First run, 24-25 November 2026 (recorded run). The lab scripts in this folder were adapted from the ones I ran (random password, run script); fresh-clone re-run: pending |
 
 ## What's in the folder
